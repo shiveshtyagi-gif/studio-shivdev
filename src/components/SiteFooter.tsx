@@ -41,7 +41,7 @@ export function SiteFooter() {
               rel="noopener"
               className="block text-xs hover:text-accent"
             >
-              {STUDIO_ADDRESS.lines[1]}, Faridabad
+              {STUDIO_ADDRESS.short}
               <span className="sr-only"> (opens Google Maps in a new tab)</span>
             </a>
           </div>

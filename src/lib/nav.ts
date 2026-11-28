@@ -16,7 +16,12 @@ export const CONTACT_PHONE = { display: "+91 79829 59866", tel: "+917982959866" 
 
 // Studio address, from the Studio ShivDev listing on Google Maps.
 export const STUDIO_ADDRESS = {
-  lines: ["2nd Floor, Veer Complex", "Spring Field Colony Market", "Faridabad, Haryana 121003"],
+  lines: [
+    "Studio ShivDev, 2nd Floor, Veer Complex, Spring Field Colony Market,",
+    "Faridabad, Haryana 121003",
+  ],
+  /** Short form for the footer. */
+  short: "Spring Field Colony Market, Faridabad",
   /** Opens the Google Maps listing. */
   mapsUrl: "https://maps.google.com/?cid=8025349363389085825",
   /** Map shown on the Contact page (no API key needed). */
