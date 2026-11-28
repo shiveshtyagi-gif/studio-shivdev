@@ -35,7 +35,7 @@ export const ARTISTS: Artist[] = [
     photo_url: "/artists/manjeet.jpg",
   },
   {
-    ...artist("rohit-chaudhary", "Rohit Chaudhary", "Singer / Music Producer"),
+    ...artist("rohit-chaudhary", "Rohit Chaudhary", "Singer / Music Producer / Composer / Lyricist"),
     photo_url: "/artists/rohit-chaudhary.jpg",
   },
 ];
