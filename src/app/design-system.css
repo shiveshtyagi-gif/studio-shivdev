@@ -165,6 +165,24 @@ body {
   }
 }
 
+/* Header logo: the bars keep moving, by the owner's choice (no pause
+ * button). Reduce motion keeps them still. */
+@media (prefers-reduced-motion: no-preference) {
+  .ds-logo-live .wave-bar {
+    animation-name: wave-live;
+    animation-duration: 0.9s;
+    animation-iteration-count: infinite;
+  }
+}
+@keyframes wave-live {
+  from {
+    transform: scaleY(0.45);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .wave-bar {
     animation: none;

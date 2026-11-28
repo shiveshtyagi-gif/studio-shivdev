@@ -66,7 +66,8 @@ export function HeaderNav({ pathname }: { pathname: string | null }) {
               <path d="M3 5h12M3 9h12M3 13h12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
             )}
           </svg>
-          {open ? "Close" : "Menu"}
+          {/* Icon only on very narrow phones, so the one-line logo fits. */}
+          <span className="max-[399px]:sr-only">{open ? "Close" : "Menu"}</span>
         </button>
         <nav
           id="mobile-nav"

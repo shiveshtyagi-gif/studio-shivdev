@@ -19,7 +19,8 @@ Change a token in `design-system.css` and the whole site follows. Don't hard-cod
 | --- | --- | --- |
 | Full logo (waveform + STUDIO / SHIVDEV) | `public/brand/studio-shivdev-logo.png` | About page, link previews. Black backgrounds only (the wordmark is white). |
 | Waveform mark (SVG) | `src/components/LogoMark.tsx`: `<LogoMark />` | Hero (with `animated`), anywhere the mark appears alone |
-| Header lockup | `<Logo />` in the same file | Header and footer |
+| Header lockup | `<HeaderLogo />` in the same file | Header: name on one line, waveform moving |
+| Two-line lockup | `<Logo />` in the same file | Footer |
 | Browser tab icon | `src/app/icon.svg` | Favicon: red mark on a black rounded square |
 | Link preview | `src/app/opengraph-image.png` | Shared links on WhatsApp, Instagram, X |
 
@@ -133,6 +134,7 @@ Use the `ds-` classes from `design-system.css`. Add layout utilities next to the
 - The hero waveform's bars rise and fall gently three times (`.wave-bar`, 2.4s each, scale 0.8 → 1), then rest at full height. Moving content must stop on its own or offer a pause.
 - Release covers grow 3% on hover (motion-safe only).
 - Colour changes on hover use `transition-colors`.
+- **Exception, header logo:** its waveform bars keep moving (`.ds-logo-live`), by the owner's choice. It has no pause button.
 - **Exception, home hero:** the flat picture strip (`src/components/home/ImageStrip.tsx`, `.ds-marquee`) drifts in an endless loop, by the owner's choice. It has no pause button. Flat colour blocks stand in until real photos are added.
 - All motion stops for people who turn on **Reduce motion**, via `prefers-reduced-motion`.
 

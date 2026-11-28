@@ -50,7 +50,7 @@ export function LogoMark({
   );
 }
 
-/** Mark plus the two-line wordmark, as in the brand logo. */
+/** Mark plus the two-line wordmark, as in the brand logo (footer). */
 export function Logo({ className = "" }: { className?: string }) {
   return (
     <span className={`flex items-center gap-2.5 ${className}`}>
@@ -60,6 +60,19 @@ export function Logo({ className = "" }: { className?: string }) {
           STUDIO
         </span>
         <span className="text-lg font-black tracking-tight">SHIVDEV</span>
+      </span>
+    </span>
+  );
+}
+
+/** Header lockup: moving waveform with the name on one line. */
+export function HeaderLogo() {
+  return (
+    <span className="ds-logo-live flex items-center gap-2.5">
+      <LogoMark animated className="h-7 w-auto" />
+      <span className="text-base leading-none whitespace-nowrap uppercase sm:text-lg">
+        <span className="font-semibold">Studio</span>{" "}
+        <span className="font-black tracking-tight">Shivdev</span>
       </span>
     </span>
   );
