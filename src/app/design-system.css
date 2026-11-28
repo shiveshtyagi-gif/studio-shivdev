@@ -294,18 +294,19 @@ body:has(.ds-bleed) {
 .dd-role{display:block;position:relative;text-shadow:0 0 2px #000,0 0 3px #000,0 0 7px rgb(0 0 0/.75);margin-top:.2cqw;font-size:max(10px,1.55cqw);font-weight:600;letter-spacing:.12em;text-transform:uppercase}
 .dd-logo{display:block;width:36cqw;margin:0 auto}
 @media (max-width:699px){
- .dd-role{margin-top:2px}
- .dd-in{height:auto;display:flex;flex-direction:column;gap:56px;padding:0 16px}
- .dd-intro{padding:36px 16px 48px}
- .dd-intro h1{margin-top:22px;font-size:34px}
- .dd-card{position:relative;left:auto;top:auto;width:84%;height:auto;aspect-ratio:4/5}
+ /* Stacked: one slim, centred column, so cards stay modest on wide phones
+  * and small tablets too. */
+ .dd-in{height:auto;display:flex;flex-direction:column;gap:36px;max-width:360px;margin:0 auto;padding:0 34px 48px}
+ .dd-intro{padding:28px 16px 32px}
+ .dd-intro h1{margin-top:16px;font-size:28px}
+ .dd-logo{width:180px}
+ .dd-card{position:relative;left:auto;top:auto;width:90%;height:auto;aspect-ratio:1/1.1}
  .dd-card.dd-l{align-self:flex-end}
  .dd-card.dd-r{align-self:flex-start}
- .dd-patch,.dd-up .dd-patch{width:92px;height:190px;top:auto;bottom:-28px}
- .dd-l .dd-patch{left:-34px}.dd-r .dd-patch{right:-34px}
- .dd-label,.dd-up .dd-label{top:auto;bottom:4px}
- .dd-l .dd-label{left:-24px}.dd-r .dd-label{right:-24px}
- .dd-sign{font-size:68px}
- .dd-logo{width:230px}
- .dd-in{padding-bottom:56px}
+ .dd-patch,.dd-up .dd-patch{width:66px;height:132px;top:auto;bottom:-18px}
+ .dd-l .dd-patch{left:-22px}.dd-r .dd-patch{right:-22px}
+ .dd-label,.dd-up .dd-label{top:auto;bottom:2px}
+ .dd-l .dd-label{left:-15px}.dd-r .dd-label{right:-15px}
+ .dd-sign{font-size:52px}
+ .dd-role{margin-top:1px}
 }
