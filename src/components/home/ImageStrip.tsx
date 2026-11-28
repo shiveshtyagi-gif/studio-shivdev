@@ -1,11 +1,15 @@
 // Pictures in the moving strip. A `src` is a real picture (path in /public);
 // a `fill` is a flat placeholder block in a design-system colour.
 // A picture with `link` opens it in a new tab.
-type Panel = { src: string; link?: { href: string; label: string } } | { fill: string };
+// `large` is an optional 1920px-wide version for sharp screens.
+type Panel =
+  | { src: string; large?: string; link?: { href: string; label: string } }
+  | { fill: string };
 
 const PANELS: Panel[] = [
   {
     src: "/releases/betrayal-poster-960.jpg",
+    large: "/releases/betrayal-poster-1920.jpg",
     link: {
       href: "https://www.youtube.com/watch?v=7OlT32oFlhU",
       label: "Watch Betrayal on YouTube",
@@ -14,7 +18,14 @@ const PANELS: Panel[] = [
   { fill: "bg-accent" },
   { fill: "bg-foreground" },
   { fill: "bg-surface-2" },
-  { fill: "bg-accent" },
+  {
+    src: "/releases/the-last-rain-960.jpg",
+    large: "/releases/the-last-rain-1920.jpg",
+    link: {
+      href: "https://www.youtube.com/watch?v=0AHVI5hg_EI",
+      label: "Watch The Last Rain on YouTube",
+    },
+  },
   { fill: "bg-muted" },
   { fill: "bg-foreground" },
   { fill: "bg-surface-2" },
@@ -28,8 +39,16 @@ function PanelCard({ panel, copy }: { panel: Panel; copy: boolean }) {
   if (!("src" in panel)) return <div aria-hidden className={`${frame} ${panel.fill}`} />;
 
   // Plain <img> keeps images off Vercel's image-optimisation quota.
-  // eslint-disable-next-line @next/next/no-img-element
-  const picture = <img src={panel.src} alt="" className="size-full object-cover" />;
+  const picture = (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={panel.src}
+      srcSet={panel.large ? `${panel.src} 960w, ${panel.large} 1920w` : undefined}
+      sizes="(min-width: 640px) 569px, 284px"
+      alt=""
+      className="size-full object-cover"
+    />
+  );
   if (!panel.link) return <div aria-hidden className={frame}>{picture}</div>;
 
   return (
