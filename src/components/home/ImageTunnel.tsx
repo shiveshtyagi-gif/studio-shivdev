@@ -1,24 +1,20 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { LogoMark } from "@/components/LogoMark";
 
-// Pictures in the curved strip. A string is a real picture (path in /public);
-// anything else is a placeholder panel painted with that background.
+// Pictures in the curved strip. A `src` is a real picture (path in /public);
+// a `fill` is a flat placeholder block in a design-system colour.
 type Panel = { src: string } | { fill: string };
 
-const POSTER: Panel = { src: "/releases/betrayal-poster-960.jpg" };
-const fill = (css: string): Panel => ({ fill: css });
-
 const PANELS: Panel[] = [
-  POSTER,
-  fill("linear-gradient(160deg,#e91d24,#3d0507)"),
-  fill("linear-gradient(140deg,#fff,#bdbdbd)"),
-  fill("radial-gradient(circle at 30% 30%,#ff6a6f,#a50f15 70%)"),
-  fill("linear-gradient(160deg,#5c5c5c,#242424)"),
-  fill("repeating-linear-gradient(90deg,#e91d24 0 14px,#8f0d12 14px 28px)"),
-  fill("linear-gradient(180deg,#e8e8e8,#8a8a8a)"),
-  fill("linear-gradient(200deg,#ff3a41,#8f0d12)"),
+  { src: "/releases/betrayal-poster-960.jpg" },
+  { fill: "bg-accent" },
+  { fill: "bg-foreground" },
+  { fill: "bg-surface-2" },
+  { fill: "bg-accent" },
+  { fill: "bg-muted" },
+  { fill: "bg-foreground" },
+  { fill: "bg-surface-2" },
 ];
 
 const SECONDS_PER_PANEL = 6;
@@ -29,7 +25,7 @@ const HALF = PANELS.length / 2;
 const xAt = (s: number) => Math.sign(s) * (150 * Math.abs(s) + 21 * s * s);
 /** Panel height at a distance from the centre: small in the middle, tall at
  *  the sides, which gives the look of standing inside a curved wall. */
-const heightAt = (x: number) => 74 + 430 * (x / 600) ** 2;
+const heightAt = (x: number) => 100 + 420 * (x / 600) ** 2;
 
 /** Endless curved strip of pictures that drifts sideways. */
 export function ImageTunnel() {
@@ -47,8 +43,8 @@ export function ImageTunnel() {
 
     const draw = () => {
       // Phones keep the panels readable and crop the far sides instead.
-      const k = Math.max(width / 1200, 0.6);
-      const stageHeight = 500 * k;
+      const k = Math.max(width / 1200, 0.7);
+      const stageHeight = 510 * k;
       el.style.height = `${stageHeight}px`;
       panels.forEach((panel, i) => {
         const s = ((i + offset) % PANELS.length) - HALF;
@@ -92,7 +88,7 @@ export function ImageTunnel() {
   }, []);
 
   return (
-    <div ref={stage} aria-hidden className="relative w-full overflow-hidden" style={{ height: "41.7vw", minHeight: 300 }}>
+    <div ref={stage} aria-hidden className="relative w-full overflow-hidden" style={{ height: "42.5vw", minHeight: 357 }}>
       {PANELS.map((p, i) => (
         <div key={i} className="invisible absolute left-0 top-0 overflow-hidden will-change-transform">
           {"src" in p ? (
@@ -100,9 +96,7 @@ export function ImageTunnel() {
             // eslint-disable-next-line @next/next/no-img-element
             <img src={p.src} alt="" className="size-full object-cover" />
           ) : (
-            <div className="grid size-full place-items-center" style={{ background: p.fill }}>
-              <LogoMark className="w-3/4 opacity-25 mix-blend-difference [&_rect]:fill-white" />
-            </div>
+            <div className={`size-full ${p.fill}`} />
           )}
         </div>
       ))}

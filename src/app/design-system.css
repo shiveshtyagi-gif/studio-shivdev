@@ -172,15 +172,12 @@ body {
 }
 
 /* ---------------------------------------------------------------
- * 5. Home hero (black, edge to edge)
+ * 5. Full-width bands
  * ------------------------------------------------------------- */
-body:has(#home-hero) {
-  overflow-x: clip;
-}
-
-.home-hero {
+/* Breaks out of the centred page column to the full window width. */
+.ds-bleed {
   margin-inline: calc(50% - 50vw);
-  background-color: var(--brand-black);
-  background-image: radial-gradient(rgb(255 255 255 / 0.1) 1px, transparent 1.4px);
-  background-size: 14px 14px;
+}
+body:has(.ds-bleed) {
+  overflow-x: clip;
 }
