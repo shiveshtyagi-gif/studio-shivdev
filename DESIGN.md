@@ -134,6 +134,10 @@ Use the `ds-` classes from `design-system.css`. Add layout utilities next to the
 
 ---
 
+**In-house band:** the home page's third section (`HomeBand.tsx`) shows The Troop's logo (`public/band/the-troop-logo.png`). It is the band's own logo with its own crimson, an exception to the three site colours; don't recolour it, and keep it on white (its lettering is black).
+
+---
+
 ## 6. Imagery
 
 - **Cover art:** square, at least 1000×1000 px, JPG or WebP, under 500 KB. Shown with `rounded-xl`.
