@@ -129,11 +129,11 @@ Use the `ds-` classes from `design-system.css`. Add layout utilities next to the
 
 **Artists:** names, roles, photos and links are listed in `src/lib/artists.ts`, in display order. Anything left as `null` is hidden; without a photo, the initial is shown.
 
-**Black sections:** add `ds-dark` to a section to flip its colours to the black theme. The home page's "Studio Shivdev Artists" band (`HomeArtists.tsx`) uses it, with the same eyebrow and `ds-display` headline as the hero.
+**Black sections:** add `ds-dark` to a section to flip its colours to the black theme. The home page's band section and the footer use it. The "Studio Shivdev Artists" section (`HomeArtists.tsx`, third on the home page) is white, with the same eyebrow and `ds-display` headline as the hero.
 
 ---
 
-**In-house band:** the home page's third section (`HomeBand.tsx`) shows The Troop's logo (`public/band/the-troop-logo.png`). It is the band's own logo with its own crimson, an exception to the three site colours; don't recolour it, and keep it on white (its lettering is black).
+**In-house band:** the home page's second section (`HomeBand.tsx`) is black and shows The Troop's logo with white lettering (`public/band/the-troop-logo-white.png`). It is the band's own logo with its own crimson, an exception to the three site colours; don't recolour it, and keep it on black.
 
 ---
 

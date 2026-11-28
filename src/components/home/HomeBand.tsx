@@ -1,8 +1,7 @@
-/** White home page section introducing the label's in-house band. */
+/** Black full-width home page section introducing the label's in-house band. */
 export function HomeBand() {
   return (
-    // -mb-24 closes the footer's top gap; the footer's own line separates them.
-    <section className="ds-bleed -mb-24 bg-background py-16 sm:py-24">
+    <section className="ds-bleed ds-dark py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 text-center sm:px-6">
         {/* Styled like the "Our team" label in the section above. */}
         <h2 className="text-balance ds-eyebrow">
@@ -12,10 +11,10 @@ export function HomeBand() {
         {/* Plain <img> keeps images off Vercel's image-optimisation quota. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/band/the-troop-logo.png"
+          src="/band/the-troop-logo-white.png"
           alt="The Troop: a musical bond"
           width={1200}
-          height={655}
+          height={654}
           loading="lazy"
           className="mx-auto mt-10 h-auto w-full max-w-xl"
         />

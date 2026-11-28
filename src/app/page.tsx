@@ -9,8 +9,8 @@ export default async function Home() {
   return (
     <>
       <HomeHero />
-      {artists.length > 0 && <HomeArtists artists={artists.slice(0, 5)} />}
       <HomeBand />
+      {artists.length > 0 && <HomeArtists artists={artists.slice(0, 5)} />}
     </>
   );
 }

@@ -2,10 +2,11 @@ import Link from "next/link";
 import { ArtistCard } from "@/components/Cards";
 import type { Artist } from "@/lib/data";
 
-/** Black full-width band on the home page, headed like the hero above it. */
+/** White full-width home page section for the team, headed like the hero. */
 export function HomeArtists({ artists }: { artists: Artist[] }) {
+  // -mb-24 closes the footer's top gap, so the section runs into the footer.
   return (
-    <section className="ds-bleed ds-dark py-16 sm:py-24">
+    <section className="ds-bleed -mb-24 bg-background py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 text-center sm:px-6">
         <p className="ds-eyebrow">Our team</p>
         <h2 className="mx-auto mt-4 max-w-4xl text-balance ds-display">Studio Shivdev Artists</h2>
