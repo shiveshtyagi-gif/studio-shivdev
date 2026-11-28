@@ -19,7 +19,7 @@ export default function ContactPage() {
             <strong className="font-semibold text-foreground">
               Artists, collaborators, press or fans:
             </strong>{" "}
-            we&apos;d love to hear from you. Let us know how we can help.
+            we&apos;d love to hear from you. Tell us how we can help.
           </p>
 
           <dl className="mt-8 grid gap-5">
