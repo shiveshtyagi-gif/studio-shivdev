@@ -47,7 +47,6 @@ export function BandCollage({ members, children }: { members: BandMember[]; chil
                 <div className="dd-label">
                   <b className={`dd-sign ${script.className}`}>{m.name}</b>
                   <span className="dd-role">{m.role}</span>
-                  <span className="dd-who">— {m.name}</span>
                 </div>
               </li>
             );
