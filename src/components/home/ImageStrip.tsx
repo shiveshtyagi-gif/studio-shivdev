@@ -101,6 +101,14 @@ const PANELS: Panel[] = [
       label: "Watch Tumse Baate Kam on YouTube",
     },
   },
+  {
+    src: "/releases/naam-reh-jayega-960.jpg",
+    large: { src: "/releases/naam-reh-jayega-1920.jpg", width: 1920 },
+    link: {
+      href: "https://www.youtube.com/watch?v=eFgvnUjQ-E8",
+      label: "Watch Naam Naam Reh Jayega on YouTube",
+    },
+  },
 ];
 
 /** The strip moves one card in this time, however many cards there are. */
