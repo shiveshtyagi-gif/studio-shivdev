@@ -8,7 +8,7 @@ export function HomeBand() {
       <div className="mx-auto max-w-6xl px-4 text-center sm:px-6">
         {/* Styled like the "Our team" label in the section above. */}
         <h2 className="text-balance ds-eyebrow">
-          Meet our <span className="whitespace-nowrap">in-house</span> band
+          Our <span className="whitespace-nowrap">in-house</span> band
         </h2>
         <TroopLogo className="mt-10" />
         <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
