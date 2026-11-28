@@ -57,6 +57,7 @@ export default async function DevGallery() {
     artists[0]
       ? { name: "Artist detail", path: `/artists/${artists[0].slug}`, note: artists[0].name }
       : { name: "Artist detail", path: "/artists/none", note: "no artists yet" },
+    { name: "The Troop", path: "/the-troop" },
     { name: "Releases", path: "/releases" },
     { name: "About", path: "/about" },
     { name: "Contact", path: "/contact" },

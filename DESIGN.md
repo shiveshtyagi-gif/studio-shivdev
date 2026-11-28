@@ -133,7 +133,7 @@ Use the `ds-` classes from `design-system.css`. Add layout utilities next to the
 
 ---
 
-**In-house band:** the home page's second section (`HomeBand.tsx`) is black and shows The Troop's logo with white lettering (`public/band/the-troop-logo-white.png`). It is the band's own logo with its own crimson, an exception to the three site colours; don't recolour it, and keep it on black.
+**In-house band:** the home page's second section (`HomeBand.tsx`) is black and shows The Troop's logo with white lettering (`public/band/the-troop-logo-white.png`). It is the band's own logo with its own crimson, an exception to the three site colours; don't recolour it, and keep it on black. Its buttons are "Showreel coming soon" (not clickable until there is a video) and "Meet the band", which opens `/the-troop`, also in the main menu.
 
 ---
 
