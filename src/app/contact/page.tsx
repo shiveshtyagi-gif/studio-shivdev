@@ -16,8 +16,10 @@ export default function ContactPage() {
         <div>
           <h1 className="ds-h1">Contact</h1>
           <p className="mt-4 max-w-md text-lg text-muted">
-            Artists, collaborators, press or fans: we&apos;d love to hear from
-            you. Let us know how we can help.
+            <strong className="font-semibold text-foreground">
+              Artists, collaborators, press or fans:
+            </strong>{" "}
+            we&apos;d love to hear from you. Let us know how we can help.
           </p>
 
           <dl className="mt-8 grid gap-5">
