@@ -15,12 +15,12 @@ export default async function ReleasesPage() {
 
   return (
     <section className="py-16">
-      <h1 className="ds-h1">Releases</h1>
-      <p className="mt-3 max-w-xl text-muted">
+      <h1 className="ds-h1 text-center">Releases</h1>
+      <p className="mx-auto mt-3 max-w-xl text-center text-muted">
         Music videos from Studio Shivdev. Tap a poster to watch it on YouTube.
       </p>
       {stats.sample && (
-        <p className="mt-4 inline-block rounded-full border border-dashed border-accent px-4 py-2 text-sm text-accent">
+        <p className="mx-auto mt-4 w-fit rounded-full border border-dashed border-accent px-4 py-2 text-sm text-accent">
           Sample numbers for this preview, not real YouTube counts
         </p>
       )}
