@@ -236,5 +236,7 @@ body:has(.ds-bleed) {
 @media (prefers-reduced-motion: reduce) {
   .ds-marquee {
     animation: none;
+    /* Standing still, with the newest poster first on the left. */
+    transform: translateX(calc(-50% + 50% / var(--cards, 1)));
   }
 }

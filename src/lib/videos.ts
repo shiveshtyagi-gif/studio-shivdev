@@ -1,10 +1,14 @@
-// The label's music videos. The home page strip and the Releases page both
-// show this list, in this order: to add a song, add an entry here and put its
-// two pictures (16:9) in public/releases/.
+// The label's music videos, shown on the home page strip and the Releases
+// page, newest first. To add a song, add an entry here and put its two
+// pictures (16:9) in public/releases/. The order comes from each video's
+// YouTube publish date; the order of this list is only the backup, used when
+// YouTube can't be reached, so keep it newest first too.
 
 export type Video = {
   title: string;
   youtubeId: string;
+  /** Only if the real release date differs from YouTube's: "2026-03-14". */
+  releaseDate?: string;
   /** 960px-wide picture. */
   image: string;
   /** Bigger version for sharp screens, with its width. */

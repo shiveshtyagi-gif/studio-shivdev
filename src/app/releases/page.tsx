@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { PlayIcon } from "@/components/PlayIcon";
 import { VideoStatsLine } from "@/components/VideoStatsLine";
-import { VIDEOS, posterSrcSet, youtubeUrl } from "@/lib/videos";
-import { getVideoStats } from "@/lib/youtube-stats";
+import { posterSrcSet, youtubeUrl } from "@/lib/videos";
+import { getVideoStats, newestFirst } from "@/lib/youtube-stats";
 
 export const metadata: Metadata = {
   title: "Releases",
@@ -11,6 +11,7 @@ export const metadata: Metadata = {
 
 export default async function ReleasesPage() {
   const stats = await getVideoStats();
+  const videos = newestFirst(stats.byId);
 
   return (
     <section className="py-16">
@@ -24,7 +25,7 @@ export default async function ReleasesPage() {
         </p>
       )}
       <ul className="mt-10 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-        {VIDEOS.map((v, i) => (
+        {videos.map((v, i) => (
           <li key={v.youtubeId}>
             <a
               href={youtubeUrl(v.youtubeId)}

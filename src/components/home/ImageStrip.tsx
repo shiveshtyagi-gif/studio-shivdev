@@ -1,7 +1,7 @@
 "use client";
 
 import { PlayIcon } from "@/components/PlayIcon";
-import { VIDEOS, posterSrcSet, youtubeUrl, type Video } from "@/lib/videos";
+import { posterSrcSet, youtubeUrl, type Video } from "@/lib/videos";
 
 /** The strip moves one card in this time, however many cards there are. */
 const SECONDS_PER_CARD = 6;
@@ -36,18 +36,23 @@ function PosterCard({ video, copy }: { video: Video; copy: boolean }) {
 }
 
 /** One full set of posters. The strip holds two, so the loop has no seam. */
-function PosterSet({ copy = false }: { copy?: boolean }) {
+function PosterSet({ videos, copy = false }: { videos: Video[]; copy?: boolean }) {
   return (
-    <div className="flex shrink-0 gap-3 pr-3 sm:gap-4 sm:pr-4">
-      {VIDEOS.map((v) => (
+    <div className="flex shrink-0 flex-row-reverse gap-3 pr-3 sm:gap-4 sm:pr-4">
+      {videos.map((v) => (
         <PosterCard key={v.youtubeId} video={v} copy={copy} />
       ))}
     </div>
   );
 }
 
-/** Endless flat strip of posters that drifts left to right. */
-export function ImageStrip() {
+/**
+ * Endless flat strip of posters that drifts left to right. `videos` is newest
+ * first. The rows are laid out right to left, so posters come into view from
+ * the left newest first, while keyboard and screen-reader order stays newest
+ * first too.
+ */
+export function ImageStrip({ videos }: { videos: Video[] }) {
   return (
     <div
       className="w-full overflow-hidden py-2"
@@ -58,11 +63,18 @@ export function ImageStrip() {
       }}
     >
       <div
-        className="ds-marquee flex w-max"
-        style={{ animationDuration: `${VIDEOS.length * SECONDS_PER_CARD}s` }}
+        className="ds-marquee flex w-max flex-row-reverse"
+        style={
+          {
+            animationDuration: `${videos.length * SECONDS_PER_CARD}s`,
+            // Start one card in, so the newest is the first one on the left.
+            animationDelay: `-${SECONDS_PER_CARD}s`,
+            "--cards": videos.length,
+          } as React.CSSProperties
+        }
       >
-        <PosterSet />
-        <PosterSet copy />
+        <PosterSet videos={videos} />
+        <PosterSet videos={videos} copy />
       </div>
     </div>
   );

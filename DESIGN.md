@@ -143,7 +143,7 @@ Use the `ds-` classes from `design-system.css`. Add layout utilities next to the
 - Release covers grow 3% on hover (motion-safe only).
 - Colour changes on hover use `transition-colors`.
 - **Exception, header logo:** its waveform bars keep moving (`.ds-logo-live`), by the owner's choice. It has no pause button.
-- **Exception, home hero:** the flat picture strip (`src/components/home/ImageStrip.tsx`, `.ds-marquee`) drifts in an endless loop, by the owner's choice. It has no pause button. Its posters each link to their YouTube video; the list is `VIDEOS` in `src/lib/videos.ts`, which the Releases page shows too. The strip pauses while the mouse is on a poster.
+- **Exception, home hero:** the flat picture strip (`src/components/home/ImageStrip.tsx`, `.ds-marquee`) drifts in an endless loop, by the owner's choice. It has no pause button. Its posters each link to their YouTube video; the list is `VIDEOS` in `src/lib/videos.ts`, which the Releases page shows too. Both are ordered newest first by YouTube publish date (`newestFirst`); a video's `releaseDate` overrides it. The strip pauses while the mouse is on a poster.
 - All motion stops for people who turn on **Reduce motion**, via `prefers-reduced-motion`.
 
 ---

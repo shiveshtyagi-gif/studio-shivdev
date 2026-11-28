@@ -1,9 +1,12 @@
 import Link from "next/link";
 import { ImageStrip } from "@/components/home/ImageStrip";
 import { SocialLinks } from "@/components/home/SocialLinks";
+import { getVideoStats, newestFirst } from "@/lib/youtube-stats";
 
 /** The top of the home page: headline, moving pictures, actions. */
-export function HomeHero() {
+export async function HomeHero() {
+  const { byId } = await getVideoStats();
+
   return (
     <section className="ds-bleed">
       <div className="px-4 pt-10 text-center sm:pt-8">
@@ -13,7 +16,7 @@ export function HomeHero() {
       </div>
 
       <div className="mt-4">
-        <ImageStrip />
+        <ImageStrip videos={newestFirst(byId)} />
       </div>
 
       <div className="px-4 pt-8 pb-14 text-center sm:pb-16">

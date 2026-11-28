@@ -1,6 +1,6 @@
 import "server-only";
 import { cacheLife } from "next/cache";
-import { VIDEOS } from "@/lib/videos";
+import { VIDEOS, type Video } from "@/lib/videos";
 
 // View, like and comment counts for the label's videos, from the YouTube Data API.
 // The key lives only in the YOUTUBE_API_KEY environment variable (.env.local,
@@ -8,7 +8,13 @@ import { VIDEOS } from "@/lib/videos";
 
 /** A count is left out when YouTube doesn't give it (likes hidden, or
  *  comments turned off). */
-export type VideoStats = { views?: number; likes?: number; comments?: number };
+export type VideoStats = {
+  views?: number;
+  likes?: number;
+  comments?: number;
+  /** When the video was published on YouTube (ISO date and time). */
+  publishedAt?: string;
+};
 
 export type StatsResult = {
   /** True when the numbers are made up for a local preview. */
@@ -55,7 +61,7 @@ export async function getVideoStats(): Promise<StatsResult> {
     for (let i = 0; i < VIDEOS.length; i += 50) {
       const ids = VIDEOS.slice(i, i + 50).map((v) => v.youtubeId);
       const res = await fetch(
-        `https://www.googleapis.com/youtube/v3/videos?part=statistics&id=${ids.join(",")}`,
+        `https://www.googleapis.com/youtube/v3/videos?part=snippet,statistics&id=${ids.join(",")}`,
         // The key goes in a header so it never appears in a logged address.
         { headers: { "X-goog-api-key": key }, signal: AbortSignal.timeout(8000) },
       );
@@ -66,6 +72,7 @@ export async function getVideoStats(): Promise<StatsResult> {
       const data: {
         items?: {
           id: string;
+          snippet?: { publishedAt?: string };
           statistics?: { viewCount?: string; likeCount?: string; commentCount?: string };
         }[];
       } = await res.json();
@@ -74,6 +81,7 @@ export async function getVideoStats(): Promise<StatsResult> {
           views: toCount(item.statistics?.viewCount),
           likes: toCount(item.statistics?.likeCount),
           comments: toCount(item.statistics?.commentCount),
+          publishedAt: item.snippet?.publishedAt,
         };
       }
     }
@@ -81,4 +89,18 @@ export async function getVideoStats(): Promise<StatsResult> {
     console.error("getVideoStats:", err instanceof Error ? err.message : err);
   }
   return { sample: false, byId };
+}
+
+/**
+ * VIDEOS with the newest release first. A video's own `releaseDate` wins over
+ * YouTube's publish date. Videos without any date keep their list order, after
+ * the dated ones; with no dates at all, that is simply the list order.
+ */
+export function newestFirst(byId: StatsResult["byId"]): Video[] {
+  const time = (v: Video) => {
+    const t = Date.parse(v.releaseDate ?? byId[v.youtubeId]?.publishedAt ?? "");
+    return Number.isNaN(t) ? -Infinity : t;
+  };
+  // sort() is stable, and "|| 0" covers two undated videos (-∞ minus -∞).
+  return [...VIDEOS].sort((a, b) => time(b) - time(a) || 0);
 }
