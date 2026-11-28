@@ -17,8 +17,7 @@ export default function ContactPage() {
           <h1 className="ds-h1">Contact</h1>
           <p className="mt-4 max-w-md text-lg text-muted">
             Artists, collaborators, press or fans: we&apos;d love to hear from
-            you. For demos, include a link to your music on SoundCloud, YouTube
-            or a shared folder.
+            you. Let us know how we can help.
           </p>
 
           <dl className="mt-8 grid gap-5">
