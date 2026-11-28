@@ -16,7 +16,7 @@ export function ContactForm() {
     if (state.status === "success") {
       statusRef.current?.focus();
     } else if (state.status === "error") {
-      const first = (["name", "email", "message"] as Field[]).find((f) => state.errors?.[f]);
+      const first = (["name", "email", "phone", "message"] as Field[]).find((f) => state.errors?.[f]);
       const target = first
         ? formRef.current?.elements.namedItem(first)
         : formRef.current?.querySelector("[data-form-error]");
@@ -54,7 +54,7 @@ export function ContactForm() {
 
   return (
     <form ref={formRef} action={formAction} noValidate className="flex flex-col gap-5">
-      <p className="text-sm text-muted">All fields are required.</p>
+      <p className="text-sm text-muted">All fields are required unless marked optional.</p>
 
       <div className="flex flex-col gap-1.5 text-sm">
         <label htmlFor="contact-name">Name</label>
@@ -63,7 +63,7 @@ export function ContactForm() {
       </div>
 
       <div className="flex flex-col gap-1.5 text-sm">
-        <label htmlFor="contact-email">Email</label>
+        <label htmlFor="contact-email">Your email ID</label>
         <input
           {...fieldProps("email")}
           type="email"
@@ -73,6 +73,21 @@ export function ContactForm() {
           autoComplete="email"
         />
         {errorText("email")}
+      </div>
+
+      <div className="flex flex-col gap-1.5 text-sm">
+        <label htmlFor="contact-phone">
+          Your contact no. <span className="text-muted">(optional)</span>
+        </label>
+        <input
+          {...fieldProps("phone")}
+          type="tel"
+          inputMode="tel"
+          maxLength={20}
+          autoComplete="tel"
+          placeholder="+91 98765 43210"
+        />
+        {errorText("phone")}
       </div>
 
       <div className="flex flex-col gap-1.5 text-sm">

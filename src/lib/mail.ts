@@ -8,7 +8,7 @@ import { CONTACT_EMAIL } from "@/lib/nav";
 const SMTP_HOST = "smtpout.secureserver.net";
 const SMTP_PORT = 465;
 
-type ContactMessage = { name: string; email: string; message: string };
+type ContactMessage = { name: string; email: string; phone?: string; message: string };
 
 /** Removes line breaks so user text can't add extra email headers. */
 const oneLine = (s: string) => s.replace(/[\r\n]+/g, " ").trim();
@@ -42,6 +42,7 @@ export async function emailContactMessage(msg: ContactMessage): Promise<boolean>
       text: [
         `Name: ${name}`,
         `Email: ${oneLine(msg.email)}`,
+        `Contact no.: ${msg.phone ? oneLine(msg.phone) : "not given"}`,
         "",
         msg.message,
         "",

@@ -3,7 +3,7 @@
 import { emailContactMessage } from "@/lib/mail";
 import { supabase } from "@/lib/supabase";
 
-export type Field = "name" | "email" | "message";
+export type Field = "name" | "email" | "phone" | "message";
 
 export type ContactState = {
   status: "idle" | "success" | "error";
@@ -28,6 +28,7 @@ export async function sendMessage(
   const values = {
     name: String(formData.get("name") ?? "").trim(),
     email: String(formData.get("email") ?? "").trim(),
+    phone: String(formData.get("phone") ?? "").trim(),
     message: String(formData.get("message") ?? "").trim(),
   };
 
@@ -36,6 +37,12 @@ export async function sendMessage(
   else if (values.name.length > 100) errors.name = "Keep your name under 100 characters.";
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email) || values.email.length > 200)
     errors.email = "Enter an email address like name@example.com.";
+  // Optional. When given: digits with spaces, +, -, (), and 7 to 15 digits.
+  if (values.phone) {
+    const digits = values.phone.replace(/\D/g, "").length;
+    if (!/^[+\d][\d\s()-]*$/.test(values.phone) || digits < 7 || digits > 15)
+      errors.phone = "Enter a phone number like +91 98765 43210, or leave it empty.";
+  }
   if (!values.message) errors.message = "Write a message, or paste a link to your music.";
   else if (values.message.length > 5000)
     errors.message = `Shorten your message to 5,000 characters (it's ${values.message.length.toLocaleString("en-IN")}).`;
@@ -47,7 +54,13 @@ export async function sendMessage(
   // Keep a copy in Supabase and email it to connect@studioshivdev.com.
   // The message counts as sent if either one works.
   const [{ error }, emailed] = await Promise.all([
-    supabase.from("contact_messages").insert(values),
+    // The saved copy has no phone column yet, so the number goes at the end
+    // of the message there.
+    supabase.from("contact_messages").insert({
+      name: values.name,
+      email: values.email,
+      message: values.phone ? `${values.message}\n\nContact no.: ${values.phone}` : values.message,
+    }),
     emailContactMessage(values),
   ]);
 
