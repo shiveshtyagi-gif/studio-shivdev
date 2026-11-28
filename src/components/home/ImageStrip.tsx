@@ -1,26 +1,37 @@
 // Pictures in the moving strip. A `src` is a real picture (path in /public);
 // a `fill` is a flat placeholder block in a design-system colour.
 // A picture with `link` opens it in a new tab.
-// `large` is an optional 1920px-wide version for sharp screens.
+// `large` is an optional bigger version for sharp screens, with its width.
 type Panel =
-  | { src: string; large?: string; link?: { href: string; label: string } }
+  | {
+      src: string;
+      large?: { src: string; width: number };
+      link?: { href: string; label: string };
+    }
   | { fill: string };
 
 const PANELS: Panel[] = [
   {
     src: "/releases/betrayal-poster-960.jpg",
-    large: "/releases/betrayal-poster-1920.jpg",
+    large: { src: "/releases/betrayal-poster-1920.jpg", width: 1920 },
     link: {
       href: "https://www.youtube.com/watch?v=7OlT32oFlhU",
       label: "Watch Betrayal on YouTube",
     },
   },
   { fill: "bg-accent" },
-  { fill: "bg-foreground" },
+  {
+    src: "/releases/doobe-rehne-de-960.jpg",
+    large: { src: "/releases/doobe-rehne-de-1280.jpg", width: 1280 },
+    link: {
+      href: "https://www.youtube.com/watch?v=7P03K5_khv8",
+      label: "Watch Doobe Rehne De on YouTube",
+    },
+  },
   { fill: "bg-surface-2" },
   {
     src: "/releases/the-last-rain-960.jpg",
-    large: "/releases/the-last-rain-1920.jpg",
+    large: { src: "/releases/the-last-rain-1920.jpg", width: 1920 },
     link: {
       href: "https://www.youtube.com/watch?v=0AHVI5hg_EI",
       label: "Watch The Last Rain on YouTube",
@@ -43,7 +54,7 @@ function PanelCard({ panel, copy }: { panel: Panel; copy: boolean }) {
     // eslint-disable-next-line @next/next/no-img-element
     <img
       src={panel.src}
-      srcSet={panel.large ? `${panel.src} 960w, ${panel.large} 1920w` : undefined}
+      srcSet={panel.large ? `${panel.src} 960w, ${panel.large.src} ${panel.large.width}w` : undefined}
       sizes="(min-width: 640px) 569px, 284px"
       alt=""
       className="size-full object-cover"
