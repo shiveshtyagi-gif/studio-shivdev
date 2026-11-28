@@ -208,6 +208,21 @@ body:has(.ds-bleed) {
   animation: marquee 48s linear infinite;
 }
 /* Left to right: start one set to the left and slide back to the start. */
+/* The strip waits while the mouse is on a linked picture, so it can be
+ * clicked. For keyboard users it returns to the start, where the focused
+ * link is in view, and stays there. */
+@media (hover: hover) {
+  .ds-marquee:has(a:hover) {
+    animation-play-state: paused;
+  }
+}
+.ds-marquee:has(a:focus-visible) {
+  animation: none;
+}
+.ds-marquee a:focus-visible {
+  outline-offset: -4px;
+  outline-color: var(--brand-white);
+}
 @keyframes marquee {
   from {
     transform: translateX(-50%);

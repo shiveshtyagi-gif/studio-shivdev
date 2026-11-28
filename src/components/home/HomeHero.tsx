@@ -10,7 +10,7 @@ export function HomeHero() {
         <h1 className="mx-auto mt-4 max-w-4xl text-balance ds-display">New sounds from Studio Shivdev</h1>
       </div>
 
-      <div className="mt-10">
+      <div className="mt-8">
         <ImageStrip />
       </div>
 

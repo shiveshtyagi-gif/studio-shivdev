@@ -1,9 +1,16 @@
 // Pictures in the moving strip. A `src` is a real picture (path in /public);
 // a `fill` is a flat placeholder block in a design-system colour.
-type Panel = { src: string } | { fill: string };
+// A picture with `link` opens it in a new tab.
+type Panel = { src: string; link?: { href: string; label: string } } | { fill: string };
 
 const PANELS: Panel[] = [
-  { src: "/releases/betrayal-poster-960.jpg" },
+  {
+    src: "/releases/betrayal-poster-960.jpg",
+    link: {
+      href: "https://www.youtube.com/watch?v=7OlT32oFlhU",
+      label: "Watch Betrayal on YouTube",
+    },
+  },
   { fill: "bg-accent" },
   { fill: "bg-foreground" },
   { fill: "bg-surface-2" },
@@ -13,32 +20,51 @@ const PANELS: Panel[] = [
   { fill: "bg-surface-2" },
 ];
 
+/** One picture or placeholder. `copy` marks the repeat used for the loop:
+ *  its link still works with a mouse or finger, but screen readers and the
+ *  keyboard skip it, so each link is announced once. */
+function PanelCard({ panel, copy }: { panel: Panel; copy: boolean }) {
+  const frame = "aspect-video h-40 shrink-0 overflow-hidden rounded-xl sm:h-80";
+  if (!("src" in panel)) return <div aria-hidden className={`${frame} ${panel.fill}`} />;
+
+  // Plain <img> keeps images off Vercel's image-optimisation quota.
+  // eslint-disable-next-line @next/next/no-img-element
+  const picture = <img src={panel.src} alt="" className="size-full object-cover" />;
+  if (!panel.link) return <div aria-hidden className={frame}>{picture}</div>;
+
+  return (
+    <a
+      href={panel.link.href}
+      target="_blank"
+      rel="noopener"
+      aria-label={`${panel.link.label} (opens in new tab)`}
+      aria-hidden={copy || undefined}
+      tabIndex={copy ? -1 : undefined}
+      className={`block ${frame}`}
+    >
+      {picture}
+    </a>
+  );
+}
+
 /** One full set of panels. The strip holds two, so the loop has no seam. */
-function PanelSet() {
+function PanelSet({ copy = false }: { copy?: boolean }) {
   return (
     <div className="flex shrink-0 gap-3 pr-3 sm:gap-4 sm:pr-4">
       {PANELS.map((p, i) => (
-        <div key={i} className="aspect-video h-40 shrink-0 overflow-hidden rounded-xl sm:h-80">
-          {"src" in p ? (
-            // Plain <img> keeps images off Vercel's image-optimisation quota.
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={p.src} alt="" className="size-full object-cover" />
-          ) : (
-            <div className={`size-full ${p.fill}`} />
-          )}
-        </div>
+        <PanelCard key={i} panel={p} copy={copy} />
       ))}
     </div>
   );
 }
 
-/** Endless flat strip of pictures that drifts left to right. Decorative. */
+/** Endless flat strip of pictures that drifts left to right. */
 export function ImageStrip() {
   return (
-    <div aria-hidden className="w-full overflow-hidden">
+    <div className="w-full overflow-hidden py-2">
       <div className="ds-marquee flex w-max">
         <PanelSet />
-        <PanelSet />
+        <PanelSet copy />
       </div>
     </div>
   );
