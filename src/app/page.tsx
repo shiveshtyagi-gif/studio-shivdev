@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getArtists, getReleases } from "@/lib/data";
 import { ArtistCard, EmptyState, ReleaseCard } from "@/components/Cards";
-import { LogoMark } from "@/components/LogoMark";
+import { HomeHero } from "@/components/home/HomeHero";
 
 export default async function Home() {
   const [releases, artists] = await Promise.all([
@@ -11,35 +11,7 @@ export default async function Home() {
 
   return (
     <>
-      <section className="grid items-center gap-8 py-10 sm:py-24 md:grid-cols-[1.15fr_1fr] md:gap-12">
-        <div>
-          <p className="ds-eyebrow">
-            Independent music label
-          </p>
-          <h1 className="mt-4 ds-display">
-            New sounds from Studio Shivdev
-          </h1>
-          <p className="mt-6 max-w-xl text-lg text-muted">
-            We find, record and release music by independent artists. Explore
-            our roster and listen to the latest releases.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link
-              href="/releases"
-              className="ds-btn-primary"
-            >
-              Listen to releases
-            </Link>
-            <Link
-              href="/contact"
-              className="ds-btn-secondary"
-            >
-              Send us your music
-            </Link>
-          </div>
-        </div>
-        <LogoMark animated className="order-first w-40 sm:w-56 md:order-none md:mx-auto md:w-full" />
-      </section>
+      <HomeHero />
 
       <section className="py-10">
         <div className="flex items-end justify-between gap-4">
