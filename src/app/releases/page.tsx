@@ -46,7 +46,6 @@ export default async function ReleasesPage() {
                 <PlayIcon className="h-[49px] w-[70px]" />
               </span>
               <h2 className="mt-3 font-semibold leading-snug group-hover:text-accent">{v.title}</h2>
-              {v.credit && <p className="text-sm text-muted">{v.credit}</p>}
               <VideoStatsLine stats={stats.byId[v.youtubeId]} />
               <span className="sr-only">Watch on YouTube (opens in new tab)</span>
             </a>

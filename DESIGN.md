@@ -124,7 +124,7 @@ Use the `ds-` classes from `design-system.css`. Add layout utilities next to the
 
 ---
 
-**Views, likes and comments:** each release shows its YouTube counts under the credit (`VideoStatsLine`), refreshed about every 5 minutes (`src/lib/youtube-stats.ts`). It needs `YOUTUBE_API_KEY`. Made-up sample numbers appear only in local development without a key, with a label saying so; the live site never shows them.
+**Views, likes and comments:** each release shows its YouTube counts under the song title (`VideoStatsLine`); no artist names are listed on the page, refreshed about every 5 minutes (`src/lib/youtube-stats.ts`). It needs `YOUTUBE_API_KEY`. Made-up sample numbers appear only in local development without a key, with a label saying so; the live site never shows them.
 
 ---
 
