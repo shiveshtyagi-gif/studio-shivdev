@@ -292,10 +292,11 @@ body:has(.ds-bleed) {
 .dd-r .dd-label{right:-2.6cqw;text-align:right}
 .dd-up .dd-label{bottom:auto;top:1cqw}
 .dd-sign{display:block;font-size:8.6cqw;line-height:.8;font-weight:400}
-.dd-role{display:block;margin-top:.5cqw;font-size:max(10px,1.55cqw);font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.dd-role{display:block;margin-top:2cqw;font-size:max(10px,1.55cqw);font-weight:600;letter-spacing:.12em;text-transform:uppercase}
 .dd-who{display:block;font-size:max(9px,1.25cqw);opacity:.85}
 .dd-logo{position:absolute;right:4cqw;bottom:3cqw;width:30cqw}
 @media (max-width:699px){
+ .dd-role{margin-top:14px}
  .dd-in{height:auto;display:flex;flex-direction:column;gap:56px;padding:0 16px}
  .dd-intro{position:static;padding:36px 16px 40px;text-align:right}
  .dd-intro h1{font-size:34px}

@@ -8,11 +8,11 @@
 export type BandMember = { photo: number; name: string; role: string };
 
 export const BAND: BandMember[] = [
-  { photo: 1, name: "Name 1", role: "Role" }, // keyboard
-  { photo: 2, name: "Name 2", role: "Role" }, // glasses, singing at a mic
-  { photo: 3, name: "Name 3", role: "Role" }, // leather jacket, guitar
-  { photo: 4, name: "Name 4", role: "Role" }, // looking down, blue-lit background
-  { photo: 5, name: "Name 5", role: "Role" }, // curly hair, denim jacket
-  { photo: 6, name: "Name 6", role: "Role" }, // singing, long hair
-  { photo: 7, name: "Name 7", role: "Role" }, // headphones
+  { photo: 1, name: "Chitkarsh", role: "Keyboardist" }, // keyboard
+  { photo: 2, name: "Dev", role: "Singer & Guitarist" }, // glasses, singing at a mic
+  { photo: 3, name: "Eric", role: "Lead Guitarist" }, // leather jacket, guitar
+  { photo: 4, name: "Manjeet", role: "Singer & Guitarist" }, // looking down, blue-lit background
+  { photo: 5, name: "Steve", role: "Drummer" }, // curly hair, denim jacket
+  { photo: 6, name: "Saloni", role: "Singer" }, // singing, long hair
+  { photo: 7, name: "Harsh", role: "Bass Guitarist" }, // headphones
 ];
