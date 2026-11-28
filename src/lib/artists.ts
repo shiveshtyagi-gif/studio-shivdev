@@ -43,7 +43,7 @@ export const ARTISTS: Artist[] = [
     photo_url: "/artists/t-thug.jpg",
   },
   {
-    ...artist("lucky-kashyap", "Lucky Kashyap", "Singer / Composer / Music Producer"),
+    ...artist("lucky-kashyap", "Lucky Kashyap", "Singer / Composer / Music Producer / Keyboardist"),
     photo_url: "/artists/lucky-kashyap.jpg",
   },
   {
