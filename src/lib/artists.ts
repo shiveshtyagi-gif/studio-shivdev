@@ -1,7 +1,7 @@
 import type { Artist } from "@/lib/data";
 
-// The label's artists, shown in this order on the home page and the Artists
-// page. To add a photo, put a square picture in public/artists/ and set
+// The label's artists, shown in this order on the Artists page. The home
+// page shows only the first four (HOME_ARTIST_COUNT). To add a photo, put a square picture in public/artists/ and set
 // photo_url to its path (for example "/artists/dev.jpg"). Leave anything
 // unknown as null; the site then hides it.
 
@@ -34,4 +34,11 @@ export const ARTISTS: Artist[] = [
     ...artist("manjeet", "Manjeet", "Singer / Composer / Lyricist"),
     photo_url: "/artists/manjeet.jpg",
   },
+  {
+    ...artist("rohit-chaudhary", "Rohit Chaudhary", "Singer / Music Producer"),
+    photo_url: "/artists/rohit-chaudhary.jpg",
+  },
 ];
+
+/** How many artists the home page shows, from the top of the list. */
+export const HOME_ARTIST_COUNT = 4;
