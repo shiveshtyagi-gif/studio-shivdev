@@ -74,6 +74,10 @@ export const ARTISTS: Artist[] = [
     ...artist("jody-sym", "Jody SYM", "Cinematographer"),
     photo_url: "/artists/jody-sym.jpg",
   },
+  {
+    ...artist("steve", "Steve", "Drummer"),
+    photo_url: "/artists/steve.jpg",
+  },
 ];
 
 /** How many artists the home page shows, from the top of the list. */
