@@ -62,6 +62,10 @@ export const ARTISTS: Artist[] = [
     ...artist("saloni-mishra", "Saloni Mishra", "Singer / Composer"),
     photo_url: "/artists/saloni-mishra.jpg",
   },
+  {
+    ...artist("eric", "Eric", "Electric Guitarist"),
+    photo_url: "/artists/eric.jpg",
+  },
 ];
 
 /** How many artists the home page shows, from the top of the list. */
