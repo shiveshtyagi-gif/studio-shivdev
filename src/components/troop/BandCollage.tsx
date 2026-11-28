@@ -7,28 +7,25 @@ const script = Mrs_Saint_Delafield({ weight: "400", subsets: ["latin"] });
 // Where each portrait sits on a 1000-wide poster: left, top, width, height,
 // which side its red patch is on, and whether the patch rises above the photo.
 const SPOTS = [
-  { x: 50, y: 150, w: 335, h: 355, side: "l", up: false },
-  { x: 605, y: 270, w: 335, h: 430, side: "r", up: true },
-  { x: 300, y: 475, w: 320, h: 455, side: "l", up: false },
-  { x: 620, y: 700, w: 320, h: 400, side: "r", up: false },
-  { x: 60, y: 940, w: 320, h: 460, side: "l", up: false },
-  { x: 365, y: 955, w: 305, h: 440, side: "r", up: false },
-  { x: 655, y: 1125, w: 290, h: 390, side: "r", up: false },
+  { x: 50, y: 50, w: 335, h: 355, side: "l", up: false },
+  { x: 605, y: 170, w: 335, h: 430, side: "r", up: true },
+  { x: 300, y: 375, w: 320, h: 455, side: "l", up: false },
+  { x: 620, y: 600, w: 320, h: 400, side: "r", up: false },
+  { x: 60, y: 840, w: 320, h: 460, side: "l", up: false },
+  { x: 365, y: 855, w: 305, h: 440, side: "r", up: false },
+  { x: 655, y: 1025, w: 290, h: 390, side: "r", up: false },
 ];
 
 
-/** The band as a poster-style collage. `children` sit under the logo. */
+/** The band as a poster-style collage, headed by the logo and title.
+ *  `children` sit under the portraits. */
 export function BandCollage({ members, children }: { members: BandMember[]; children?: React.ReactNode }) {
   return (
     <div className="dd">
       <div className="dd-canvas">
         <div className="dd-intro">
-          <p>Our in-house band</p>
-          <h1>
-            Meet the
-            <br />
-            band
-          </h1>
+          <TroopLogo className="dd-logo" eager />
+          <h1>Meet the band</h1>
         </div>
         <ul className="dd-in">
           {members.map((m, i) => {
@@ -52,7 +49,6 @@ export function BandCollage({ members, children }: { members: BandMember[]; chil
             );
           })}
         </ul>
-        <TroopLogo className="dd-logo" />
       </div>
       {children}
     </div>
