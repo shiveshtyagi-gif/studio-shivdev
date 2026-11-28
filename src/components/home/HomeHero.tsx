@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ImageStrip } from "@/components/home/ImageStrip";
+import { SocialLinks } from "@/components/home/SocialLinks";
 
 /** The top of the home page: headline, moving pictures, actions. */
 export function HomeHero() {
@@ -8,9 +9,10 @@ export function HomeHero() {
       <div className="px-4 pt-10 text-center sm:pt-8">
         <p className="ds-eyebrow">Independent music label</p>
         <h1 className="mx-auto mt-4 max-w-4xl text-balance ds-display">Studio Shivdev Originals</h1>
+        <SocialLinks className="mx-auto mt-3" />
       </div>
 
-      <div className="mt-8">
+      <div className="mt-4">
         <ImageStrip />
       </div>
 

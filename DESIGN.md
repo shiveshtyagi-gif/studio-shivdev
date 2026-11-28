@@ -120,6 +120,10 @@ Use the `ds-` classes from `design-system.css`. Add layout utilities next to the
 
 ---
 
+**Social links:** YouTube, Instagram, Spotify and YouTube Music sit under the home headline as text links with small icons (`src/components/home/SocialLinks.tsx`). The addresses are in that file.
+
+---
+
 ## 6. Imagery
 
 - **Cover art:** square, at least 1000×1000 px, JPG or WebP, under 500 KB. Shown with `rounded-xl`.

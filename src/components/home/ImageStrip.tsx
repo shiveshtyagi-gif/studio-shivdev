@@ -114,12 +114,13 @@ const PANELS: Panel[] = [
 /** The strip moves one card in this time, however many cards there are. */
 const SECONDS_PER_CARD = 6;
 
-/** YouTube-style play button, 100 × 70px, in the logo red with a white
- *  triangle, shown in the middle of a linked picture. */
+/** YouTube-style play button in the logo red with a white triangle, shown in
+ *  the middle of a linked picture: 100 × 70px, and 30% smaller (70 × 49px)
+ *  below 640px, where the pictures are smaller too. */
 function PlayIcon() {
   return (
     <span aria-hidden className="pointer-events-none absolute inset-0 grid place-items-center">
-      <svg width="100" height="70" viewBox="0 0 100 70" className="shrink-0">
+      <svg viewBox="0 0 100 70" className="h-[49px] w-[70px] shrink-0 sm:h-[70px] sm:w-[100px]">
         <path
           className="fill-brand-red"
           d="M97.9 11C96.7 6.7 93.3 3.3 89 2.1 81.2 0 50 0 50 0S18.8 0 11 2.1C6.7 3.3 3.3 6.7 2.1 11 0 18.8 0 35 0 35s0 16.2 2.1 24c1.2 4.3 4.6 7.7 8.9 8.9C18.8 70 50 70 50 70s31.2 0 39-2.1c4.3-1.2 7.7-4.6 8.9-8.9C100 51.2 100 35 100 35s0-16.2-2.1-24Z"
