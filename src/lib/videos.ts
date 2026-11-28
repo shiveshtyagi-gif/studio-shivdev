@@ -27,7 +27,7 @@ export const VIDEOS: Video[] = [
   },
   {
     title: "Jagoon Jagoon",
-    credit: "EM Dev x Anva B",
+    credit: "Dev x Anva B",
     youtubeId: "iABalMyV2WY",
     image: "/releases/jagoon-jagoon-960.jpg",
     large: { src: "/releases/jagoon-jagoon-1920.jpg", width: 1920 },
