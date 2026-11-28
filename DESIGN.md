@@ -113,7 +113,7 @@ Use the `ds-` classes from `design-system.css`. Add layout utilities next to the
 
 ```tsx
 <p className="ds-eyebrow">Independent music label</p>
-<h1 className="mt-4 ds-display">New sounds from Studio Shivdev</h1>
+<h1 className="mt-4 ds-display">Studio Shivdev Originals</h1>
 <p className="mt-6 ds-lead">We find, record and release music…</p>
 <Link href="/releases" className="mt-8 ds-btn-primary">Listen to releases</Link>
 ```
