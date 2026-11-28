@@ -21,6 +21,7 @@ export const posterSrcSet = (v: Video) => `${v.image} 960w, ${v.large.src} ${v.l
 export const VIDEOS: Video[] = [
   {
     title: "Betrayal",
+    credit: "Shivesh Tyagi | Dev",
     youtubeId: "7OlT32oFlhU",
     image: "/releases/betrayal-poster-960.jpg",
     large: { src: "/releases/betrayal-poster-1920.jpg", width: 1920 },
