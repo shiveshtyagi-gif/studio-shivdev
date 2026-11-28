@@ -50,6 +50,10 @@ export const ARTISTS: Artist[] = [
     ...artist("vineet-sachan", "Vineet Sachan", "Electric Guitarist"),
     photo_url: "/artists/vineet-sachan.jpg",
   },
+  {
+    ...artist("rudraksha", "Rudraksha", "Singer / Composer / Lyricist"),
+    photo_url: "/artists/rudraksha.jpg",
+  },
 ];
 
 /** How many artists the home page shows, from the top of the list. */
