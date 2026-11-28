@@ -1,3 +1,5 @@
+"use client";
+
 // Pictures in the moving strip. A `src` is a real picture (path in /public);
 // a `fill` is a flat placeholder block in a design-system colour.
 // A picture with `link` opens it in a new tab.
@@ -38,7 +40,14 @@ const PANELS: Panel[] = [
     },
   },
   { fill: "bg-muted" },
-  { fill: "bg-foreground" },
+  {
+    src: "/releases/hum-tum-agar-960.jpg",
+    large: { src: "/releases/hum-tum-agar-1920.jpg", width: 1920 },
+    link: {
+      href: "https://www.youtube.com/watch?v=5792GaAAxAY",
+      label: "Watch Hum Tum Agar on YouTube",
+    },
+  },
   { fill: "bg-surface-2" },
 ];
 
@@ -91,7 +100,14 @@ function PanelSet({ copy = false }: { copy?: boolean }) {
 /** Endless flat strip of pictures that drifts left to right. */
 export function ImageStrip() {
   return (
-    <div className="w-full overflow-hidden py-2">
+    <div
+      className="w-full overflow-hidden py-2"
+      // Tabbing to a picture further along makes the browser scroll this box.
+      // Undo that when focus leaves, so the loop never runs short of cards.
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) e.currentTarget.scrollLeft = 0;
+      }}
+    >
       <div className="ds-marquee flex w-max">
         <PanelSet />
         <PanelSet copy />
