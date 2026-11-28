@@ -12,9 +12,9 @@ export default async function ArtistsPage() {
 
   return (
     <section className="py-16">
-      <h1 className="ds-h1">Artists</h1>
-      <p className="mt-3 max-w-xl text-muted">
-        The voices and producers behind Studio Shivdev.
+      <h1 className="ds-h1 text-center">Artists</h1>
+      <p className="mx-auto mt-3 max-w-xl text-center text-muted">
+        The team behind Studio Shivdev.
       </p>
       <div className="mt-10">
         {artists.length > 0 ? (
