@@ -57,7 +57,7 @@ export function ContactForm() {
       <p className="text-sm text-muted">All fields are required unless marked optional.</p>
 
       <div className="flex flex-col gap-1.5 text-sm">
-        <label htmlFor="contact-name">Name</label>
+        <label htmlFor="contact-name">Your name</label>
         <input {...fieldProps("name")} required maxLength={100} autoComplete="name" />
         {errorText("name")}
       </div>
