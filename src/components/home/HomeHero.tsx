@@ -26,7 +26,7 @@ export async function HomeHero() {
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link href="/contact" className="ds-btn-primary">
-            Send us your music
+            Connect with us
           </Link>
           <Link href="/releases" className="ds-btn-secondary">
             Listen to releases
