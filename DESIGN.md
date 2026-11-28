@@ -17,10 +17,9 @@ Change a token in `design-system.css` and the whole site follows. Don't hard-cod
 
 | Asset | File | Use |
 | --- | --- | --- |
-| Full logo (waveform + STUDIO / SHIVDEV) | `public/brand/studio-shivdev-logo.png` | About page, link previews. Only on black (the wordmark is white): on the About page it sits on a black panel. |
+| Full logo (waveform + STUDIO / SHIVDEV) | `public/brand/studio-shivdev-logo.png` | Footer (160px wide, on the black footer), About page (on a black panel), link previews. Only on black: the wordmark is white. |
 | Waveform mark (SVG) | `src/components/LogoMark.tsx`: `<LogoMark />` | Hero (with `animated`), anywhere the mark appears alone |
 | Header lockup | `<HeaderLogo />` in the same file | Header: name on one line, waveform moving |
-| Two-line lockup | `<Logo />` in the same file | Footer |
 | Browser tab icon | `src/app/icon.svg` | Favicon: red mark on a black rounded square |
 | Link preview | `src/app/opengraph-image.png` | Shared links on WhatsApp, Instagram, X |
 
