@@ -4,7 +4,8 @@ export function HomeBand() {
     // -mb-24 closes the footer's top gap; the footer's own line separates them.
     <section className="ds-bleed -mb-24 bg-background py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 text-center sm:px-6">
-        <h2 className="mx-auto max-w-4xl text-balance ds-display">
+        {/* Styled like the "Our team" label in the section above. */}
+        <h2 className="text-balance ds-eyebrow">
           Meet our <span className="whitespace-nowrap">in-house</span> band
         </h2>
         {/* The band's own logo, in its own colours: don't recolour it. */}
@@ -16,7 +17,7 @@ export function HomeBand() {
           width={1200}
           height={655}
           loading="lazy"
-          className="mx-auto mt-12 h-auto w-full max-w-xl"
+          className="mx-auto mt-10 h-auto w-full max-w-xl"
         />
       </div>
     </section>
