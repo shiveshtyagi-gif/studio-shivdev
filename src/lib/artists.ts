@@ -38,6 +38,10 @@ export const ARTISTS: Artist[] = [
     ...artist("rohit-chaudhary", "Rohit Chaudhary", "Singer / Music Producer / Composer / Lyricist"),
     photo_url: "/artists/rohit-chaudhary.jpg",
   },
+  {
+    ...artist("t-thug", "T-Thug", "Singer / Composer / Lyricist"),
+    photo_url: "/artists/t-thug.jpg",
+  },
 ];
 
 /** How many artists the home page shows, from the top of the list. */
