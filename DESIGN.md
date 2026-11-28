@@ -137,6 +137,10 @@ Use the `ds-` classes from `design-system.css`. Add layout utilities next to the
 
 ---
 
+**The Troop page:** a poster-style collage of the band (`components/troop/BandCollage.tsx`): black-and-white portraits, red patches and signature-style names (Mrs Saint Delafield, used only here). Edit names and roles in `src/lib/band.ts`; photos are `public/band/members/portrait-N.jpg` (3:4).
+
+---
+
 ## 6. Imagery
 
 - **Cover art:** square, at least 1000×1000 px, JPG or WebP, under 500 KB. Shown with `rounded-xl`.

@@ -268,3 +268,44 @@ body:has(.ds-bleed) {
     transform: translateX(calc(-50% + 50% / var(--cards, 1)));
   }
 }
+
+/* ---------------------------------------------------------------
+ * 6. The Troop band collage (components/troop/BandCollage.tsx)
+ * Sizes are in cqw, so the poster scales as one picture; below 700px
+ * the portraits stack instead. --poster is the poster's near-black.
+ * ------------------------------------------------------------- */
+.dd{--poster:#0f0d0c;position:relative;background:var(--poster);color:#fff;overflow:hidden;padding:0 0 8px}
+.dd-canvas{position:relative;max-width:960px;margin:0 auto;container-type:inline-size}
+.dd-in{position:relative;height:176cqw;margin:0;padding:0;list-style:none}
+.dd-intro{position:absolute;top:5cqw;left:60cqw;right:3cqw;text-align:left}
+.dd-intro p{margin:0 0 1.2cqw;font-size:max(11px,1.45cqw);font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--brand-red)}
+.dd-intro h1{margin:0;font-size:4.6cqw;line-height:1;font-weight:900;text-transform:uppercase;letter-spacing:-.01em}
+.dd-card{position:absolute;left:calc(var(--x)*.1cqw);top:calc(var(--y)*.1cqw);width:calc(var(--w)*.1cqw);height:calc(var(--h)*.1cqw)}
+.dd-photo{position:absolute;inset:0;z-index:1}
+.dd-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 28%}
+.dd-patch{position:absolute;z-index:2;width:11.5cqw;height:27cqw;background:var(--brand-red);bottom:-5cqw}
+.dd-l .dd-patch{left:-3.6cqw}
+.dd-r .dd-patch{right:-3.8cqw}
+.dd-up .dd-patch{bottom:auto;top:-8.5cqw}
+.dd-label{position:absolute;z-index:3;bottom:2.5cqw;white-space:nowrap;text-shadow:0 1px 8px rgba(0,0,0,.75);line-height:1.25}
+.dd-l .dd-label{left:-2.4cqw;text-align:left}
+.dd-r .dd-label{right:-2.6cqw;text-align:right}
+.dd-up .dd-label{bottom:auto;top:1cqw}
+.dd-sign{display:block;font-size:8.6cqw;line-height:.8;font-weight:400}
+.dd-role{display:block;margin-top:.5cqw;font-size:max(10px,1.55cqw);font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.dd-who{display:block;font-size:max(9px,1.25cqw);opacity:.85}
+.dd-logo{position:absolute;right:4cqw;bottom:3cqw;width:30cqw}
+@media (max-width:699px){
+ .dd-in{height:auto;display:flex;flex-direction:column;gap:56px;padding:0 16px}
+ .dd-intro{position:static;padding:36px 16px 40px;text-align:right}
+ .dd-intro h1{font-size:34px}
+ .dd-card{position:relative;left:auto;top:auto;width:84%;height:auto;aspect-ratio:4/5}
+ .dd-card.dd-l{align-self:flex-end}
+ .dd-card.dd-r{align-self:flex-start}
+ .dd-patch,.dd-up .dd-patch{width:92px;height:190px;top:auto;bottom:-28px}
+ .dd-l .dd-patch{left:-34px}.dd-r .dd-patch{right:-34px}
+ .dd-label,.dd-up .dd-label{top:auto;bottom:4px}
+ .dd-l .dd-label{left:-24px}.dd-r .dd-label{right:-24px}
+ .dd-sign{font-size:68px}
+ .dd-logo{position:static;display:block;width:200px;margin:72px 16px 32px auto}
+}
