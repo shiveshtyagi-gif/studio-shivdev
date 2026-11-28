@@ -1,19 +1,28 @@
 import type { Metadata } from "next";
 import { PlayIcon } from "@/components/PlayIcon";
+import { VideoStatsLine } from "@/components/VideoStatsLine";
 import { VIDEOS, posterSrcSet, youtubeUrl } from "@/lib/videos";
+import { getVideoStats } from "@/lib/youtube-stats";
 
 export const metadata: Metadata = {
   title: "Releases",
   description: "Music videos from Studio Shivdev. Watch them on YouTube.",
 };
 
-export default function ReleasesPage() {
+export default async function ReleasesPage() {
+  const stats = await getVideoStats();
+
   return (
     <section className="py-16">
       <h1 className="ds-h1">Releases</h1>
       <p className="mt-3 max-w-xl text-muted">
         Music videos from Studio Shivdev. Tap a poster to watch it on YouTube.
       </p>
+      {stats.sample && (
+        <p className="mt-4 inline-block rounded-full border border-dashed border-accent px-4 py-2 text-sm text-accent">
+          Sample numbers for this preview, not real YouTube counts
+        </p>
+      )}
       <ul className="mt-10 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
         {VIDEOS.map((v, i) => (
           <li key={v.youtubeId}>
@@ -38,6 +47,7 @@ export default function ReleasesPage() {
               </span>
               <h2 className="mt-3 font-semibold leading-snug group-hover:text-accent">{v.title}</h2>
               {v.credit && <p className="text-sm text-muted">{v.credit}</p>}
+              <VideoStatsLine stats={stats.byId[v.youtubeId]} />
               <span className="sr-only">Watch on YouTube (opens in new tab)</span>
             </a>
           </li>

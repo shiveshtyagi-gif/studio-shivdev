@@ -124,6 +124,10 @@ Use the `ds-` classes from `design-system.css`. Add layout utilities next to the
 
 ---
 
+**Views and likes:** each release shows its YouTube counts under the credit (`VideoStatsLine`), refreshed about every 5 minutes (`src/lib/youtube-stats.ts`). It needs `YOUTUBE_API_KEY`. Made-up sample numbers appear only in local development without a key, with a label saying so; the live site never shows them.
+
+---
+
 ## 6. Imagery
 
 - **Cover art:** square, at least 1000×1000 px, JPG or WebP, under 500 KB. Shown with `rounded-xl`.
