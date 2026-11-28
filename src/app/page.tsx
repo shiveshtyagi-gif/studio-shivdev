@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { getArtists, getReleases, releaseTypeLabel, type Release } from "@/lib/data";
 import { Artwork, ArtistCard, Chevron, EmptyState, platformsOf } from "@/components/Cards";
-import { HeroCarousel } from "@/components/HeroCarousel";
 import { PremiereHero } from "@/components/PremiereHero";
 import { HERO_ONLY } from "@/lib/site";
 
@@ -42,8 +41,8 @@ export default async function Home() {
 
   return (
     <>
-      {/* Hero: four slides looping every 5 seconds */}
-      <HeroCarousel />
+      {/* Hero: the latest release premiere */}
+      <PremiereHero />
 
       {/* Featured release */}
       {featured ? (
