@@ -53,7 +53,14 @@ const PANELS: Panel[] = [
       label: "Watch The Last Rain on YouTube",
     },
   },
-  { fill: "bg-muted" },
+  {
+    src: "/releases/main-main-naa-960.jpg",
+    large: { src: "/releases/main-main-naa-1920.jpg", width: 1920 },
+    link: {
+      href: "https://www.youtube.com/watch?v=LneuHCkUhIk",
+      label: "Watch Main Main Naa on YouTube",
+    },
+  },
   {
     src: "/releases/hum-tum-agar-960.jpg",
     large: { src: "/releases/hum-tum-agar-1920.jpg", width: 1920 },
