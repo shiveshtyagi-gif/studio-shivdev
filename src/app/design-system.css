@@ -42,6 +42,20 @@
   --font-mono: var(--font-geist-mono);
 }
 
+/* A black band on the white site: put .ds-dark on a section and every
+ * colour token inside it flips. Red is the logo red here (4.7:1 on black). */
+.ds-dark {
+  --background: var(--brand-black);
+  --foreground: var(--brand-white);
+  --accent: var(--brand-red);
+  --muted: rgb(255 255 255 / 0.68);
+  --border: rgb(255 255 255 / 0.14);
+  --surface: rgb(255 255 255 / 0.05);
+  --surface-2: rgb(255 255 255 / 0.1);
+  background: var(--background);
+  color: var(--foreground);
+}
+
 /* ---------------------------------------------------------------
  * 2. Base
  * ------------------------------------------------------------- */

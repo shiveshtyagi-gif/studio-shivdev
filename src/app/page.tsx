@@ -1,6 +1,5 @@
-import Link from "next/link";
 import { getArtists } from "@/lib/data";
-import { ArtistCard } from "@/components/Cards";
+import { HomeArtists } from "@/components/home/HomeArtists";
 import { HomeHero } from "@/components/home/HomeHero";
 
 export default async function Home() {
@@ -9,22 +8,7 @@ export default async function Home() {
   return (
     <>
       <HomeHero />
-
-      {artists.length > 0 && (
-        <section className="py-10">
-          <div className="flex items-end justify-between gap-4">
-            <h2 className="ds-h2">Artists</h2>
-            <Link href="/artists" className="ds-tap text-sm text-muted hover:text-accent">
-              All artists →
-            </Link>
-          </div>
-          <div className="mt-6 grid grid-cols-2 gap-6 sm:grid-cols-3 md:grid-cols-5">
-            {artists.slice(0, 5).map((a) => (
-              <ArtistCard key={a.id} artist={a} />
-            ))}
-          </div>
-        </section>
-      )}
+      {artists.length > 0 && <HomeArtists artists={artists.slice(0, 5)} />}
     </>
   );
 }

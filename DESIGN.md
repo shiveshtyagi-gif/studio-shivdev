@@ -128,6 +128,10 @@ Use the `ds-` classes from `design-system.css`. Add layout utilities next to the
 
 ---
 
+**Black sections:** add `ds-dark` to a section to flip its colours to the black theme. The home page's "Studio Shivdev Artists" band (`HomeArtists.tsx`) uses it, with the same eyebrow and `ds-display` headline as the hero.
+
+---
+
 ## 6. Imagery
 
 - **Cover art:** square, at least 1000×1000 px, JPG or WebP, under 500 KB. Shown with `rounded-xl`.
