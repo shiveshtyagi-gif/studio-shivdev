@@ -181,3 +181,18 @@ body {
 body:has(.ds-bleed) {
   overflow-x: clip;
 }
+
+/* Home hero picture strip: slides one full set of panels, then repeats. */
+.ds-marquee {
+  animation: marquee 48s linear infinite;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ds-marquee {
+    animation: none;
+  }
+}

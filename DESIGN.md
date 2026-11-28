@@ -133,7 +133,7 @@ Use the `ds-` classes from `design-system.css`. Add layout utilities next to the
 - The hero waveform's bars rise and fall gently three times (`.wave-bar`, 2.4s each, scale 0.8 → 1), then rest at full height. Moving content must stop on its own or offer a pause.
 - Release covers grow 3% on hover (motion-safe only).
 - Colour changes on hover use `transition-colors`.
-- **Exception, home hero:** the curved picture strip (`src/components/home/ImageTunnel.tsx`) drifts in an endless loop, by the owner's choice. It has no pause button. Flat colour blocks stand in until real photos are added.
+- **Exception, home hero:** the flat picture strip (`src/components/home/ImageStrip.tsx`, `.ds-marquee`) drifts in an endless loop, by the owner's choice. It has no pause button. Flat colour blocks stand in until real photos are added.
 - All motion stops for people who turn on **Reduce motion**, via `prefers-reduced-motion`.
 
 ---
