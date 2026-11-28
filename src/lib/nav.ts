@@ -10,3 +10,15 @@ export const NAV_LINKS: { href: string; label: string; separate?: boolean }[] = 
 
 // The label's public email address (GoDaddy Professional Email).
 export const CONTACT_EMAIL = "connect@studioshivdev.com";
+
+// Phone, shown as written and dialled as `tel:` (digits only).
+export const CONTACT_PHONE = { display: "+91 79829 59866", tel: "+917982959866" };
+
+// Studio address, from the Studio ShivDev listing on Google Maps.
+export const STUDIO_ADDRESS = {
+  lines: ["2nd Floor, Veer Complex", "Spring Field Colony Market", "Faridabad, Haryana 121003"],
+  /** Opens the Google Maps listing. */
+  mapsUrl: "https://maps.google.com/?cid=8025349363389085825",
+  /** Map shown on the Contact page (no API key needed). */
+  embedUrl: "https://maps.google.com/maps?q=28.4510007,77.3128394&z=16&output=embed",
+};

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CONTACT_EMAIL } from "@/lib/nav";
+import { CONTACT_EMAIL, CONTACT_PHONE, STUDIO_ADDRESS } from "@/lib/nav";
 import { ContactForm } from "./ContactForm";
 
 export const metadata: Metadata = {
@@ -7,24 +7,71 @@ export const metadata: Metadata = {
   description: "Get in touch with Studio Shivdev, or send us your music.",
 };
 
+const label = "text-xs font-bold uppercase tracking-[0.2em] text-muted";
+
 export default function ContactPage() {
   return (
-    <section className="grid gap-12 py-16 md:grid-cols-2">
-      <div>
-        <h1 className="ds-h1">Contact</h1>
-        <p className="mt-4 max-w-md text-lg text-muted">
-          Artists, collaborators, press or fans: we&apos;d love to hear from
-          you. For demos, include a link to your music on SoundCloud, YouTube
-          or a shared folder.
-        </p>
-        <p className="mt-4 text-muted">
-          Prefer email?{" "}
-          <a href={`mailto:${CONTACT_EMAIL}`} className="ds-tap font-semibold text-accent break-all">
-            {CONTACT_EMAIL}
-          </a>
-        </p>
-      </div>
-      <ContactForm />
-    </section>
+    <>
+      <section className="grid gap-12 py-16 md:grid-cols-2">
+        <div>
+          <h1 className="ds-h1">Contact</h1>
+          <p className="mt-4 max-w-md text-lg text-muted">
+            Artists, collaborators, press or fans: we&apos;d love to hear from
+            you. For demos, include a link to your music on SoundCloud, YouTube
+            or a shared folder.
+          </p>
+
+          <dl className="mt-8 grid gap-5">
+            <div>
+              <dt className={label}>Email</dt>
+              <dd>
+                <a href={`mailto:${CONTACT_EMAIL}`} className="ds-tap font-semibold text-accent break-all">
+                  {CONTACT_EMAIL}
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt className={label}>Phone</dt>
+              <dd>
+                <a href={`tel:${CONTACT_PHONE.tel}`} className="ds-tap font-semibold text-accent">
+                  {CONTACT_PHONE.display}
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt className={label}>Studio</dt>
+              <dd className="mt-1">
+                <address className="not-italic leading-relaxed">
+                  {STUDIO_ADDRESS.lines.map((l) => (
+                    <span key={l} className="block">
+                      {l}
+                    </span>
+                  ))}
+                </address>
+                <a
+                  href={STUDIO_ADDRESS.mapsUrl}
+                  target="_blank"
+                  rel="noopener"
+                  className="ds-tap font-semibold text-accent"
+                >
+                  Get directions ↗<span className="sr-only"> (opens Google Maps in a new tab)</span>
+                </a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+        <ContactForm />
+      </section>
+
+      <section className="pb-4">
+        <iframe
+          title="Map: Studio Shivdev, Spring Field Colony, Faridabad"
+          src={STUDIO_ADDRESS.embedUrl}
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+          className="h-80 w-full rounded-2xl border border-line grayscale sm:h-96"
+        />
+      </section>
+    </>
   );
 }
