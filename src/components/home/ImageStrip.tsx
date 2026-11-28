@@ -114,6 +114,19 @@ const PANELS: Panel[] = [
 /** The strip moves one card in this time, however many cards there are. */
 const SECONDS_PER_CARD = 6;
 
+/** 100 × 100px play button shown in the middle of a linked picture. */
+function PlayIcon() {
+  return (
+    <span aria-hidden className="pointer-events-none absolute inset-0 grid place-items-center">
+      <svg width="100" height="100" viewBox="0 0 100 100" className="shrink-0">
+        <circle cx="50" cy="50" r="50" className="fill-white/90" />
+        {/* Nudged right of centre so the triangle looks centred. */}
+        <path d="M39 29v42l35-21-35-21Z" className="fill-accent" />
+      </svg>
+    </span>
+  );
+}
+
 /** One picture or placeholder. `copy` marks the repeat used for the loop:
  *  its link still works with a mouse or finger, but screen readers and the
  *  keyboard skip it, so each link is announced once. */
@@ -142,9 +155,10 @@ function PanelCard({ panel, copy }: { panel: Panel; copy: boolean }) {
       aria-label={`${panel.link.label} (opens in new tab)`}
       aria-hidden={copy || undefined}
       tabIndex={copy ? -1 : undefined}
-      className={`block ${frame}`}
+      className={`relative block ${frame}`}
     >
       {picture}
+      <PlayIcon />
     </a>
   );
 }
