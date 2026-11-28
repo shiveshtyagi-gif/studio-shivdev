@@ -54,6 +54,8 @@ export const ARTISTS: Artist[] = [
     ...artist("rudraksha", "Rudraksha", "Singer / Composer / Lyricist"),
     photo_url: "/artists/rudraksha.jpg",
   },
+  // Photo to come: until then the site shows his initial in the circle.
+  artist("suraj", "Suraj", "Cinematographer"),
 ];
 
 /** How many artists the home page shows, from the top of the list. */
