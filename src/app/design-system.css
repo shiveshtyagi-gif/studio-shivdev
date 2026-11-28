@@ -205,6 +205,7 @@ body:has(.ds-bleed) {
 
 /* Home hero picture strip: slides one full set of panels, then repeats. */
 .ds-marquee {
+  /* ImageStrip sets the duration to suit its number of cards. */
   animation: marquee 48s linear infinite;
 }
 /* Left to right: start one set to the left and slide back to the start. */

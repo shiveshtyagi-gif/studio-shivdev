@@ -69,8 +69,26 @@ const PANELS: Panel[] = [
       label: "Watch Hum Tum Agar on YouTube",
     },
   },
-  { fill: "bg-surface-2" },
+  {
+    src: "/releases/nadan-bandeya-960.jpg",
+    large: { src: "/releases/nadan-bandeya-1920.jpg", width: 1920 },
+    link: {
+      href: "https://www.youtube.com/watch?v=RwzNSJqkZpY",
+      label: "Watch Nadan Bandeya on YouTube",
+    },
+  },
+  {
+    src: "/releases/phir-na-milega-dobara-960.jpg",
+    large: { src: "/releases/phir-na-milega-dobara-1920.jpg", width: 1920 },
+    link: {
+      href: "https://www.youtube.com/watch?v=TOAk76y0xSE",
+      label: "Watch Phir Na Milega Dobara on YouTube",
+    },
+  },
 ];
+
+/** The strip moves one card in this time, however many cards there are. */
+const SECONDS_PER_CARD = 6;
 
 /** One picture or placeholder. `copy` marks the repeat used for the loop:
  *  its link still works with a mouse or finger, but screen readers and the
@@ -129,7 +147,10 @@ export function ImageStrip() {
         if (!e.currentTarget.contains(e.relatedTarget)) e.currentTarget.scrollLeft = 0;
       }}
     >
-      <div className="ds-marquee flex w-max">
+      <div
+        className="ds-marquee flex w-max"
+        style={{ animationDuration: `${PANELS.length * SECONDS_PER_CARD}s` }}
+      >
         <PanelSet />
         <PanelSet copy />
       </div>
