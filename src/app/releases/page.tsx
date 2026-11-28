@@ -1,36 +1,48 @@
 import type { Metadata } from "next";
-import { getReleases } from "@/lib/data";
-import { EmptyState, ReleaseCard } from "@/components/Cards";
+import { PlayIcon } from "@/components/PlayIcon";
+import { VIDEOS, posterSrcSet, youtubeUrl } from "@/lib/videos";
 
 export const metadata: Metadata = {
   title: "Releases",
-  description: "Singles, EPs and albums released by Studio Shivdev.",
+  description: "Music videos from Studio Shivdev. Watch them on YouTube.",
 };
 
-export default async function ReleasesPage() {
-  const releases = await getReleases();
-
+export default function ReleasesPage() {
   return (
     <section className="py-16">
       <h1 className="ds-h1">Releases</h1>
       <p className="mt-3 max-w-xl text-muted">
-        Singles, EPs and albums, newest first. Tap a link to listen on your
-        favourite platform.
+        Music videos from Studio Shivdev. Tap a poster to watch it on YouTube.
       </p>
-      <div className="mt-10">
-        {releases.length > 0 ? (
-          <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
-            {releases.map((r) => (
-              <ReleaseCard key={r.id} release={r} as="h2" />
-            ))}
-          </div>
-        ) : (
-          <EmptyState
-            title="First releases coming soon"
-            body="Our debut releases are on the way. Check back shortly."
-          />
-        )}
-      </div>
+      <ul className="mt-10 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+        {VIDEOS.map((v, i) => (
+          <li key={v.youtubeId}>
+            <a
+              href={youtubeUrl(v.youtubeId)}
+              target="_blank"
+              rel="noopener"
+              className="group block rounded-xl"
+            >
+              <span className="relative block aspect-video overflow-hidden rounded-xl">
+                {/* Plain <img> keeps images off Vercel's image-optimisation quota. */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={v.image}
+                  srcSet={posterSrcSet(v)}
+                  sizes="(min-width: 1024px) 352px, (min-width: 640px) 50vw, 100vw"
+                  alt=""
+                  loading={i < 3 ? "eager" : "lazy"}
+                  className="size-full object-cover transition-transform duration-300 motion-safe:group-hover:scale-[1.03]"
+                />
+                <PlayIcon className="h-[49px] w-[70px]" />
+              </span>
+              <h2 className="mt-3 font-semibold leading-snug group-hover:text-accent">{v.title}</h2>
+              {v.credit && <p className="text-sm text-muted">{v.credit}</p>}
+              <span className="sr-only">Watch on YouTube (opens in new tab)</span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
