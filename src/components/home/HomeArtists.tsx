@@ -8,7 +8,7 @@ export function HomeArtists({ artists }: { artists: Artist[] }) {
     // -mb-24 closes the footer's top gap, so the band runs into the footer.
     <section className="ds-bleed ds-dark -mb-24 py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 text-center sm:px-6">
-        <p className="ds-eyebrow">Our roster</p>
+        <p className="ds-eyebrow">Our team</p>
         <h2 className="mx-auto mt-4 max-w-4xl text-balance ds-display">Studio Shivdev Artists</h2>
 
         {/* Centred rows, so any number of artists sits evenly. */}
