@@ -36,7 +36,7 @@ export function HeaderNav({ pathname }: { pathname: string | null }) {
           {NAV_LINKS.map((l) => {
             const current = isCurrent(pathname, l.href);
             return (
-              <li key={l.href}>
+              <li key={l.href} className={l.separate ? "ds-nav-apart" : undefined}>
                 <Link
                   href={l.href}
                   aria-current={current ? "page" : undefined}
@@ -79,7 +79,13 @@ export function HeaderNav({ pathname }: { pathname: string | null }) {
             {NAV_LINKS.map((l) => {
               const current = isCurrent(pathname, l.href);
               return (
-                <li key={l.href} className="border-t border-line first:border-t-0">
+                <li
+                  key={l.href}
+                  // In the phone menu the separate link gets a heavier line under it.
+                  className={`border-t border-line first:border-t-0 ${
+                    l.separate ? "border-b-4 pb-1" : ""
+                  }`}
+                >
                   <Link
                     href={l.href}
                     aria-current={current ? "page" : undefined}

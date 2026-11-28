@@ -33,7 +33,7 @@ export function SiteFooter() {
         <nav aria-label="Footer">
           <ul className="flex flex-wrap gap-x-6 font-semibold uppercase tracking-wider">
             {NAV_LINKS.map((l) => (
-              <li key={l.href}>
+              <li key={l.href} className={l.separate ? "ds-nav-apart" : undefined}>
                 <Link href={l.href} className="ds-tap hover:text-accent">
                   {l.label}
                 </Link>

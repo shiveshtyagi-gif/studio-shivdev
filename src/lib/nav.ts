@@ -1,7 +1,8 @@
 // Main site navigation, shared by the header (client) and footer (server).
-export const NAV_LINKS = [
+// `separate` sets a link apart from the ones after it with a dividing line.
+export const NAV_LINKS: { href: string; label: string; separate?: boolean }[] = [
+  { href: "/the-troop", label: "The Troop", separate: true },
   { href: "/artists", label: "Artists" },
-  { href: "/the-troop", label: "The Troop" },
   { href: "/releases", label: "Releases" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },

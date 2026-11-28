@@ -162,6 +162,20 @@ body {
   }
 }
 
+/* A navigation item set apart from those after it: a short upright line
+ * in menu rows (header and footer). */
+.ds-nav-apart {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+.ds-nav-apart::after {
+  content: "";
+  width: 1px;
+  height: 1.25rem;
+  background: color-mix(in srgb, var(--foreground) 30%, transparent);
+}
+
 /* ---------------------------------------------------------------
  * 4. Motion
  * ------------------------------------------------------------- */
