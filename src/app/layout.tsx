@@ -30,10 +30,10 @@ export const metadata: Metadata = {
   },
 };
 
-// Black browser bar on phones, to match the site.
+// White browser bar on phones, to match the site.
 export const viewport: Viewport = {
-  themeColor: "#000000",
-  colorScheme: "dark",
+  themeColor: "#ffffff",
+  colorScheme: "light",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

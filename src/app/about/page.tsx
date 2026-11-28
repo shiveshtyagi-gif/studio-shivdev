@@ -39,14 +39,17 @@ export default function AboutPage() {
             </p>
           </div>
         </div>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/brand/studio-shivdev-logo.png"
-          alt="Studio Shivdev"
-          width={1110}
-          height={850}
-          className="mx-auto w-full max-w-sm"
-        />
+        {/* The full logo has a white wordmark, so it sits on a black panel. */}
+        <div className="mx-auto w-full max-w-sm rounded-2xl bg-brand-black p-6">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/brand/studio-shivdev-logo.png"
+            alt="Studio Shivdev"
+            width={1110}
+            height={850}
+            className="w-full"
+          />
+        </div>
       </div>
 
       <div className="mt-14 grid gap-6 sm:grid-cols-3">

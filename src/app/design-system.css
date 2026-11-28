@@ -8,24 +8,27 @@
 /* ---------------------------------------------------------------
  * 1. Tokens
  * Three brand colours only: logo red, black, white. Every grey is
- * white at reduced opacity on black, not an extra colour.
+ * black at reduced opacity on white, not an extra colour.
  * ------------------------------------------------------------- */
 :root {
   --brand-red: #e91d24;
   --brand-black: #000000;
   --brand-white: #ffffff;
 
-  --background: var(--brand-black);
-  --foreground: var(--brand-white);
-  --accent: var(--brand-red);
+  --background: var(--brand-white);
+  --foreground: var(--brand-black);
+  /* A slightly deeper red for text and button fills: 5.5:1 against white.
+   * The logo mark keeps the exact logo red. */
+  --accent: #d0161d;
   --accent-ink: var(--brand-white); /* text on red */
-  --muted: rgb(255 255 255 / 0.68); /* secondary text */
-  --border: rgb(255 255 255 / 0.14); /* hairlines, card borders */
-  --surface: rgb(255 255 255 / 0.05); /* cards, inputs */
-  --surface-2: rgb(255 255 255 / 0.1); /* raised panels, placeholders */
+  --muted: rgb(0 0 0 / 0.64); /* secondary text */
+  --border: rgb(0 0 0 / 0.14); /* hairlines, card borders */
+  --surface: rgb(0 0 0 / 0.03); /* cards, inputs */
+  --surface-2: rgb(0 0 0 / 0.07); /* raised panels, placeholders */
 }
 
 @theme inline {
+  --color-brand-black: var(--brand-black);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-accent: var(--accent);
@@ -42,7 +45,7 @@
  * 2. Base
  * ------------------------------------------------------------- */
 html {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
@@ -55,8 +58,8 @@ body {
   color: var(--accent-ink);
 }
 
-/* Keyboard focus: a solid 2px white ring with a gap, on every control.
- * White on black is 21:1, and the gap keeps it clear of red fills. */
+/* Keyboard focus: a solid 2px black ring with a gap, on every control.
+ * Black on white is 21:1, and the gap keeps it clear of red fills. */
 :focus-visible {
   outline: 2px solid var(--foreground);
   outline-offset: 3px;

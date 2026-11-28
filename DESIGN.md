@@ -17,7 +17,7 @@ Change a token in `design-system.css` and the whole site follows. Don't hard-cod
 
 | Asset | File | Use |
 | --- | --- | --- |
-| Full logo (waveform + STUDIO / SHIVDEV) | `public/brand/studio-shivdev-logo.png` | About page, link previews. Black backgrounds only (the wordmark is white). |
+| Full logo (waveform + STUDIO / SHIVDEV) | `public/brand/studio-shivdev-logo.png` | About page, link previews. Only on black (the wordmark is white): on the About page it sits on a black panel. |
 | Waveform mark (SVG) | `src/components/LogoMark.tsx`: `<LogoMark />` | Hero (with `animated`), anywhere the mark appears alone |
 | Header lockup | `<HeaderLogo />` in the same file | Header: name on one line, waveform moving |
 | Two-line lockup | `<Logo />` in the same file | Footer |
@@ -25,7 +25,7 @@ Change a token in `design-system.css` and the whole site follows. Don't hard-cod
 | Link preview | `src/app/opengraph-image.png` | Shared links on WhatsApp, Instagram, X |
 
 **Logo rules**
-- Keep the waveform red (`--brand-red`) on black. Never recolour, stretch, outline or add effects.
+- Keep the waveform red (`--brand-red`). Never recolour, stretch, outline or add effects.
 - Leave clear space around the mark of at least the width of one bar.
 - Minimum size: 24px tall for the mark and 28px for the header lockup.
 - `LogoMark` is redrawn from the original logo's exact bar positions. If the logo changes, update the `BARS` table there and `icon.svg`.
@@ -34,27 +34,27 @@ Change a token in `design-system.css` and the whole site follows. Don't hard-cod
 
 ## 2. Colour
 
-Only three colours. Every grey is white at lower opacity on black, never an extra hue.
+Only three colours, on a **white theme**. Every grey is black at lower opacity on white, never an extra hue. This section replaces the earlier black theme.
 
 | Token | Value | Tailwind class | Use |
 | --- | --- | --- | --- |
-| `--brand-red` / `--accent` | `#E91D24` | `bg-accent`, `text-accent`, `border-accent` | Logo, primary button, eyebrows, hover states, links, error text |
-| `--brand-black` / `--background` | `#000000` | `bg-background` | Page background |
-| `--brand-white` / `--foreground` | `#FFFFFF` | `text-foreground` | Headings, body text |
+| `--brand-red` | `#E91D24` | | The logo mark only |
+| `--accent` | `#D0161D` | `bg-accent`, `text-accent`, `border-accent` | Primary button, eyebrows, hover states, links, error text |
+| `--brand-white` / `--background` | `#FFFFFF` | `bg-background` | Page background |
+| `--brand-black` / `--foreground` | `#000000` | `text-foreground`, `bg-brand-black` | Headings, body text; panel behind the full logo |
 | `--accent-ink` | white | `text-accent-ink` | Text on red |
-| `--muted` | white at 68% | `text-muted` | Secondary text, captions, nav links |
-| `--border` | white at 14% | `border-line` | Hairlines, card and input borders |
-| `--surface` | white at 5% | `bg-surface` | Cards, inputs |
-| `--surface-2` | white at 10% | `bg-surface-2` | Raised panels, image placeholders |
+| `--muted` | black at 64% | `text-muted` | Secondary text, captions, nav links |
+| `--border` | black at 14% | `border-line` | Hairlines, card and input borders |
+| `--surface` | black at 3% | `bg-surface` | Cards, inputs |
+| `--surface-2` | black at 7% | `bg-surface-2` | Raised panels, image placeholders |
 
 **Contrast (WCAG)**
 
 | Pair | Ratio | Result |
 | --- | --- | --- |
-| White on black | 21:1 | AA / AAA |
-| Muted text on black | about 9.4:1 | AA / AAA |
-| Red on black (eyebrows, links) | 4.7:1 | AA |
-| White on red (primary button) | 4.5:1 (4.49) | At the AA line for small text. Keep button text bold and uppercase, and don't put long or small text on red. |
+| Black on white | 21:1 | AA / AAA |
+| Muted text on white | about 7:1 | AA / AAA |
+| `--accent` on white, and white on `--accent` | 5.5:1 | AA |
 
 **Red is for emphasis.** Use one red call to action per view, plus eyebrows and hovers. Big blocks of red compete with the logo.
 
@@ -144,7 +144,7 @@ Use the `ds-` classes from `design-system.css`. Add layout utilities next to the
 
 - Every image has `alt` text. The decorative logo mark is `aria-hidden`.
 - Form fields have visible labels, and "All fields are required." sits above the form. Each error appears under its field, the field is marked invalid, and focus moves to the first one. Success uses `role="status"` and takes focus.
-- Focus is visible everywhere: a solid 2px white ring with a 3px gap (`:focus-visible` in `design-system.css`).
+- Focus is visible everywhere: a solid 2px black ring with a 3px gap (`:focus-visible` in `design-system.css`).
 - Every page starts with a "Skip to content" link, shown when focused.
 - Tap targets are at least 44px tall (`ds-tap`, `ds-chip`, buttons); platform links in release cards are at least 32px.
 - Links that open a new tab show ↗ and say "(opens in new tab)" to screen readers (`NewTabHint`).
