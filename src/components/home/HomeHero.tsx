@@ -29,7 +29,7 @@ export async function HomeHero() {
             Connect with us
           </Link>
           <Link href="/releases" className="ds-btn-secondary">
-            Listen to releases
+            Listen to our music
           </Link>
         </div>
       </div>
