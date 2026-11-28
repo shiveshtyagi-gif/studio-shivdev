@@ -56,6 +56,8 @@ export const ARTISTS: Artist[] = [
   },
   // Photo to come: until then the site shows his initial in the circle.
   artist("suraj", "Suraj", "Cinematographer"),
+  // Photo to come.
+  artist("rana", "Rana", "Rapper / Music Producer"),
 ];
 
 /** How many artists the home page shows, from the top of the list. */
