@@ -21,7 +21,14 @@ const PANELS: Panel[] = [
       label: "Watch Betrayal on YouTube",
     },
   },
-  { fill: "bg-accent" },
+  {
+    src: "/releases/jagoon-jagoon-960.jpg",
+    large: { src: "/releases/jagoon-jagoon-1920.jpg", width: 1920 },
+    link: {
+      href: "https://www.youtube.com/watch?v=iABalMyV2WY",
+      label: "Watch Jagoon Jagoon on YouTube",
+    },
+  },
   {
     src: "/releases/doobe-rehne-de-960.jpg",
     large: { src: "/releases/doobe-rehne-de-1280.jpg", width: 1280 },
@@ -30,7 +37,14 @@ const PANELS: Panel[] = [
       label: "Watch Doobe Rehne De on YouTube",
     },
   },
-  { fill: "bg-surface-2" },
+  {
+    src: "/releases/khidki-960.jpg",
+    large: { src: "/releases/khidki-1920.jpg", width: 1920 },
+    link: {
+      href: "https://www.youtube.com/watch?v=uUwvdIh4Wos",
+      label: "Watch Khidki on YouTube",
+    },
+  },
   {
     src: "/releases/the-last-rain-960.jpg",
     large: { src: "/releases/the-last-rain-1920.jpg", width: 1920 },
