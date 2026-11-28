@@ -18,7 +18,7 @@ function PanelSet() {
   return (
     <div className="flex shrink-0 gap-3 pr-3 sm:gap-4 sm:pr-4">
       {PANELS.map((p, i) => (
-        <div key={i} className="aspect-[4/3] h-52 shrink-0 overflow-hidden rounded-xl sm:h-80">
+        <div key={i} className="aspect-video h-40 shrink-0 overflow-hidden rounded-xl sm:h-80">
           {"src" in p ? (
             // Plain <img> keeps images off Vercel's image-optimisation quota.
             // eslint-disable-next-line @next/next/no-img-element
@@ -32,7 +32,7 @@ function PanelSet() {
   );
 }
 
-/** Endless flat strip of pictures that drifts sideways. Decorative. */
+/** Endless flat strip of pictures that drifts left to right. Decorative. */
 export function ImageStrip() {
   return (
     <div aria-hidden className="w-full overflow-hidden">

@@ -186,9 +186,13 @@ body:has(.ds-bleed) {
 .ds-marquee {
   animation: marquee 48s linear infinite;
 }
+/* Left to right: start one set to the left and slide back to the start. */
 @keyframes marquee {
-  to {
+  from {
     transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
   }
 }
 @media (prefers-reduced-motion: reduce) {
