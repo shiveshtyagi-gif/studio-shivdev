@@ -85,6 +85,22 @@ const PANELS: Panel[] = [
       label: "Watch Phir Na Milega Dobara on YouTube",
     },
   },
+  {
+    src: "/releases/roohani-960.jpg",
+    large: { src: "/releases/roohani-1280.jpg", width: 1280 },
+    link: {
+      href: "https://www.youtube.com/watch?v=enn5ppZmf3g",
+      label: "Watch Roohani on YouTube",
+    },
+  },
+  {
+    src: "/releases/tumse-baate-kam-960.jpg",
+    large: { src: "/releases/tumse-baate-kam-1280.jpg", width: 1280 },
+    link: {
+      href: "https://www.youtube.com/watch?v=DS5UKxEHcgI",
+      label: "Watch Tumse Baate Kam on YouTube",
+    },
+  },
 ];
 
 /** The strip moves one card in this time, however many cards there are. */
