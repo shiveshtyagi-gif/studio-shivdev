@@ -22,11 +22,14 @@ function Count({ n, word, icon }: { n: number; word: string; icon: React.ReactNo
   );
 }
 
-/** "12K views · 860 likes" under a release. Shows only the counts it has. */
+/** "12K views · 860 likes · 74 comments" under a release. Shows only the
+ *  counts it has. */
 export function VideoStatsLine({ stats }: { stats: VideoStats | undefined }) {
-  if (stats?.views === undefined && stats?.likes === undefined) return null;
+  if (!stats || [stats.views, stats.likes, stats.comments].every((n) => n === undefined)) {
+    return null;
+  }
   return (
-    <p className="mt-1.5 flex flex-wrap gap-x-4 text-sm text-muted">
+    <p className="mt-1.5 flex flex-wrap gap-x-3 text-sm text-muted">
       {stats.views !== undefined && (
         <Count
           n={stats.views}
@@ -44,6 +47,13 @@ export function VideoStatsLine({ stats }: { stats: VideoStats | undefined }) {
           n={stats.likes}
           word="like"
           icon={<path d="M7 11v9H4a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3Zm0 0 4-8a2.5 2.5 0 0 1 2.5 2.8L13 9h5.5a2 2 0 0 1 2 2.4l-1.4 7a2 2 0 0 1-2 1.6H7" />}
+        />
+      )}
+      {stats.comments !== undefined && (
+        <Count
+          n={stats.comments}
+          word="comment"
+          icon={<path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.7A8.4 8.4 0 1 1 21 11.5Z" />}
         />
       )}
     </p>

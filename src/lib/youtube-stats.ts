@@ -2,12 +2,13 @@ import "server-only";
 import { cacheLife } from "next/cache";
 import { VIDEOS } from "@/lib/videos";
 
-// View and like counts for the label's videos, from the YouTube Data API.
+// View, like and comment counts for the label's videos, from the YouTube Data API.
 // The key lives only in the YOUTUBE_API_KEY environment variable (.env.local,
 // and Vercel → Settings → Environment Variables).
 
-/** A count is left out when YouTube doesn't give it (e.g. likes hidden). */
-export type VideoStats = { views?: number; likes?: number };
+/** A count is left out when YouTube doesn't give it (likes hidden, or
+ *  comments turned off). */
+export type VideoStats = { views?: number; likes?: number; comments?: number };
 
 export type StatsResult = {
   /** True when the numbers are made up for a local preview. */
@@ -25,7 +26,7 @@ function sampleStats(): Record<string, VideoStats> {
   return Object.fromEntries(
     VIDEOS.map((v, i) => [
       v.youtubeId,
-      { views: 12400 - i * 870, likes: 860 - i * 57 },
+      { views: 12400 - i * 870, likes: 860 - i * 57, comments: 74 - i * 5 },
     ]),
   );
 }
@@ -63,12 +64,16 @@ export async function getVideoStats(): Promise<StatsResult> {
         break;
       }
       const data: {
-        items?: { id: string; statistics?: { viewCount?: string; likeCount?: string } }[];
+        items?: {
+          id: string;
+          statistics?: { viewCount?: string; likeCount?: string; commentCount?: string };
+        }[];
       } = await res.json();
       for (const item of data.items ?? []) {
         byId[item.id] = {
           views: toCount(item.statistics?.viewCount),
           likes: toCount(item.statistics?.likeCount),
+          comments: toCount(item.statistics?.commentCount),
         };
       }
     }
