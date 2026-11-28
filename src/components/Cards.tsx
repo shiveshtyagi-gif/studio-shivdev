@@ -57,7 +57,7 @@ export function ArtistCard({
 }) {
   return (
     <Link href={`/artists/${artist.slug}`} className="group block rounded-xl">
-      <Artwork src={artist.photo_url} alt="" name={artist.name} rounded="rounded-full" />
+      <Artwork src={artist.photo_url} alt="" name={artist.name} rounded="rounded-full ring-1 ring-line" />
       <Heading className="mt-3 text-center font-semibold group-hover:text-accent">
         {artist.name}
       </Heading>
