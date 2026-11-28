@@ -4,7 +4,7 @@
 
 export type Video = {
   title: string;
-  /** Names as printed on the poster. */
+  /** Artist names. The joint credit is always "Shivesh Tyagi | Dev". */
   credit?: string;
   youtubeId: string;
   /** 960px-wide picture. */
@@ -41,7 +41,7 @@ export const VIDEOS: Video[] = [
   },
   {
     title: "Khidki",
-    credit: "EM Dev, Shivesh Tyagi",
+    credit: "Shivesh Tyagi | Dev",
     youtubeId: "uUwvdIh4Wos",
     image: "/releases/khidki-960.jpg",
     large: { src: "/releases/khidki-1920.jpg", width: 1920 },
@@ -69,28 +69,28 @@ export const VIDEOS: Video[] = [
   },
   {
     title: "Nadan Bandeya",
-    credit: "Shivesh Tyagi | EM Dev",
+    credit: "Shivesh Tyagi | Dev",
     youtubeId: "RwzNSJqkZpY",
     image: "/releases/nadan-bandeya-960.jpg",
     large: { src: "/releases/nadan-bandeya-1920.jpg", width: 1920 },
   },
   {
     title: "Phir Na Milega Dobara",
-    credit: "Shivesh Tyagi x Dev",
+    credit: "Shivesh Tyagi | Dev",
     youtubeId: "TOAk76y0xSE",
     image: "/releases/phir-na-milega-dobara-960.jpg",
     large: { src: "/releases/phir-na-milega-dobara-1920.jpg", width: 1920 },
   },
   {
     title: "Roohani",
-    credit: "Shivesh Tyagi | EM Dev",
+    credit: "Shivesh Tyagi | Dev",
     youtubeId: "enn5ppZmf3g",
     image: "/releases/roohani-960.jpg",
     large: { src: "/releases/roohani-1280.jpg", width: 1280 },
   },
   {
     title: "Tumse Baate Kam",
-    credit: "Shivesh Tyagi | EM Dev",
+    credit: "Shivesh Tyagi | Dev",
     youtubeId: "DS5UKxEHcgI",
     image: "/releases/tumse-baate-kam-960.jpg",
     large: { src: "/releases/tumse-baate-kam-1280.jpg", width: 1280 },
