@@ -124,9 +124,11 @@ Use the `ds-` classes from `design-system.css`. Add layout utilities next to the
 
 ---
 
-**Views, likes and comments:** each release shows its YouTube counts under the song title (`VideoStatsLine`); no artist names are listed on the page, refreshed about every 5 minutes (`src/lib/youtube-stats.ts`). It needs `YOUTUBE_API_KEY`. Made-up sample numbers appear only in local development without a key, with a label saying so; the live site never shows them.
+**Views, likes and comments:** each release shows its YouTube counts under the song title (`VideoStatsLine`), refreshed about every 5 minutes (`src/lib/youtube-stats.ts`). No artist names are listed on that page. It needs `YOUTUBE_API_KEY`. Made-up sample numbers appear only in local development without a key, with a label saying so; the live site never shows them.
 
 ---
+
+**Artists:** names, roles, photos and links are listed in `src/lib/artists.ts`, in display order. Anything left as `null` is hidden; without a photo, the initial is shown.
 
 **Black sections:** add `ds-dark` to a section to flip its colours to the black theme. The home page's "Studio Shivdev Artists" band (`HomeArtists.tsx`) uses it, with the same eyebrow and `ds-display` headline as the hero.
 

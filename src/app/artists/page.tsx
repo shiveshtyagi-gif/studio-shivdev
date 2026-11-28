@@ -4,7 +4,7 @@ import { ArtistCard, EmptyState } from "@/components/Cards";
 
 export const metadata: Metadata = {
   title: "Artists",
-  description: "Meet the artists signed to Studio Shivdev.",
+  description: "Meet the team behind Studio Shivdev.",
 };
 
 export default async function ArtistsPage() {

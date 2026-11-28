@@ -2,13 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import {
-  getArtist,
-  getArtists,
-  getReleasesByArtist,
-  spotifyEmbedUrl,
-} from "@/lib/data";
-import { EmptyState, NewTabHint, ReleaseCard } from "@/components/Cards";
+import { getArtist, getArtists, spotifyEmbedUrl } from "@/lib/data";
+import { NewTabHint } from "@/components/Cards";
 
 // Cache Components needs at least one slug to prerender. Until the first
 // artist is added, a placeholder slug prerenders the "not found" page.
@@ -27,7 +22,7 @@ export async function generateMetadata(
   if (!artist) return { title: "Artist not found" };
   return {
     title: artist.name,
-    description: artist.bio?.slice(0, 160) ?? `${artist.name} on Studio Shivdev.`,
+    description: artist.bio?.slice(0, 160) ?? `${artist.name}, ${artist.role}, at Studio Shivdev.`,
     openGraph: artist.photo_url ? { images: [artist.photo_url] } : undefined,
   };
 }
@@ -37,7 +32,6 @@ async function ArtistDetails({ params }: Pick<PageProps<"/artists/[slug]">, "par
   const artist = await getArtist(slug);
   if (!artist) notFound();
 
-  const releases = await getReleasesByArtist(artist.id);
   const embed = spotifyEmbedUrl(artist.spotify_url);
   const socials = [
     { label: "Spotify", url: artist.spotify_url },
@@ -67,6 +61,7 @@ async function ArtistDetails({ params }: Pick<PageProps<"/artists/[slug]">, "par
           <h1 className="ds-h1 sm:text-5xl">
             {artist.name}
           </h1>
+          <p className="mt-3 ds-lead">{artist.role}</p>
           {artist.bio && (
             <p className="mt-5 whitespace-pre-line leading-relaxed text-muted">
               {artist.bio}
@@ -100,23 +95,11 @@ async function ArtistDetails({ params }: Pick<PageProps<"/artists/[slug]">, "par
         </div>
       </div>
 
-      <section className="mt-16">
-        <h2 className="ds-h2">Releases</h2>
-        <div className="mt-6">
-          {releases.length > 0 ? (
-            <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
-              {releases.map((r) => (
-                <ReleaseCard key={r.id} release={r} />
-              ))}
-            </div>
-          ) : (
-            <EmptyState
-              title="New music on the way"
-              body={`${artist.name}'s first Studio Shivdev release is coming soon.`}
-            />
-          )}
-        </div>
-      </section>
+      <div className="mt-16">
+        <Link href="/releases" className="ds-btn-secondary">
+          Studio Shivdev releases
+        </Link>
+      </div>
     </>
   );
 }

@@ -72,7 +72,7 @@ export default async function DevGallery() {
         Dev gallery
       </h1>
       <p className="mt-3 max-w-2xl text-muted">
-        Every screen at desktop and phone width, with live data from Supabase.
+        Every screen at desktop and phone width, with the live site data.
         This page isn&apos;t linked from the site or shown in search results.
       </p>
 

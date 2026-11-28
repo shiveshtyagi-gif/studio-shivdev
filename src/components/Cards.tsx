@@ -1,10 +1,5 @@
 import Link from "next/link";
-import {
-  type Artist,
-  type Release,
-  formatReleaseDate,
-  releaseTypeLabel,
-} from "@/lib/data";
+import type { Artist } from "@/lib/data";
 
 type HeadingLevel = "h2" | "h3";
 
@@ -22,10 +17,13 @@ export function NewTabHint() {
 function Artwork({
   src,
   alt,
+  name,
   rounded = "rounded-xl",
 }: {
   src: string | null;
   alt: string;
+  /** Its initial stands in when there is no picture. */
+  name: string;
   rounded?: string;
 }) {
   if (!src) {
@@ -34,7 +32,7 @@ function Artwork({
         aria-hidden
         className={`grid aspect-square w-full place-items-center bg-gradient-to-br from-surface-2 to-surface text-4xl font-semibold text-muted ${rounded}`}
       >
-        {alt.charAt(0).toUpperCase()}
+        {name.charAt(0).toUpperCase()}
       </div>
     );
   }
@@ -50,91 +48,6 @@ function Artwork({
   );
 }
 
-/**
- * One release in a grid. The cover and title open the first available
- * platform; each platform also has its own link. `as` sets the title's
- * heading level so the page outline never skips a level.
- */
-export function ReleaseCard({
-  release,
-  as: Heading = "h3",
-}: {
-  release: Release;
-  as?: HeadingLevel;
-}) {
-  const platforms = [
-    { label: "Spotify", url: release.spotify_url },
-    { label: "YouTube", url: release.youtube_url },
-    { label: "Apple Music", url: release.apple_music_url },
-  ].filter((p): p is { label: string; url: string } => Boolean(p.url));
-  const listen = platforms[0];
-  const meta = [
-    release.type ? releaseTypeLabel[release.type] : null,
-    formatReleaseDate(release.release_date),
-  ]
-    .filter(Boolean)
-    .join(" · ");
-
-  const coverAndTitle = (
-    <>
-      <span className="block overflow-hidden rounded-xl">
-        <span className="block transition-transform duration-300 motion-safe:group-hover/cover:scale-[1.03]">
-          <Artwork src={release.cover_url} alt="" />
-        </span>
-      </span>
-      <Heading className="mt-3 font-semibold leading-snug group-hover/cover:text-accent">
-        {release.title}
-      </Heading>
-    </>
-  );
-
-  return (
-    <article>
-      {listen ? (
-        <a
-          href={listen.url}
-          target="_blank"
-          rel="noopener"
-          className="group/cover block rounded-xl"
-          aria-label={`${release.title}: listen on ${listen.label} (opens in new tab)`}
-        >
-          {coverAndTitle}
-        </a>
-      ) : (
-        coverAndTitle
-      )}
-      {release.artist && (
-        <Link
-          href={`/artists/${release.artist.slug}`}
-          className="inline-flex min-h-6 items-center text-sm text-muted hover:text-accent"
-        >
-          {release.artist.name}
-        </Link>
-      )}
-      <p className="text-xs text-muted">{meta}</p>
-      <div className="mt-1 flex flex-wrap gap-x-4 text-sm font-medium">
-        {platforms.map((p) => (
-          <a
-            key={p.label}
-            href={p.url}
-            target="_blank"
-            rel="noopener"
-            className="inline-flex min-h-8 items-center text-accent hover:underline"
-          >
-            {p.label}
-            <NewTabHint />
-          </a>
-        ))}
-        {!listen && (
-          <span className="inline-flex min-h-8 items-center text-xs text-muted">
-            Links coming soon
-          </span>
-        )}
-      </div>
-    </article>
-  );
-}
-
 export function ArtistCard({
   artist,
   as: Heading = "h3",
@@ -144,10 +57,11 @@ export function ArtistCard({
 }) {
   return (
     <Link href={`/artists/${artist.slug}`} className="group block rounded-xl">
-      <Artwork src={artist.photo_url} alt="" rounded="rounded-full" />
+      <Artwork src={artist.photo_url} alt="" name={artist.name} rounded="rounded-full" />
       <Heading className="mt-3 text-center font-semibold group-hover:text-accent">
         {artist.name}
       </Heading>
+      <p className="mt-1 text-center text-sm text-muted">{artist.role}</p>
     </Link>
   );
 }
