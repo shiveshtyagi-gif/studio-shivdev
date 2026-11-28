@@ -11,30 +11,22 @@ const POSTER: Panel = { src: "/releases/betrayal-poster-960.jpg" };
 const fill = (css: string): Panel => ({ fill: css });
 
 const PANELS: Panel[] = [
+  POSTER,
   fill("linear-gradient(160deg,#e91d24,#3d0507)"),
-  fill("linear-gradient(200deg,#2a2a2a,#000)"),
-  fill("radial-gradient(circle at 30% 30%,#ff6a6f,#a50f15 70%)"),
-  POSTER,
   fill("linear-gradient(140deg,#fff,#bdbdbd)"),
-  fill("linear-gradient(180deg,#7a0c10,#000)"),
-  fill("repeating-linear-gradient(90deg,#e91d24 0 8px,#8f0d12 8px 16px)"),
-  fill("linear-gradient(160deg,#555,#111)"),
-  fill("radial-gradient(circle at 70% 60%,#e91d24,#000 70%)"),
-  fill("linear-gradient(200deg,#ff3a41,#b3141a)"),
-  fill("linear-gradient(150deg,#1c1c1c,#6b0a0e)"),
-  POSTER,
+  fill("radial-gradient(circle at 30% 30%,#ff6a6f,#a50f15 70%)"),
+  fill("linear-gradient(160deg,#5c5c5c,#242424)"),
+  fill("repeating-linear-gradient(90deg,#e91d24 0 14px,#8f0d12 14px 28px)"),
   fill("linear-gradient(180deg,#e8e8e8,#8a8a8a)"),
-  fill("linear-gradient(130deg,#000,#e91d24 120%)"),
-  fill("radial-gradient(circle at 50% 40%,#444,#000 75%)"),
-  fill("linear-gradient(170deg,#c9151c,#2b0204)"),
+  fill("linear-gradient(200deg,#ff3a41,#8f0d12)"),
 ];
 
-const SECONDS_PER_PANEL = 4;
+const SECONDS_PER_PANEL = 6;
 const HALF = PANELS.length / 2;
 
 // Sizes below are for a 1200px-wide screen and scale with the real width.
 /** Distance from the centre of the strip: panels widen toward the edges. */
-const xAt = (s: number) => Math.sign(s) * (45 * Math.abs(s) + 6.5 * s * s);
+const xAt = (s: number) => Math.sign(s) * (150 * Math.abs(s) + 21 * s * s);
 /** Panel height at a distance from the centre: small in the middle, tall at
  *  the sides, which gives the look of standing inside a curved wall. */
 const heightAt = (x: number) => 74 + 430 * (x / 600) ** 2;

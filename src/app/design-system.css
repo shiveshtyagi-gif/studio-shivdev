@@ -172,31 +172,15 @@ body {
 }
 
 /* ---------------------------------------------------------------
- * 5. Home hero (light first screen, edge to edge)
+ * 5. Home hero (black, edge to edge)
  * ------------------------------------------------------------- */
-@theme inline {
-  --color-hero-ink: #161414;
-}
-
-/* The hero has its own header, so the site header is hidden on that page.
- * Next.js keeps the previous page in the DOM with an inline display:none
- * after navigating away, so only a hero that is showing counts. */
-body:has(#home-hero:not([style*="display: none"])) > header {
-  display: none;
-}
 body:has(#home-hero) {
   overflow-x: clip;
 }
 
 .home-hero {
-  --foreground: var(--brand-black);
   margin-inline: calc(50% - 50vw);
-  color: var(--brand-black);
-  background-color: #e6e6e6;
-  background-image: radial-gradient(rgb(0 0 0 / 0.09) 1px, transparent 1.4px);
+  background-color: var(--brand-black);
+  background-image: radial-gradient(rgb(255 255 255 / 0.1) 1px, transparent 1.4px);
   background-size: 14px 14px;
-}
-/* White focus ring on the dark boxes, black elsewhere on the light hero. */
-.home-hero .bg-hero-ink :focus-visible {
-  outline-color: var(--brand-white);
 }
