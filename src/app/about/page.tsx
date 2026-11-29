@@ -16,6 +16,11 @@ const compact = new Intl.NumberFormat("en", { notation: "compact", maximumFracti
 // What we do. Each card has a title, a line of text and a simple line icon.
 const strengths = [
   {
+    title: "Fair deal for artists",
+    body: "Fair deals, clear terms, and artists who keep their creative voice.",
+    icon: <path d="M12 3v18M7 21h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0L5 7Zm14 0-3 6a3 3 0 0 0 6 0l-3-6Z" />,
+  },
+  {
     title: "Original music",
     body: "Our own songs, from the first line of a lyric to the final mix.",
     icon: <path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm11-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />,
@@ -54,6 +59,11 @@ const strengths = [
     title: "Live shows",
     body: "Our music on stage, played live in front of an audience.",
     icon: <path d="M12 13a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm-4.2 2.2a6 6 0 0 1 0-8.4m8.4 0a6 6 0 0 1 0 8.4M4.9 18.1a10 10 0 0 1 0-14.2m14.2 0a10 10 0 0 1 0 14.2M12 13v8" />,
+  },
+  {
+    title: "Heard everywhere",
+    body: "Distribution to Spotify, YouTube, Apple Music and every major platform.",
+    icon: <path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM3 12h18M12 3c2.500 2.500 3.800 5.500 3.800 9S14.500 18.500 12 21c-2.500-2.500-3.800-5.500-3.800-9S9.500 5.500 12 3Z" />,
   },
 ];
 
@@ -148,7 +158,7 @@ export default async function AboutPage() {
           accent="create with us"
           text="Everything a song needs, from the idea to the screen."
         />
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
+        <ul className="mt-12 grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-5 lg:gap-4">
           {strengths.map((s) => (
             <li key={s.title} className="ds-card">
               <svg
