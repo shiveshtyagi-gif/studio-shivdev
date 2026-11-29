@@ -203,7 +203,8 @@ export default async function AboutPage() {
         <div className="ds-panel text-center">
           <h2 className="ds-h2">Making music?</h2>
           <p className="mx-auto mt-2 max-w-xl text-muted">
-            We listen to every demo we receive. Send us a link to your music.
+            Musicians, singers, lyricists, writers, filmmakers and actors: we invite you all to collaborate
+            with us. Send us a link to your work.
           </p>
           <Link href="/contact" className="mt-6 ds-btn-primary">
             Get in touch
