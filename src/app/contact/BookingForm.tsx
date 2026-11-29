@@ -115,27 +115,30 @@ export function BookingForm() {
         {errorText("email")}
       </div>
 
-      <div className={row}>
-        <label htmlFor="booking-phone">Your contact no.</label>
-        <input
-          {...fieldProps("phone")}
-          type="tel"
-          inputMode="tel"
-          required
-          maxLength={20}
-          autoComplete="tel"
-          placeholder="+91 XXXXX XXXXX"
-        />
-        {errorText("phone")}
-      </div>
+      {/* Side by side where each half is wide enough; stacked on phones, and
+          between 768px and 1024px, where the form is only half the page. */}
+      <div className="grid items-start gap-5 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
+        <div className={row}>
+          <label htmlFor="booking-phone">Your contact no.</label>
+          <input
+            {...fieldProps("phone")}
+            type="tel"
+            inputMode="tel"
+            required
+            maxLength={20}
+            autoComplete="tel"
+            placeholder="+91 XXXXX XXXXX"
+          />
+          {errorText("phone")}
+        </div>
 
-      <div className={row}>
-        <label htmlFor="booking-date">Preferred date</label>
-        {/* Kept short on purpose: browsers open the calendar from the field's
-            left edge and don't let a page move it, so a short field puts the
-            calendar right at its icon. */}
-        <input {...fieldProps("date")} ref={dateRef} type="date" required className="ds-input max-w-60" />
-        {errorText("date")}
+        {/* A half-width field also keeps the calendar by its icon: browsers
+            open it from the field's left edge and don't let a page move it. */}
+        <div className={row}>
+          <label htmlFor="booking-date">Preferred date</label>
+          <input {...fieldProps("date")} ref={dateRef} type="date" required />
+          {errorText("date")}
+        </div>
       </div>
 
       <div className={row}>
