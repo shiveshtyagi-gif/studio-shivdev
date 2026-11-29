@@ -49,13 +49,9 @@ const strengths = [
   },
 ];
 
-// Who appears under "The people behind the music", in this order. `role`
-// replaces their usual role here only; the Artists page is not affected.
-const team: { slug: string; role?: string }[] = [
-  { slug: "nidhi-tyagi" },
-  { slug: "shivesh-tyagi", role: "Filmmaker / Writer / Musician" },
-  { slug: "dev" },
-];
+// Who appears under "The people behind the music", in this order. Names, roles
+// and photos come from src/lib/artists.ts.
+const team = ["nidhi-tyagi", "shivesh-tyagi", "dev"];
 
 /** A section's centred label, two-tone heading and one line of text. */
 function Heading({ label, title, accent, text }: { label: string; title: string; accent: string; text: string }) {
@@ -73,10 +69,7 @@ function Heading({ label, title, accent, text }: { label: string; title: string;
 export default async function AboutPage() {
   const [artists, stats] = await Promise.all([getArtists(), getVideoStats()]);
   const videos = newestFirst(stats.byId);
-  const people = team.flatMap(({ slug, role }) => {
-    const artist = artists.find((a) => a.slug === slug);
-    return artist ? [{ ...artist, role: role ?? artist.role }] : [];
-  });
+  const people = team.flatMap((slug) => artists.find((a) => a.slug === slug) ?? []);
   const latest = videos[0];
   const views = VIDEOS.reduce((sum, v) => sum + (stats.byId[v.youtubeId]?.views ?? 0), 0);
 
