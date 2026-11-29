@@ -131,7 +131,10 @@ export function BookingForm() {
 
       <div className={row}>
         <label htmlFor="booking-date">Preferred date</label>
-        <input {...fieldProps("date")} ref={dateRef} type="date" required />
+        {/* Kept short on purpose: browsers open the calendar from the field's
+            left edge and don't let a page move it, so a short field puts the
+            calendar right at its icon. */}
+        <input {...fieldProps("date")} ref={dateRef} type="date" required className="ds-input max-w-60" />
         {errorText("date")}
       </div>
 
