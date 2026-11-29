@@ -49,7 +49,7 @@ const strengths = [
   },
 ];
 
-// Who appears under "The people behind the music", in this order. Names, roles
+// Who appears under "Studio founders", in this order. Names, roles
 // and photos come from src/lib/artists.ts.
 const team = ["nidhi-tyagi", "shivesh-tyagi", "dev"];
 
@@ -170,8 +170,8 @@ export default async function AboutPage() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <Heading
             label="Our team"
-            title="The people behind"
-            accent="the music"
+            title="Studio"
+            accent="founders"
             text="Singers, composers, producers, musicians and filmmakers."
           />
           {/* Centred rows, so any number of people sits evenly. */}
