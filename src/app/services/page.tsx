@@ -8,7 +8,7 @@ import { SERVICE_LIST } from "@/lib/service-list";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Studio recording, jampad sessions, music production, music videos, live shows and more from Studio ShivDev.",
+    "Studio recording, music production, background music, dubbing, video production, classes, jampad and more from Studio ShivDev.",
 };
 
 export default function ServicesPage() {
@@ -35,6 +35,7 @@ export default function ServicesPage() {
               sizes="(min-width: 768px) 528px, 100vw"
               alt={s.alt}
               loading={i < 2 ? "eager" : "lazy"}
+              style={s.focus ? { objectPosition: s.focus } : undefined}
               className={`aspect-[3/2] w-full rounded-3xl object-cover ${i % 2 ? "md:order-2" : ""}`}
             />
             <div>

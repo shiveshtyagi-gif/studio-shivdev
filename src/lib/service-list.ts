@@ -11,6 +11,8 @@ export type ServiceEntry = {
   tags: string[];
   photo: string;
   alt: string;
+  /** Which part of a tall photo stays in view, e.g. "50% 30%". */
+  focus?: string;
   booking?: (typeof SERVICES)[number]["id"];
 };
 
@@ -24,14 +26,6 @@ export const SERVICE_LIST: ServiceEntry[] = [
     booking: "recording",
   },
   {
-    title: "In-house jampad",
-    text: "A space where musicians come together to jam and try new ideas.",
-    tags: ["Band practice", "New ideas", "Book by date"],
-    photo: "electric-guitar",
-    alt: "A guitarist playing an electric guitar in red light",
-    booking: "jampad",
-  },
-  {
     title: "Music production",
     text: "Singers, composers, lyricists and producers working on your song together.",
     tags: ["Arrangement", "Production", "Mixing"],
@@ -39,11 +33,43 @@ export const SERVICE_LIST: ServiceEntry[] = [
     alt: "A wide view of a session in the studio, with singers, a dancer and guitarists",
   },
   {
-    title: "Original music",
+    title: "Original music production",
     text: "Original songs, from the first line of a lyric to the final mix.",
     tags: ["Lyrics", "Composition", "Vocals"],
     photo: "studio-portrait",
     alt: "A singer with one hand on a headphone beside a studio microphone",
+    focus: "50% 28%",
+  },
+  {
+    title: "Background music",
+    text: "Music that sets the mood for your film, advert, series or video.",
+    tags: ["Films", "Adverts", "Web videos"],
+    photo: "portrait-blue-light",
+    alt: "A singer beside a microphone in blue light",
+    focus: "50% 40%",
+  },
+  {
+    title: "Dubbing",
+    text: "Record voices for your film, series, advert or video in our studio.",
+    tags: ["Voice recording", "Voice-over", "Sync to picture"],
+    photo: "singer-at-mic",
+    alt: "A performer in glasses at the microphone",
+    focus: "50% 35%",
+  },
+  {
+    title: "Video production",
+    text: "Video for your project, planned, filmed and edited with our team.",
+    tags: ["Planning", "Filming", "Editing"],
+    photo: "reaching-out",
+    alt: "A performer in glasses reaching toward the camera",
+    focus: "50% 45%",
+  },
+  {
+    title: "Music videos",
+    text: "Videos for your songs, filmed and edited with our team.",
+    tags: ["Concept", "Filming", "Editing"],
+    photo: "drummer-candles",
+    alt: "A band member seated among candles in front of the studio sign",
   },
   {
     title: "Cover music",
@@ -53,11 +79,19 @@ export const SERVICE_LIST: ServiceEntry[] = [
     alt: "A singer with eyes closed, singing into a microphone",
   },
   {
-    title: "Music videos",
-    text: "Videos for your songs, filmed and edited with our team.",
-    tags: ["Concept", "Filming", "Editing"],
-    photo: "drummer-candles",
-    alt: "A band member seated among candles in front of the studio sign",
+    title: "Music workshops and classes",
+    text: "Learn and practise with our musicians in workshops and classes.",
+    tags: ["Singing", "Instruments", "Songwriting"],
+    photo: "shared-laugh",
+    alt: "Two band members sharing a laugh",
+  },
+  {
+    title: "In-house jampad",
+    text: "A space where musicians come together to jam and try new ideas.",
+    tags: ["Band practice", "New ideas", "Book by date"],
+    photo: "electric-guitar",
+    alt: "A guitarist playing an electric guitar in red light",
+    booking: "jampad",
   },
   {
     title: "Live shows by The Troop",
