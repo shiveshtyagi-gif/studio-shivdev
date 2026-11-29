@@ -98,7 +98,7 @@ export default async function AboutPage() {
       ? [{ value: compact.format(channel.subscribers), label: "YouTube subscribers" }]
       : []),
     ...(channel.views !== undefined
-      ? [{ value: compact.format(channel.views), label: "Lifetime views on YouTube" }]
+      ? [{ value: compact.format(channel.views), label: "Views on YouTube" }]
       : []),
   ];
 
