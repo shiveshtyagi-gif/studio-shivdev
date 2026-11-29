@@ -18,7 +18,10 @@ const oneLine = (s: string) => s.replace(/[\r\n]+/g, " ").trim();
  * the sender. Returns false (and logs why) when email isn't configured or the
  * send fails; the caller still keeps the message in Supabase.
  */
-export async function emailContactMessage(msg: ContactMessage): Promise<boolean> {
+export async function emailContactMessage(
+  msg: ContactMessage,
+  options: { subject?: string; details?: string[]; form?: string } = {},
+): Promise<boolean> {
   const password = process.env.SMTP_PASSWORD;
   if (!password) {
     console.warn("emailContactMessage: SMTP_PASSWORD is not set; skipping email.");
@@ -38,16 +41,17 @@ export async function emailContactMessage(msg: ContactMessage): Promise<boolean>
       from: { name: "Studio ShivDev website", address: CONTACT_EMAIL },
       to: CONTACT_EMAIL,
       replyTo: { name, address: oneLine(msg.email) },
-      subject: `New message from ${name}`,
+      subject: oneLine(options.subject ? `${options.subject} (${name})` : `New message from ${name}`),
       text: [
         `Name: ${name}`,
         `Email: ${oneLine(msg.email)}`,
         `Contact no.: ${msg.phone ? oneLine(msg.phone) : "not given"}`,
+        ...(options.details ?? []),
         "",
         msg.message,
         "",
         "—",
-        "Sent from the contact form on studioshivdev.com. Reply to this email to answer.",
+        `Sent from the ${options.form ?? "contact form"} on studioshivdev.com. Reply to this email to answer.`,
       ].join("\n"),
     });
     return true;

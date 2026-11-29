@@ -61,6 +61,7 @@ export default async function DevGallery() {
     { name: "Releases", path: "/releases" },
     { name: "Gallery", path: "/gallery" },
     { name: "About", path: "/about" },
+    { name: "Book", path: "/book" },
     { name: "Contact", path: "/contact" },
     { name: "Not found (404)", path: "/this-page-does-not-exist" },
   ];

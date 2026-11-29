@@ -5,7 +5,7 @@ export function SiteFooter() {
   // Black on every page: the original logo has white lettering.
   return (
     <footer className="ds-dark mt-24 border-t border-line">
-      <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-5 text-sm text-muted md:flex-row md:items-center md:justify-between md:gap-6 sm:px-6">
+      <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 pt-5 pb-24 text-sm text-muted md:flex-row md:items-center md:justify-between md:gap-6 sm:px-6 md:pt-5">
         {/* Logo, with the label line and contact details beside it. */}
         <div className="flex items-center gap-4">
           <Link href="/" aria-label="Studio ShivDev home" className="shrink-0">
