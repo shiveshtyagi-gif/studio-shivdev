@@ -86,7 +86,8 @@ export default async function AboutPage() {
     <>
       {/* Opening headline */}
       <section className="pt-16 text-center sm:pt-24">
-        <h1 className="mx-auto max-w-4xl text-balance ds-display">
+        <p className="ds-eyebrow">About Studio Shivdev</p>
+        <h1 className="mx-auto mt-4 max-w-4xl text-balance ds-display">
           A home for <span className="text-accent">new voices</span>
         </h1>
       </section>
@@ -94,8 +95,7 @@ export default async function AboutPage() {
       {/* Who we are */}
       <section className="pt-10 pb-16 sm:pt-14 sm:pb-24">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="ds-eyebrow">About Studio Shivdev</p>
-          <h2 className="mt-4 text-balance text-2xl font-semibold leading-snug sm:text-3xl">
+          <h2 className="text-balance text-2xl font-semibold leading-snug sm:text-3xl">
             To give new artists a place to record, release and be heard.
           </h2>
           <div className="mt-5 space-y-4 leading-relaxed text-muted">
