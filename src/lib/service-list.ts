@@ -18,6 +18,13 @@ export type ServiceEntry = {
 
 export const SERVICE_LIST: ServiceEntry[] = [
   {
+    title: "Music workshops and classes",
+    text: "Learn and practise with our musicians in workshops and classes.",
+    tags: ["Singing", "Instruments", "Songwriting"],
+    photo: "shared-laugh",
+    alt: "Two band members sharing a laugh",
+  },
+  {
     title: "Studio recording",
     text: "Record your vocals or instruments in our studio in Faridabad.",
     tags: ["Vocals and instruments", "Our own studio", "Book by date"],
@@ -31,6 +38,14 @@ export const SERVICE_LIST: ServiceEntry[] = [
     tags: ["Arrangement", "Production", "Mixing"],
     photo: "studio-session",
     alt: "A wide view of a session in the studio, with singers, a dancer and guitarists",
+  },
+  {
+    title: "Video production",
+    text: "Video for your project, planned, filmed and edited with our team.",
+    tags: ["Planning", "Filming", "Editing"],
+    photo: "reaching-out",
+    alt: "A performer in glasses reaching toward the camera",
+    focus: "50% 45%",
   },
   {
     title: "Original music production",
@@ -55,21 +70,6 @@ export const SERVICE_LIST: ServiceEntry[] = [
     photo: "singer-at-mic",
     alt: "A performer in glasses at the microphone",
     focus: "50% 35%",
-  },
-  {
-    title: "Video production",
-    text: "Video for your project, planned, filmed and edited with our team.",
-    tags: ["Planning", "Filming", "Editing"],
-    photo: "reaching-out",
-    alt: "A performer in glasses reaching toward the camera",
-    focus: "50% 45%",
-  },
-  {
-    title: "Music workshops and classes",
-    text: "Learn and practise with our musicians in workshops and classes.",
-    tags: ["Singing", "Instruments", "Songwriting"],
-    photo: "shared-laugh",
-    alt: "Two band members sharing a laugh",
   },
   {
     title: "In-house jampad",
