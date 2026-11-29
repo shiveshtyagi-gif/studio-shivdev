@@ -80,19 +80,15 @@ export default async function AboutPage() {
 
   return (
     <>
-      {/* Opening banner */}
-      <section className="ds-dark relative mt-4 overflow-hidden rounded-3xl px-6 py-16 text-center sm:py-24">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_115%,color-mix(in_srgb,var(--brand-red)_60%,transparent),transparent_65%)]"
-        />
-        <h1 className="relative mx-auto max-w-4xl text-balance ds-display">
+      {/* Opening headline */}
+      <section className="pt-16 text-center sm:pt-24">
+        <h1 className="mx-auto max-w-4xl text-balance ds-display">
           A home for <span className="text-accent">new voices</span>
         </h1>
       </section>
 
       {/* Who we are */}
-      <section className="py-16 sm:py-24">
+      <section className="pt-10 pb-16 sm:pt-14 sm:pb-24">
         <div className="mx-auto max-w-3xl text-center">
           <p className="ds-eyebrow">About Studio Shivdev</p>
           <h2 className="mt-4 text-balance text-2xl font-semibold leading-snug sm:text-3xl">
