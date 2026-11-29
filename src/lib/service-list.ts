@@ -65,20 +65,6 @@ export const SERVICE_LIST: ServiceEntry[] = [
     focus: "50% 45%",
   },
   {
-    title: "Music videos",
-    text: "Videos for your songs, filmed and edited with our team.",
-    tags: ["Concept", "Filming", "Editing"],
-    photo: "drummer-candles",
-    alt: "A band member seated among candles in front of the studio sign",
-  },
-  {
-    title: "Cover music",
-    text: "Fresh takes on songs you love, performed and recorded by our artists.",
-    tags: ["Song choice", "New arrangement", "Recording"],
-    photo: "singer-eyes-closed",
-    alt: "A singer with eyes closed, singing into a microphone",
-  },
-  {
     title: "Music workshops and classes",
     text: "Learn and practise with our musicians in workshops and classes.",
     tags: ["Singing", "Instruments", "Songwriting"],
