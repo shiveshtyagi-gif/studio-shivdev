@@ -99,37 +99,25 @@ export default async function AboutPage() {
 
       {/* Who we are */}
       <section className="py-16 sm:py-24">
-        <div className="grid items-center gap-10 md:grid-cols-2">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/gallery/band-group.jpg"
-            srcSet="/gallery/band-group-sm.jpg 800w, /gallery/band-group.jpg 1600w"
-            sizes="(min-width: 768px) 536px, 100vw"
-            alt="The Studio Shivdev band together in front of the studio sign"
-            width={1600}
-            height={1066}
-            className="aspect-[4/3] w-full rounded-3xl object-cover"
-          />
-          <div>
-            <p className="ds-eyebrow">About Studio Shivdev</p>
-            <h2 className="mt-4 text-balance text-2xl font-semibold leading-snug sm:text-3xl">
-              To give new artists a place to record, release and be heard.
-            </h2>
-            <div className="mt-5 space-y-4 leading-relaxed text-muted">
-              <p>
-                Studio Shivdev is an independent music label built to give new artists a home: a place to
-                record, release and grow an audience.
-              </p>
-              <p>
-                We work closely with our artists, from the first demo to release day, and stay with them for
-                the long run.
-              </p>
-            </div>
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="ds-eyebrow">About Studio Shivdev</p>
+          <h2 className="mt-4 text-balance text-2xl font-semibold leading-snug sm:text-3xl">
+            To give new artists a place to record, release and be heard.
+          </h2>
+          <div className="mt-5 space-y-4 leading-relaxed text-muted">
+            <p>
+              Studio Shivdev is an independent music label built to give new artists a home: a place to
+              record, release and grow an audience.
+            </p>
+            <p>
+              We work closely with our artists, from the first demo to release day, and stay with them for
+              the long run.
+            </p>
           </div>
         </div>
 
         <dl
-          className={`mt-6 grid grid-cols-2 gap-3 sm:gap-6 ${numbers.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}
+          className={`mt-12 grid grid-cols-2 gap-3 sm:gap-6 ${numbers.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}
         >
           {numbers.map((n) => (
             <div key={n.label} className="flex flex-col-reverse ds-card text-center">
