@@ -1,4 +1,4 @@
-// The Studio Shivdev waveform mark, redrawn as SVG from the brand logo
+// The Studio ShivDev waveform mark, redrawn as SVG from the brand logo
 // (public/brand/studio-shivdev-logo.png) so it stays sharp at any size.
 
 // [centre x, top, bottom] of each bar, in the original logo's pixel grid.

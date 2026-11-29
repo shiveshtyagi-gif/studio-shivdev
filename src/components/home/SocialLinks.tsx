@@ -55,7 +55,7 @@ const LINKS = [
 export function SocialLinks({ className = "" }: { className?: string }) {
   return (
     <ul
-      aria-label="Follow Studio Shivdev"
+      aria-label="Follow Studio ShivDev"
       // Two by two on phones, one line from 640px up.
       className={`grid w-fit grid-cols-2 gap-x-8 sm:flex sm:items-center sm:justify-center sm:gap-x-6 ${className}`}
     >

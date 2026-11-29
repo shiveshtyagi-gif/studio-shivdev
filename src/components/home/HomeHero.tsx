@@ -11,7 +11,7 @@ export async function HomeHero() {
     <section className="ds-bleed">
       <div className="px-4 pt-10 text-center sm:pt-8">
         <p className="ds-eyebrow">Independent music label</p>
-        <h1 className="mx-auto mt-4 max-w-4xl text-balance ds-display">Studio Shivdev Originals</h1>
+        <h1 className="mx-auto mt-4 max-w-4xl text-balance ds-display">Studio ShivDev Originals</h1>
         <SocialLinks className="mx-auto mt-3" />
       </div>
 

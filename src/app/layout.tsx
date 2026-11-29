@@ -19,13 +19,13 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.studioshivdev.com"),
   alternates: { canonical: "./" },
   title: {
-    default: "Studio Shivdev · Independent music label",
-    template: "%s · Studio Shivdev",
+    default: "Studio ShivDev · Independent music label",
+    template: "%s · Studio ShivDev",
   },
   description:
-    "Studio Shivdev is an independent music label. Discover our artists and latest releases.",
+    "Studio ShivDev is an independent music label. Discover our artists and latest releases.",
   openGraph: {
-    siteName: "Studio Shivdev",
+    siteName: "Studio ShivDev",
     type: "website",
   },
 };

@@ -6,7 +6,7 @@ import { BAND } from "@/lib/band";
 
 export const metadata: Metadata = {
   title: "The Troop",
-  description: "The Troop, the in-house band of Studio Shivdev.",
+  description: "The Troop, the in-house band of Studio ShivDev.",
 };
 
 export default function TroopPage() {

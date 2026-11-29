@@ -1,3 +1,4 @@
+import { BrandName } from "@/components/BrandName";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PlayIcon } from "@/components/PlayIcon";
@@ -10,7 +11,7 @@ import { getVideoStats, newestFirst } from "@/lib/youtube-stats";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "The story behind Studio Shivdev, an independent music label.",
+  description: "The story behind Studio ShivDev, an independent music label.",
 };
 
 const compact = new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 });
@@ -86,7 +87,7 @@ export default async function AboutPage() {
     <>
       {/* Opening headline */}
       <section className="pt-16 text-center sm:pt-24">
-        <p className="ds-eyebrow">About Studio Shivdev</p>
+        <p className="ds-eyebrow">About Studio ShivDev</p>
         <h1 className="mx-auto mt-4 max-w-4xl text-balance ds-display">
           A home for <span className="text-accent">new voices</span>
         </h1>
@@ -100,7 +101,7 @@ export default async function AboutPage() {
           </h2>
           <div className="mt-5 space-y-4 leading-relaxed text-muted">
             <p>
-              Studio Shivdev is an independent music label built to give new artists a home: a place to
+              <BrandName /> is an independent music label built to give new artists a home: a place to
               record, release and grow an audience.
             </p>
             <p>

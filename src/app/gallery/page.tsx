@@ -1,10 +1,11 @@
+import { BrandName } from "@/components/BrandName";
 import type { Metadata } from "next";
 import { GalleryGrid } from "@/components/GalleryGrid";
 import { GALLERY } from "@/lib/gallery";
 
 export const metadata: Metadata = {
   title: "Gallery",
-  description: "Photos from Studio Shivdev.",
+  description: "Photos from Studio ShivDev.",
 };
 
 export default function GalleryPage() {
@@ -12,7 +13,7 @@ export default function GalleryPage() {
     <section className="py-16">
       <h1 className="ds-h1 text-center">Gallery</h1>
       <p className="mx-auto mt-3 max-w-xl text-center text-muted">
-        Moments from Studio Shivdev.
+        Moments from <BrandName />.
       </p>
       <div className="mt-10">
         <GalleryGrid photos={GALLERY} />

@@ -1,3 +1,4 @@
+import { BrandName } from "@/components/BrandName";
 import type { Metadata } from "next";
 import { PlayIcon } from "@/components/PlayIcon";
 import { VideoPopup } from "@/components/VideoPopup";
@@ -7,7 +8,7 @@ import { getVideoStats, newestFirst } from "@/lib/youtube-stats";
 
 export const metadata: Metadata = {
   title: "Releases",
-  description: "Music videos from Studio Shivdev. Watch them here or on YouTube.",
+  description: "Music videos from Studio ShivDev. Watch them here or on YouTube.",
 };
 
 export default async function ReleasesPage() {
@@ -18,7 +19,7 @@ export default async function ReleasesPage() {
     <section className="py-16">
       <h1 className="ds-h1 text-center">Releases</h1>
       <p className="mx-auto mt-3 max-w-xl text-center text-muted">
-        Music videos from Studio Shivdev. Tap a poster to watch the video.
+        Music videos from <BrandName />. Tap a poster to watch the video.
       </p>
       {stats.sample && (
         <p className="mx-auto mt-4 w-fit rounded-full border border-dashed border-accent px-4 py-2 text-sm text-accent">

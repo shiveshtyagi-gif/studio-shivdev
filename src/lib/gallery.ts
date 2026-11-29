@@ -9,7 +9,7 @@
 export type GalleryPhoto = { name: string; width: number; height: number; alt: string };
 
 export const GALLERY: GalleryPhoto[] = [
-  { name: "band-group", width: 1600, height: 1066, alt: "The band together in front of the Studio Shivdev sign" },
+  { name: "band-group", width: 1600, height: 1066, alt: "The band together in front of the Studio ShivDev sign" },
   { name: "singer-eyes-closed", width: 1600, height: 1066, alt: "A singer with eyes closed, singing into a microphone" },
   { name: "singer-at-mic", width: 1066, height: 1600, alt: "A singer in glasses and a denim jacket at the microphone" },
   { name: "beam-portrait", width: 1066, height: 1600, alt: "A black-and-white portrait of a man in a beam of light" },

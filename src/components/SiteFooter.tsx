@@ -8,7 +8,7 @@ export function SiteFooter() {
       <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-5 text-sm text-muted md:flex-row md:items-center md:justify-between md:gap-6 sm:px-6">
         {/* Logo, with the label line and contact details beside it. */}
         <div className="flex items-center gap-4">
-          <Link href="/" aria-label="Studio Shivdev home" className="shrink-0">
+          <Link href="/" aria-label="Studio ShivDev home" className="shrink-0">
             {/* The original logo file, 64px wide. */}
             {/* Plain <img> keeps images off Vercel's image-optimisation quota. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}

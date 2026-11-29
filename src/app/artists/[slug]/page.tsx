@@ -22,7 +22,7 @@ export async function generateMetadata(
   if (!artist) return { title: "Artist not found" };
   return {
     title: artist.name,
-    description: artist.bio?.slice(0, 160) ?? `${artist.name}, ${artist.role}, at Studio Shivdev.`,
+    description: artist.bio?.slice(0, 160) ?? `${artist.name}, ${artist.role}, at Studio ShivDev.`,
     openGraph: artist.photo_url ? { images: [artist.photo_url] } : undefined,
   };
 }
@@ -97,7 +97,7 @@ async function ArtistDetails({ params }: Pick<PageProps<"/artists/[slug]">, "par
 
       <div className="mt-16">
         <Link href="/releases" className="ds-btn-secondary">
-          Studio Shivdev releases
+          Studio ShivDev releases
         </Link>
       </div>
     </>

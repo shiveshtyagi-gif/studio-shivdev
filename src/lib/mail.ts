@@ -35,7 +35,7 @@ export async function emailContactMessage(msg: ContactMessage): Promise<boolean>
   const name = oneLine(msg.name);
   try {
     await transport.sendMail({
-      from: { name: "Studio Shivdev website", address: CONTACT_EMAIL },
+      from: { name: "Studio ShivDev website", address: CONTACT_EMAIL },
       to: CONTACT_EMAIL,
       replyTo: { name, address: oneLine(msg.email) },
       subject: `New message from ${name}`,

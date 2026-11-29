@@ -1,10 +1,11 @@
+import { BrandName } from "@/components/BrandName";
 import type { Metadata } from "next";
 import { CONTACT_EMAIL, CONTACT_PHONE, STUDIO_ADDRESS } from "@/lib/nav";
 import { ContactForm } from "./ContactForm";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Get in touch with Studio Shivdev, or send us your music.",
+  description: "Get in touch with Studio ShivDev, or send us your music.",
 };
 
 const label = "text-xs font-bold uppercase tracking-[0.2em] text-muted";
@@ -45,7 +46,14 @@ export default function ContactPage() {
                 <address className="not-italic leading-relaxed">
                   {STUDIO_ADDRESS.lines.map((l) => (
                     <span key={l} className="block">
-                      {l}
+                      {l.startsWith("Studio ShivDev") ? (
+                        <>
+                          <BrandName />
+                          {l.slice("Studio ShivDev".length)}
+                        </>
+                      ) : (
+                        l
+                      )}
                     </span>
                   ))}
                 </address>
@@ -66,7 +74,7 @@ export default function ContactPage() {
 
       <section className="pb-4">
         <iframe
-          title="Map: Studio Shivdev, Spring Field Colony, Faridabad"
+          title="Map: Studio ShivDev, Spring Field Colony, Faridabad"
           src={STUDIO_ADDRESS.embedUrl}
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
