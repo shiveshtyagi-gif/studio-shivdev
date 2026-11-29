@@ -7,7 +7,8 @@ import { sendBooking, type BookingState, type Field } from "./booking-actions";
 const initial: BookingState = { status: "idle" };
 const ORDER: Field[] = ["service", "name", "email", "phone", "date", "message"];
 
-export function BookingForm() {
+/** `preselect` is a service id to start with, or "" for none. */
+export function BookingForm({ preselect = "" }: { preselect?: string }) {
   const [state, formAction, pending] = useActionState(sendBooking, initial);
   const formRef = useRef<HTMLFormElement>(null);
   const statusRef = useRef<HTMLDivElement>(null);
@@ -78,9 +79,9 @@ export function BookingForm() {
         <label htmlFor="booking-service">What would you like to book?</label>
         {/* The key redraws the list after a failed send, keeping the choice. */}
         <select
-          key={state.values?.service ?? ""}
+          key={state.values?.service ?? preselect}
           {...fieldProps("service")}
-          defaultValue={state.values?.service ?? ""}
+          defaultValue={state.values?.service ?? preselect}
           required
         >
           <option value="" disabled>
