@@ -169,6 +169,9 @@ body {
   align-items: center;
   gap: 1.5rem;
 }
+@media (min-width: 768px) and (max-width: 1023px) {
+  header .ds-nav-apart { gap: 0.75rem; }
+}
 .ds-nav-apart::after {
   content: "";
   width: 1px;

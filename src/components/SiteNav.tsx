@@ -32,7 +32,8 @@ export function HeaderNav({ pathname }: { pathname: string | null }) {
     >
       {/* Desktop */}
       <nav aria-label="Main" className="hidden md:block">
-        <ul className="flex gap-x-6 text-sm">
+        {/* Tighter between 768px and 1024px so every link fits on one line. */}
+        <ul className="flex gap-x-3 whitespace-nowrap text-xs lg:gap-x-6 lg:text-sm">
           {NAV_LINKS.map((l) => {
             const current = isCurrent(pathname, l.href);
             return (

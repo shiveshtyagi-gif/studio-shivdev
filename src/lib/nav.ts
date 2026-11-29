@@ -4,6 +4,7 @@ export const NAV_LINKS: { href: string; label: string; separate?: boolean }[] = 
   { href: "/the-troop", label: "The Troop", separate: true },
   { href: "/artists", label: "Artists" },
   { href: "/releases", label: "Releases" },
+  { href: "/gallery", label: "Gallery" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
