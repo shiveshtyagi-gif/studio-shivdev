@@ -1,5 +1,6 @@
 import { BrandName } from "@/components/BrandName";
 import type { Metadata } from "next";
+import { ArtistCard } from "@/components/Cards";
 import { SocialLinks } from "@/components/home/SocialLinks";
 import Link from "next/link";
 import { getArtists } from "@/lib/data";
@@ -189,32 +190,14 @@ export default async function AboutPage() {
             title="Studio"
             accent="founders"
           />
-          {/* Centred rows, so any number of people sits evenly. */}
-          <ul className="mt-12 flex flex-wrap justify-center gap-3 sm:gap-6">
+          {/* The same round photos as the home page, in centred rows. */}
+          <ul className="mt-12 flex flex-wrap justify-center gap-x-4 gap-y-10 sm:gap-x-10">
             {people.map((a) => (
-              <li key={a.id} className="w-[calc(50%-0.375rem)] sm:w-60">
-                <Link
-                  href={`/artists/${a.slug}`}
-                  className="group block h-full rounded-2xl bg-brand-white p-2 pb-4 text-center text-brand-black"
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={a.photo_url ?? undefined}
-                    alt=""
-                    loading="lazy"
-                    className="aspect-square w-full rounded-xl object-cover"
-                  />
-                  <h3 className="mt-3 font-semibold group-hover:underline">{a.name}</h3>
-                  <p className="mt-1 px-1 text-xs leading-relaxed text-brand-black/65">{a.role}</p>
-                </Link>
+              <li key={a.id} className="w-[calc(50%-0.5rem)] sm:w-52">
+                <ArtistCard artist={a} />
               </li>
             ))}
           </ul>
-          <div className="mt-10 flex flex-wrap justify-center gap-3">
-            <Link href="/contact" className="ds-btn-primary">
-              Connect with us
-            </Link>
-          </div>
         </div>
       </section>
 
