@@ -91,7 +91,7 @@ export const SERVICE_LIST: ServiceEntry[] = [
     title: "Distribution",
     text: "Get your release onto Spotify, YouTube, Apple Music and other major platforms.",
     tags: ["Spotify", "YouTube", "Apple Music"],
-    photo: "singer-smiling",
-    alt: "A singer smiling at the microphone",
+    photo: "distribution-platforms",
+    alt: "Spotify, YouTube, Apple Music, YouTube Music and more",
   },
 ];
