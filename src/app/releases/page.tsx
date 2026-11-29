@@ -25,7 +25,9 @@ export default async function ReleasesPage() {
           Sample numbers for this preview, not real YouTube counts
         </p>
       )}
-      <VideoPopup>
+      <VideoPopup
+        videos={videos.map((v) => ({ id: v.youtubeId, title: v.title, stats: stats.byId[v.youtubeId] }))}
+      >
         <ul className="mt-10 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
           {videos.map((v, i) => (
             <li key={v.youtubeId}>
@@ -34,7 +36,6 @@ export default async function ReleasesPage() {
                 target="_blank"
                 rel="noopener"
                 data-video-id={v.youtubeId}
-                data-video-title={v.title}
                 className="group block rounded-xl"
               >
                 <span className="relative block aspect-video overflow-hidden rounded-xl">
