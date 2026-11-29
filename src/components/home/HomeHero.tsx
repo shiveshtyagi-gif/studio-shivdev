@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { ImageStrip } from "@/components/home/ImageStrip";
 import { SocialLinks } from "@/components/home/SocialLinks";
+import { VideoPopup } from "@/components/VideoPopup";
 import { getVideoStats, newestFirst } from "@/lib/youtube-stats";
 
 /** The top of the home page: headline, moving pictures, actions. */
 export async function HomeHero() {
   const { byId } = await getVideoStats();
+  const videos = newestFirst(byId);
 
   return (
     <section className="ds-bleed">
@@ -16,7 +18,9 @@ export async function HomeHero() {
       </div>
 
       <div className="mt-4">
-        <ImageStrip videos={newestFirst(byId)} />
+        <VideoPopup videos={videos.map((v) => ({ id: v.youtubeId, title: v.title, stats: byId[v.youtubeId] }))}>
+          <ImageStrip videos={videos} />
+        </VideoPopup>
       </div>
 
       <div className="px-4 pt-8 pb-14 text-center sm:pb-16">

@@ -6,7 +6,7 @@ import { posterSrcSet, youtubeUrl, type Video } from "@/lib/videos";
 /** The strip moves one card in this time, however many cards there are. */
 const SECONDS_PER_CARD = 6;
 
-/** One poster, linked to its video. `copy` marks the repeat used for the
+/** One poster, opening its video. `copy` marks the repeat used for the
  *  loop: its link still works with a mouse or finger, but screen readers and
  *  the keyboard skip it, so each link is announced once. */
 function PosterCard({ video, copy }: { video: Video; copy: boolean }) {
@@ -15,7 +15,10 @@ function PosterCard({ video, copy }: { video: Video; copy: boolean }) {
       href={youtubeUrl(video.youtubeId)}
       target="_blank"
       rel="noopener"
-      aria-label={`Watch ${video.title} on YouTube (opens in new tab)`}
+      // Opens in the pop-up player (VideoPopup); the address is for
+      // Cmd/Ctrl-click and middle-click.
+      data-video-id={video.youtubeId}
+      aria-label={`Play ${video.title}`}
       aria-hidden={copy || undefined}
       tabIndex={copy ? -1 : undefined}
       className="relative block aspect-video h-40 shrink-0 overflow-hidden rounded-xl sm:h-80"

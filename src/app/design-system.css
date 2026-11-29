@@ -253,6 +253,10 @@ body:has(.ds-bleed) {
 .ds-marquee:has(a:focus-visible) {
   animation: none;
 }
+/* It also waits while a video from it is playing in the pop-up. */
+:has(> dialog[open]) .ds-marquee {
+  animation-play-state: paused;
+}
 .ds-marquee a:focus-visible {
   outline-offset: -4px;
   outline-color: var(--brand-white);
