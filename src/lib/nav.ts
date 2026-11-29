@@ -2,10 +2,10 @@
 // `separate` sets a link apart from the ones after it with a dividing line.
 export const NAV_LINKS: { href: string; label: string; separate?: boolean }[] = [
   { href: "/the-troop", label: "The Troop", separate: true },
+  { href: "/services", label: "Services" },
   { href: "/artists", label: "Artists" },
   { href: "/releases", label: "Releases" },
   { href: "/gallery", label: "Gallery" },
-  { href: "/services", label: "Services" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
