@@ -68,9 +68,8 @@ export const SERVICE_LIST: ServiceEntry[] = [
     title: "Dubbing",
     text: "Record voices for your film, series, advert or video in our studio.",
     tags: ["Voice recording", "Voice-over", "Sync to picture"],
-    photo: "singer-at-mic",
-    alt: "A performer in glasses at the microphone",
-    focus: "50% 35%",
+    photo: "dubbing-booth",
+    alt: "Illustration of a woman in headphones recording at a microphone in a studio booth",
   },
   {
     title: "In-house jampad",
