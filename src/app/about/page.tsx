@@ -54,11 +54,11 @@ const strengths = [
 const team = ["nidhi-tyagi", "shivesh-tyagi", "dev"];
 
 /** A section's centred label, two-tone heading and one line of text. */
-function Heading({ label, title, accent, text }: { label: string; title: string; accent: string; text: string }) {
+function Heading({ label, title, accent, text }: { label?: string; title: string; accent: string; text: string }) {
   return (
     <div className="text-center">
-      <p className="ds-eyebrow">{label}</p>
-      <h2 className="mx-auto mt-4 max-w-3xl text-balance text-3xl font-black uppercase tracking-tight sm:text-5xl">
+      {label && <p className="ds-eyebrow mb-4">{label}</p>}
+      <h2 className="mx-auto max-w-3xl text-balance text-3xl font-black uppercase tracking-tight sm:text-5xl">
         {title} <span className="text-accent">{accent}</span>
       </h2>
       <p className="mx-auto mt-4 max-w-xl text-muted">{text}</p>
@@ -169,7 +169,6 @@ export default async function AboutPage() {
       <section className="ds-bleed ds-dark py-16 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <Heading
-            label="Our team"
             title="Studio"
             accent="founders"
             text="Singers, composers, producers, musicians and filmmakers."
