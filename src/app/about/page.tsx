@@ -5,7 +5,7 @@ import { SocialLinks } from "@/components/home/SocialLinks";
 import Link from "next/link";
 import { getArtists } from "@/lib/data";
 import { VIDEOS } from "@/lib/videos";
-import { getSubscriberCount, getVideoStats } from "@/lib/youtube-stats";
+import { getChannelStats } from "@/lib/youtube-stats";
 
 export const metadata: Metadata = {
   title: "About",
@@ -86,23 +86,20 @@ function Heading({ label, title, accent, text }: { label?: string; title: string
 }
 
 export default async function AboutPage() {
-  const [artists, stats, subscribers] = await Promise.all([
-    getArtists(),
-    getVideoStats(),
-    getSubscriberCount(),
-  ]);
+  const [artists, channel] = await Promise.all([getArtists(), getChannelStats()]);
   const people = team.flatMap((slug) => artists.find((a) => a.slug === slug) ?? []);
-  const views = VIDEOS.reduce((sum, v) => sum + (stats.byId[v.youtubeId]?.views ?? 0), 0);
 
   // Every number is counted from the site's own lists, or comes from YouTube.
   const numbers = [
     { value: String(artists.length), label: "Artists and creators" },
     { value: String(VIDEOS.length), label: "Music videos released" },
     // The YouTube numbers are left out if YouTube doesn't give them.
-    ...(subscribers.count !== undefined
-      ? [{ value: compact.format(subscribers.count), label: "YouTube subscribers" }]
+    ...(channel.subscribers !== undefined
+      ? [{ value: compact.format(channel.subscribers), label: "YouTube subscribers" }]
       : []),
-    ...(views > 0 ? [{ value: compact.format(views), label: "Views on YouTube" }] : []),
+    ...(channel.views !== undefined
+      ? [{ value: compact.format(channel.views), label: "Lifetime views on YouTube" }]
+      : []),
   ];
 
   return (
@@ -144,7 +141,7 @@ export default async function AboutPage() {
             </div>
           ))}
         </dl>
-        {(stats.sample || subscribers.sample) && (
+        {channel.sample && (
           <p className="mt-3 text-center text-sm text-accent">
             YouTube views and subscribers are sample numbers in this preview.
           </p>

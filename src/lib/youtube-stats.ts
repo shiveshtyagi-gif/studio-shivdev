@@ -94,19 +94,29 @@ export async function getVideoStats(): Promise<StatsResult> {
 /** The label's YouTube channel. */
 const CHANNEL_ID = "UCMF0xyE1W_UxoCP5afVn3bQ";
 
+export type ChannelStats = {
+  /** True when the numbers are made up for a local preview. */
+  sample: boolean;
+  /** Rounded by YouTube to three figures. Left out if the channel hides it. */
+  subscribers?: number;
+  /** Lifetime views of everything on the channel. */
+  views?: number;
+};
+
 /**
- * The channel's subscriber count (YouTube rounds it to three figures), cached
- * like the video counts. `count` is left out if YouTube doesn't give it, or the
- * channel hides it.
+ * The whole channel's counts, cached like the video counts. A count is left out
+ * if YouTube doesn't give it.
  */
-export async function getSubscriberCount(): Promise<{ sample: boolean; count?: number }> {
+export async function getChannelStats(): Promise<ChannelStats> {
   "use cache";
 
   const key = process.env.YOUTUBE_API_KEY;
   if (!key) {
     cacheLife("minutes");
-    // A made-up number for local development only, as for the video counts.
-    return process.env.NODE_ENV === "development" ? { sample: true, count: 1230 } : { sample: false };
+    // Made-up numbers for local development only, as for the video counts.
+    return process.env.NODE_ENV === "development"
+      ? { sample: true, subscribers: 1230, views: 123000 }
+      : { sample: false };
   }
 
   cacheLife({ stale: 300, revalidate: 300, expire: 3600 });
@@ -117,19 +127,22 @@ export async function getSubscriberCount(): Promise<{ sample: boolean; count?: n
       { headers: { "X-goog-api-key": key }, signal: AbortSignal.timeout(8000) },
     );
     if (!res.ok) {
-      console.error("getSubscriberCount: YouTube answered", res.status);
+      console.error("getChannelStats: YouTube answered", res.status);
       return { sample: false };
     }
     const data: {
-      items?: { statistics?: { subscriberCount?: string; hiddenSubscriberCount?: boolean } }[];
+      items?: {
+        statistics?: { subscriberCount?: string; hiddenSubscriberCount?: boolean; viewCount?: string };
+      }[];
     } = await res.json();
     const found = data.items?.[0]?.statistics;
     return {
       sample: false,
-      count: found?.hiddenSubscriberCount ? undefined : toCount(found?.subscriberCount),
+      subscribers: found?.hiddenSubscriberCount ? undefined : toCount(found?.subscriberCount),
+      views: toCount(found?.viewCount),
     };
   } catch (err) {
-    console.error("getSubscriberCount:", err instanceof Error ? err.message : err);
+    console.error("getChannelStats:", err instanceof Error ? err.message : err);
     return { sample: false };
   }
 }
