@@ -85,6 +85,13 @@ body {
   outline-offset: 3px;
 }
 
+/* The page body is not a control. It can receive focus (the skip link, or a
+ * browser handing focus back when the video pop-up closes), and a ring round
+ * it shows as two black lines down the page. */
+#main:focus-visible {
+  outline: none;
+}
+
 /* Screen-reader-only text that appears when focused (skip link). */
 .ds-skip {
   position: absolute;
