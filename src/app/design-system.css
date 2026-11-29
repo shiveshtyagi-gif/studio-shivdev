@@ -14,6 +14,9 @@
   --brand-red: #e91d24;
   --brand-black: #000000;
   --brand-white: #ffffff;
+  /* Only for WhatsApp buttons, so people recognise them. Pair it with black
+   * text (10.6:1); white on this green is too faint to read. */
+  --whatsapp-green: #25d366;
 
   --background: var(--brand-white);
   --foreground: var(--brand-black);
@@ -30,6 +33,7 @@
 @theme inline {
   --color-brand-black: var(--brand-black);
   --color-brand-white: var(--brand-white);
+  --color-whatsapp: var(--whatsapp-green);
   --color-brand-red: var(--brand-red);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
