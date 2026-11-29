@@ -43,9 +43,19 @@ const strengths = [
     icon: <path d="M3 7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Zm12 3 6-3v10l-6-3" />,
   },
   {
-    title: "Cover music and jam pad",
-    body: "We make cover music, and musicians can play together in our in-house jam pad.",
+    title: "Cover music",
+    body: "Fresh takes on songs you love, performed and recorded by our artists.",
     icon: <path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14a2 2 0 0 1 2-2h1v8H6a2 2 0 0 1-2-2v-4Zm16 0a2 2 0 0 0-2-2h-1v8h1a2 2 0 0 0 2-2v-4Z" />,
+  },
+  {
+    title: "In-house jam pad",
+    body: "A space of our own where musicians come together to jam and try new ideas.",
+    icon: <path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5Zm9-2v18M3 12h18" />,
+  },
+  {
+    title: "Live shows",
+    body: "Our music on stage, played live in front of an audience.",
+    icon: <path d="M12 13a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm-4.2 2.2a6 6 0 0 1 0-8.4m8.4 0a6 6 0 0 1 0 8.4M4.9 18.1a10 10 0 0 1 0-14.2m14.2 0a10 10 0 0 1 0 14.2M12 13v8" />,
   },
 ];
 
@@ -141,7 +151,7 @@ export default async function AboutPage() {
           accent="create with us"
           text="Everything a song needs, from the idea to the screen."
         />
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+        <ul className="mt-12 grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
           {strengths.map((s) => (
             <li key={s.title} className="ds-card">
               <svg
