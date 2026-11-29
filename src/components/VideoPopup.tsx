@@ -10,9 +10,13 @@ type Playing = { id: string; title: string };
  * `data-video-title` opens here; Cmd/Ctrl-click and middle-click still open
  * YouTube in a new tab.
  *
- * Keep these for views to count and to follow YouTube's player rules: no
- * autoplay (the visitor presses YouTube's own play button), nothing drawn on
- * top of the player, a player at least 200px tall, and the referrer sent.
+ * The video starts by itself when the pop-up opens (the label's choice).
+ * YouTube says a playback counts toward the official view count only if it is
+ * started with the player's own play button, so these plays may not be counted.
+ * To change that, remove `autoplay=1` below.
+ *
+ * Keep these to follow YouTube's player rules: nothing drawn on top of the
+ * player, a player at least 200px tall, and the referrer sent.
  */
 export function VideoPopup({ children }: { children: ReactNode }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -56,9 +60,9 @@ export function VideoPopup({ children }: { children: ReactNode }) {
               </button>
             </div>
             <iframe
-              src={`https://www.youtube.com/embed/${video.id}?rel=0&playsinline=1`}
+              src={`https://www.youtube.com/embed/${video.id}?autoplay=1&rel=0&playsinline=1`}
               title={video.title}
-              allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allow="autoplay; accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share"
               allowFullScreen
               referrerPolicy="strict-origin-when-cross-origin"
               className="aspect-video min-h-[200px] w-full rounded-xl border-0 bg-black"
