@@ -61,9 +61,8 @@ export const SERVICE_LIST: ServiceEntry[] = [
     title: "Background music",
     text: "Music that sets the mood for your film, advert, series or video.",
     tags: ["Films", "Adverts", "Web videos"],
-    photo: "portrait-blue-light",
-    alt: "A singer beside a microphone in blue light",
-    focus: "50% 40%",
+    photo: "studio-daw",
+    alt: "Illustration of music software showing the tracks of a background score",
   },
   {
     title: "Dubbing",
