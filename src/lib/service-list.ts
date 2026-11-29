@@ -48,9 +48,9 @@ export const SERVICE_LIST: ServiceEntry[] = [
     focus: "50% 45%",
   },
   {
-    title: "Original music production",
-    text: "Original songs, from the first line of a lyric to the final mix.",
-    tags: ["Lyrics", "Composition", "Vocals"],
+    title: "Your art, our platform",
+    text: "Our music label services give artists a platform to create their work and have access to their own piece of art.",
+    tags: ["Music label services", "A platform for artists", "Access to your work"],
     photo: "studio-portrait",
     alt: "A singer with one hand on a headphone beside a studio microphone",
     focus: "50% 28%",
