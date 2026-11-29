@@ -1,11 +1,13 @@
 import { BrandName } from "@/components/BrandName";
 import type { Metadata } from "next";
 import { CONTACT_EMAIL, CONTACT_PHONE, STUDIO_ADDRESS } from "@/lib/nav";
-import { ContactForm } from "./ContactForm";
+import { ChatIcon } from "@/components/WhatsAppButton";
+import { whatsappUrl } from "@/lib/services";
+import { ContactTabs } from "./ContactTabs";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Get in touch with Studio ShivDev, or send us your music.",
+  description: "Get in touch with Studio ShivDev, book a session or send us your music.",
 };
 
 const label = "text-xs font-bold uppercase tracking-[0.2em] text-muted";
@@ -68,8 +70,19 @@ export default function ContactPage() {
               </dd>
             </div>
           </dl>
+
+          <a
+            href={whatsappUrl()}
+            target="_blank"
+            rel="noopener"
+            className="mt-8 inline-flex items-center gap-2 ds-btn-secondary"
+          >
+            <ChatIcon className="size-5" />
+            Chat on WhatsApp
+            <span className="sr-only"> (opens in new tab)</span>
+          </a>
         </div>
-        <ContactForm />
+        <ContactTabs />
       </section>
 
       <section className="pb-4">

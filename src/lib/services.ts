@@ -1,6 +1,6 @@
 import { CONTACT_PHONE } from "@/lib/nav";
 
-// What visitors can ask to book on the /book page. To add or rename a
+// What visitors can ask to book on the Contact page. To add or rename a
 // service, edit this list.
 export const SERVICES = [
   { id: "recording", name: "Studio recording", blurb: "Record your vocals or instruments in our studio." },
