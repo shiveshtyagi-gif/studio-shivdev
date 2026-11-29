@@ -57,7 +57,7 @@ const strengths = [
     icon: <path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14a2 2 0 0 1 2-2h1v8H6a2 2 0 0 1-2-2v-4Zm16 0a2 2 0 0 0-2-2h-1v8h1a2 2 0 0 0 2-2v-4Z" />,
   },
   {
-    title: "In-house jam pad",
+    title: "In-house jampad",
     body: "A space of our own where musicians come together to jam and try new ideas.",
     icon: <path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5Zm9-2v18M3 12h18" />,
   },
