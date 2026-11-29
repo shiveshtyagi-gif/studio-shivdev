@@ -1,5 +1,6 @@
 "use client";
 
+import { useStripDrag } from "@/components/home/useStripDrag";
 import { PlayIcon } from "@/components/PlayIcon";
 import { posterSrcSet, youtubeUrl, type Video } from "@/lib/videos";
 
@@ -19,6 +20,8 @@ function PosterCard({ video, copy }: { video: Video; copy: boolean }) {
       // Cmd/Ctrl-click and middle-click.
       data-video-id={video.youtubeId}
       aria-label={`Play ${video.title}`}
+      // Stops the browser dragging the link itself instead of the strip.
+      draggable={false}
       aria-hidden={copy || undefined}
       tabIndex={copy ? -1 : undefined}
       className="relative block aspect-video h-40 shrink-0 overflow-hidden rounded-xl sm:h-80"
@@ -30,6 +33,7 @@ function PosterCard({ video, copy }: { video: Video; copy: boolean }) {
         srcSet={posterSrcSet(video)}
         sizes="(min-width: 640px) 569px, 284px"
         alt=""
+        draggable={false}
         className="size-full object-cover"
       />
       {/* 100 × 70px, and 30% smaller below 640px. */}
@@ -53,12 +57,15 @@ function PosterSet({ videos, copy = false }: { videos: Video[]; copy?: boolean }
  * Endless flat strip of posters that drifts left to right. `videos` is newest
  * first. The rows are laid out right to left, so posters come into view from
  * the left newest first, while keyboard and screen-reader order stays newest
- * first too.
+ * first too. People can also hold the strip and drag it (useStripDrag).
  */
 export function ImageStrip({ videos }: { videos: Video[] }) {
+  const { strip, handlers } = useStripDrag();
+
   return (
     <div
-      className="w-full overflow-hidden py-2"
+      className="ds-marquee-touch w-full overflow-hidden py-2"
+      {...handlers}
       // Tabbing to a picture further along makes the browser scroll this box.
       // Undo that when focus leaves, so the loop never runs short of cards.
       onBlur={(e) => {
@@ -66,6 +73,7 @@ export function ImageStrip({ videos }: { videos: Video[] }) {
       }}
     >
       <div
+        ref={strip}
         className="ds-marquee flex w-max flex-row-reverse"
         style={
           {

@@ -257,6 +257,23 @@ body:has(.ds-bleed) {
 .ds-marquee:has(a:focus-visible) {
   animation: none;
 }
+/* It waits while held or dragged by finger or mouse (useStripDrag). */
+.ds-marquee[data-held] {
+  animation-play-state: paused;
+}
+/* Sideways drags move the strip; up and down still scrolls the page. A long
+ * press shouldn't select text or open the phone's link menu. */
+.ds-marquee-touch {
+  touch-action: pan-y;
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.ds-marquee-touch:active,
+.ds-marquee-touch:active a {
+  cursor: grabbing;
+}
 /* It also waits while a video from it is playing in the pop-up. */
 :has(> dialog[open]) .ds-marquee {
   animation-play-state: paused;
