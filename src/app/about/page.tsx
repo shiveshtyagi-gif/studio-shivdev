@@ -86,15 +86,9 @@ export default async function AboutPage() {
           aria-hidden
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_115%,color-mix(in_srgb,var(--brand-red)_60%,transparent),transparent_65%)]"
         />
-        <div className="relative">
-          <p className="ds-eyebrow">About us</p>
-          <h1 className="mx-auto mt-5 max-w-4xl text-balance ds-display">
-            A home for <span className="text-accent">new voices</span>
-          </h1>
-          <p className="mx-auto mt-5 max-w-xl text-muted">
-            Studio Shivdev is an independent music label from Faridabad, making original songs and music videos.
-          </p>
-        </div>
+        <h1 className="relative mx-auto max-w-4xl text-balance ds-display">
+          A home for <span className="text-accent">new voices</span>
+        </h1>
       </section>
 
       {/* Who we are */}
