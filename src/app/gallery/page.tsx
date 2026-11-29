@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { EmptyState } from "@/components/Cards";
+import { GalleryGrid } from "@/components/GalleryGrid";
+import { GALLERY } from "@/lib/gallery";
 
 export const metadata: Metadata = {
   title: "Gallery",
@@ -14,7 +15,7 @@ export default function GalleryPage() {
         Moments from Studio Shivdev.
       </p>
       <div className="mt-10">
-        <EmptyState title="Photos coming soon" body="We're putting the gallery together." />
+        <GalleryGrid photos={GALLERY} />
       </div>
     </section>
   );
