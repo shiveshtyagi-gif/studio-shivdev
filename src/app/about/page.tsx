@@ -4,17 +4,14 @@ import { PlayIcon } from "@/components/PlayIcon";
 import { VideoPopup } from "@/components/VideoPopup";
 import { VideoStatsLine } from "@/components/VideoStatsLine";
 import { HOME_ARTIST_COUNT } from "@/lib/artists";
-import { BAND } from "@/lib/band";
 import { getArtists } from "@/lib/data";
-import { posterSrcSet, youtubeUrl, VIDEOS } from "@/lib/videos";
+import { posterSrcSet, youtubeUrl } from "@/lib/videos";
 import { getVideoStats, newestFirst } from "@/lib/youtube-stats";
 
 export const metadata: Metadata = {
   title: "About",
   description: "The story behind Studio Shivdev, an independent music label.",
 };
-
-const compact = new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 });
 
 // What we do. Each card has a title, a line of text and a simple line icon.
 const strengths = [
@@ -51,13 +48,25 @@ const strengths = [
 ];
 
 /** A section's centred label, two-tone heading and one line of text. */
-function Heading({ label, title, accent, text }: { label: string; title: string; accent: string; text: string }) {
+function Heading({
+  as: Tag = "h2",
+  label,
+  title,
+  accent,
+  text,
+}: {
+  as?: "h1" | "h2";
+  label: string;
+  title: string;
+  accent: string;
+  text: string;
+}) {
   return (
     <div className="text-center">
       <p className="ds-eyebrow">{label}</p>
-      <h2 className="mx-auto mt-4 max-w-3xl text-balance text-3xl font-black uppercase tracking-tight sm:text-5xl">
+      <Tag className="mx-auto mt-4 max-w-3xl text-balance text-3xl font-black uppercase tracking-tight sm:text-5xl">
         {title} <span className="text-accent">{accent}</span>
-      </h2>
+      </Tag>
       <p className="mx-auto mt-4 max-w-xl text-muted">{text}</p>
     </div>
   );
@@ -67,87 +76,13 @@ export default async function AboutPage() {
   const [artists, stats] = await Promise.all([getArtists(), getVideoStats()]);
   const videos = newestFirst(stats.byId);
   const latest = videos[0];
-  const views = VIDEOS.reduce((sum, v) => sum + (stats.byId[v.youtubeId]?.views ?? 0), 0);
-
-  // Every number is counted from the site's own lists, or comes from YouTube.
-  const numbers = [
-    { value: String(artists.length), label: "Artists and creators" },
-    { value: String(VIDEOS.length), label: "Music videos released" },
-    { value: String(BAND.length), label: "Members in The Troop" },
-    // Left out if YouTube gives no counts.
-    ...(views > 0 ? [{ value: compact.format(views), label: "Views on YouTube" }] : []),
-  ];
 
   return (
     <>
-      {/* Opening banner */}
-      <section className="ds-dark relative mt-4 overflow-hidden rounded-3xl px-6 py-16 text-center sm:py-24">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_115%,color-mix(in_srgb,var(--brand-red)_60%,transparent),transparent_65%)]"
-        />
-        <div className="relative">
-          <p className="ds-eyebrow">About us</p>
-          <h1 className="mx-auto mt-5 max-w-4xl text-balance ds-display">
-            A home for <span className="text-accent">new voices</span>
-          </h1>
-          <p className="mx-auto mt-5 max-w-xl text-muted">
-            Studio Shivdev is an independent music label from Faridabad, making original songs and music videos.
-          </p>
-        </div>
-      </section>
-
-      {/* Who we are */}
-      <section className="py-16 sm:py-24">
-        <div className="grid items-center gap-10 md:grid-cols-2">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/gallery/band-group.jpg"
-            srcSet="/gallery/band-group-sm.jpg 800w, /gallery/band-group.jpg 1600w"
-            sizes="(min-width: 768px) 536px, 100vw"
-            alt="The Studio Shivdev band together in front of the studio sign"
-            width={1600}
-            height={1066}
-            className="aspect-[4/3] w-full rounded-3xl object-cover"
-          />
-          <div>
-            <p className="ds-eyebrow">About Studio Shivdev</p>
-            <h2 className="mt-4 text-balance text-2xl font-semibold leading-snug sm:text-3xl">
-              To give new artists a place to record, release and be heard.
-            </h2>
-            <div className="mt-5 space-y-4 leading-relaxed text-muted">
-              <p>
-                Studio Shivdev is an independent music label built to give new artists a home: a place to
-                record, release and grow an audience.
-              </p>
-              <p>
-                We work closely with our artists, from the first demo to release day, and stay with them for
-                the long run.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <dl
-          className={`mt-6 grid grid-cols-2 gap-3 sm:gap-6 ${numbers.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}
-        >
-          {numbers.map((n) => (
-            <div key={n.label} className="flex flex-col-reverse ds-card text-center">
-              <dt className="mt-1 text-sm text-muted">{n.label}</dt>
-              <dd className="text-4xl font-black tracking-tight">{n.value}</dd>
-            </div>
-          ))}
-        </dl>
-        {stats.sample && views > 0 && (
-          <p className="mt-3 text-center text-sm text-accent">
-            YouTube views are sample numbers in this preview.
-          </p>
-        )}
-      </section>
-
       {/* What we do */}
-      <section className="pb-16 sm:pb-24">
+      <section className="py-16 sm:pb-24">
         <Heading
+          as="h1"
           label="What we do"
           title="Why artists"
           accent="create with us"
