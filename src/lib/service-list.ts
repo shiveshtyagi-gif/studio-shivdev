@@ -31,8 +31,8 @@ export const SERVICE_LIST: ServiceEntry[] = [
     title: "Studio recording",
     text: "Record your vocals or instruments in our studio in Faridabad.",
     tags: ["Vocals and instruments", "Our own studio", "Book by date"],
-    photo: "recording-headphones",
-    alt: "A singer in headphones recording at a studio microphone",
+    photo: "studio-mic",
+    alt: "Illustration of a studio microphone with a pop filter in red light",
     booking: "recording",
   },
   {
