@@ -1,12 +1,9 @@
 import { BrandName } from "@/components/BrandName";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PlayIcon } from "@/components/PlayIcon";
-import { VideoPopup } from "@/components/VideoPopup";
-import { VideoStatsLine } from "@/components/VideoStatsLine";
 import { getArtists } from "@/lib/data";
-import { posterSrcSet, youtubeUrl, VIDEOS } from "@/lib/videos";
-import { getSubscriberCount, getVideoStats, newestFirst } from "@/lib/youtube-stats";
+import { VIDEOS } from "@/lib/videos";
+import { getSubscriberCount, getVideoStats } from "@/lib/youtube-stats";
 
 export const metadata: Metadata = {
   title: "About",
@@ -82,9 +79,7 @@ export default async function AboutPage() {
     getVideoStats(),
     getSubscriberCount(),
   ]);
-  const videos = newestFirst(stats.byId);
   const people = team.flatMap((slug) => artists.find((a) => a.slug === slug) ?? []);
-  const latest = videos[0];
   const views = VIDEOS.reduce((sum, v) => sum + (stats.byId[v.youtubeId]?.views ?? 0), 0);
 
   // Every number is counted from the site's own lists, or comes from YouTube.
@@ -211,44 +206,9 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      {/* Latest release */}
       <section className="py-16 sm:py-24">
-        <Heading label="Latest release" title="Hear what we" accent="make" text="Our newest music video." />
-        <VideoPopup
-          videos={videos.map((v) => ({ id: v.youtubeId, title: v.title, stats: stats.byId[v.youtubeId] }))}
-        >
-          <div className="mx-auto mt-12 grid max-w-4xl overflow-hidden rounded-3xl border border-line bg-surface md:grid-cols-[1.3fr_1fr]">
-            <a
-              href={youtubeUrl(latest.youtubeId)}
-              target="_blank"
-              rel="noopener"
-              data-video-id={latest.youtubeId}
-              aria-label={`Play ${latest.title}`}
-              className="relative block aspect-video self-center overflow-hidden"
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={latest.image}
-                srcSet={posterSrcSet(latest)}
-                sizes="(min-width: 768px) 500px, 100vw"
-                alt=""
-                loading="lazy"
-                className="size-full object-cover"
-              />
-              <PlayIcon className="h-[49px] w-[70px]" />
-            </a>
-            <div className="flex flex-col items-start justify-center p-6 sm:p-8">
-              <h3 className="ds-h2">{latest.title}</h3>
-              <VideoStatsLine stats={stats.byId[latest.youtubeId]} />
-              <Link href="/releases" className="mt-6 ds-btn-secondary">
-                All releases
-              </Link>
-            </div>
-          </div>
-        </VideoPopup>
-
         {/* Closing invitation */}
-        <div className="mt-16 ds-panel text-center sm:mt-24">
+        <div className="ds-panel text-center">
           <h2 className="ds-h2">Making music?</h2>
           <p className="mx-auto mt-2 max-w-xl text-muted">
             We listen to every demo we receive. Send us a link to your music.
