@@ -46,8 +46,8 @@ export async function sendBooking(_prev: BookingState, formData: FormData): Prom
   const digits = values.phone.replace(/\D/g, "").length;
   if (!/^[+\d][\d\s()-]*$/.test(values.phone) || digits < 7 || digits > 15)
     errors.phone = "Enter a phone number like +91 XXXXX XXXXX.";
-  if (values.date && (!/^\d{4}-\d{2}-\d{2}$/.test(values.date) || values.date < todayInIndia()))
-    errors.date = "Choose today or a later date, or leave it empty.";
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(values.date)) errors.date = "Choose a preferred date.";
+  else if (values.date < todayInIndia()) errors.date = "Choose today or a later date.";
   if (values.message.length > 3000) errors.message = "Keep the details under 3,000 characters.";
 
   if (!service || Object.keys(errors).length > 0) {
@@ -56,7 +56,7 @@ export async function sendBooking(_prev: BookingState, formData: FormData): Prom
 
   const details = [
     `Service: ${service.name}`,
-    `Preferred date: ${values.date || "not given"}`,
+    `Preferred date: ${values.date}`,
   ];
   const message = values.message || "No other details given.";
 

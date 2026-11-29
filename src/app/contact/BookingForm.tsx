@@ -130,8 +130,8 @@ export function BookingForm() {
       </div>
 
       <div className={row}>
-        <label htmlFor="booking-date">Preferred date {optional}</label>
-        <input {...fieldProps("date")} ref={dateRef} type="date" />
+        <label htmlFor="booking-date">Preferred date</label>
+        <input {...fieldProps("date")} ref={dateRef} type="date" required />
         {errorText("date")}
       </div>
 
