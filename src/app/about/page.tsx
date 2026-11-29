@@ -3,7 +3,6 @@ import Link from "next/link";
 import { PlayIcon } from "@/components/PlayIcon";
 import { VideoPopup } from "@/components/VideoPopup";
 import { VideoStatsLine } from "@/components/VideoStatsLine";
-import { HOME_ARTIST_COUNT } from "@/lib/artists";
 import { BAND } from "@/lib/band";
 import { getArtists } from "@/lib/data";
 import { posterSrcSet, youtubeUrl, VIDEOS } from "@/lib/videos";
@@ -50,6 +49,14 @@ const strengths = [
   },
 ];
 
+// Who appears under "The people behind the music", in this order. `role`
+// replaces their usual role here only; the Artists page is not affected.
+const team: { slug: string; role?: string }[] = [
+  { slug: "nidhi-tyagi" },
+  { slug: "shivesh-tyagi", role: "Filmmaker / Writer / Musician" },
+  { slug: "dev" },
+];
+
 /** A section's centred label, two-tone heading and one line of text. */
 function Heading({ label, title, accent, text }: { label: string; title: string; accent: string; text: string }) {
   return (
@@ -66,6 +73,10 @@ function Heading({ label, title, accent, text }: { label: string; title: string;
 export default async function AboutPage() {
   const [artists, stats] = await Promise.all([getArtists(), getVideoStats()]);
   const videos = newestFirst(stats.byId);
+  const people = team.flatMap(({ slug, role }) => {
+    const artist = artists.find((a) => a.slug === slug);
+    return artist ? [{ ...artist, role: role ?? artist.role }] : [];
+  });
   const latest = videos[0];
   const views = VIDEOS.reduce((sum, v) => sum + (stats.byId[v.youtubeId]?.views ?? 0), 0);
 
@@ -164,9 +175,10 @@ export default async function AboutPage() {
             accent="the music"
             text="Singers, composers, producers, musicians and filmmakers."
           />
-          <ul className="mt-12 grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
-            {artists.slice(0, HOME_ARTIST_COUNT).map((a) => (
-              <li key={a.id}>
+          {/* Centred rows, so any number of people sits evenly. */}
+          <ul className="mt-12 flex flex-wrap justify-center gap-3 sm:gap-6">
+            {people.map((a) => (
+              <li key={a.id} className="w-[calc(50%-0.375rem)] sm:w-60">
                 <Link
                   href={`/artists/${a.slug}`}
                   className="group block h-full rounded-2xl bg-brand-white p-2 pb-4 text-center text-brand-black"
