@@ -4,7 +4,7 @@ import { emailContactMessage } from "@/lib/mail";
 import { SERVICES } from "@/lib/services";
 import { supabase } from "@/lib/supabase";
 
-export type Field = "service" | "name" | "email" | "phone" | "date" | "budget" | "message";
+export type Field = "service" | "name" | "email" | "phone" | "date" | "message";
 
 export type BookingState = {
   status: "idle" | "success" | "error";
@@ -32,7 +32,6 @@ export async function sendBooking(_prev: BookingState, formData: FormData): Prom
     email: read("email"),
     phone: read("phone"),
     date: read("date"),
-    budget: read("budget"),
     message: read("message"),
   };
 
@@ -49,7 +48,6 @@ export async function sendBooking(_prev: BookingState, formData: FormData): Prom
     errors.phone = "Enter a phone number like +91 XXXXX XXXXX.";
   if (values.date && (!/^\d{4}-\d{2}-\d{2}$/.test(values.date) || values.date < todayInIndia()))
     errors.date = "Choose today or a later date, or leave it empty.";
-  if (values.budget.length > 100) errors.budget = "Keep your budget under 100 characters.";
   if (values.message.length > 3000) errors.message = "Keep the details under 3,000 characters.";
 
   if (!service || Object.keys(errors).length > 0) {
@@ -59,7 +57,6 @@ export async function sendBooking(_prev: BookingState, formData: FormData): Prom
   const details = [
     `Service: ${service.name}`,
     `Preferred date: ${values.date || "not given"}`,
-    `Budget: ${values.budget.replace(/[\r\n]+/g, " ") || "not given"}`,
   ];
   const message = values.message || "No other details given.";
 

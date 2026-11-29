@@ -3,9 +3,9 @@ import { CONTACT_PHONE } from "@/lib/nav";
 // What visitors can ask to book on the Contact page. To add or rename a
 // service, edit this list.
 export const SERVICES = [
-  { id: "recording", name: "Studio recording", blurb: "Record your vocals or instruments in our studio." },
-  { id: "jampad", name: "Jampad session", blurb: "Bring your band and play together in our jampad." },
-  { id: "live-show", name: "Live show by The Troop", blurb: "Book our in-house band to play at your event." },
+  { id: "recording", name: "Studio recording" },
+  { id: "jampad", name: "Jampad session" },
+  { id: "live-show", name: "Live show by The Troop" },
 ] as const;
 
 // WhatsApp chats go to the label's published phone number.

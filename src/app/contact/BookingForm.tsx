@@ -5,7 +5,7 @@ import { SERVICES } from "@/lib/services";
 import { sendBooking, type BookingState, type Field } from "./booking-actions";
 
 const initial: BookingState = { status: "idle" };
-const ORDER: Field[] = ["service", "name", "email", "phone", "date", "budget", "message"];
+const ORDER: Field[] = ["service", "name", "email", "phone", "date", "message"];
 
 export function BookingForm() {
   const [state, formAction, pending] = useActionState(sendBooking, initial);
@@ -74,34 +74,26 @@ export function BookingForm() {
         All fields are required unless marked optional. We&apos;ll contact you to confirm the date and price.
       </p>
 
-      {/* The services as cards to pick from. */}
-      <fieldset
-        aria-describedby={state.errors?.service ? "booking-service-error" : undefined}
-        className="flex flex-col gap-2 text-sm"
-      >
-        <legend className="mb-1.5">What would you like to book?</legend>
-        {SERVICES.map((s) => (
-          <label
-            // The key redraws the card after a failed send, keeping the choice.
-            key={`${s.id}-${state.values?.service ?? ""}`}
-            className="flex cursor-pointer items-start gap-3 rounded-xl border border-line bg-surface px-4 py-3 transition-colors hover:border-accent has-checked:border-accent has-checked:ring-1 has-checked:ring-accent"
-          >
-            <input
-              type="radio"
-              name="service"
-              value={s.id}
-              defaultChecked={state.values?.service === s.id}
-              required
-              className="mt-1 size-4 shrink-0 accent-accent"
-            />
-            <span>
-              <span className="block text-base font-semibold">{s.name}</span>
-              <span className="block text-muted">{s.blurb}</span>
-            </span>
-          </label>
-        ))}
+      <div className={row}>
+        <label htmlFor="booking-service">What would you like to book?</label>
+        {/* The key redraws the list after a failed send, keeping the choice. */}
+        <select
+          key={state.values?.service ?? ""}
+          {...fieldProps("service")}
+          defaultValue={state.values?.service ?? ""}
+          required
+        >
+          <option value="" disabled>
+            Choose a service
+          </option>
+          {SERVICES.map((s) => (
+            <option key={s.id} value={s.id}>
+              {s.name}
+            </option>
+          ))}
+        </select>
         {errorText("service")}
-      </fieldset>
+      </div>
 
       <div className={row}>
         <label htmlFor="booking-name">Your name</label>
@@ -137,17 +129,10 @@ export function BookingForm() {
         {errorText("phone")}
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-2">
-        <div className={row}>
-          <label htmlFor="booking-date">Preferred date {optional}</label>
-          <input {...fieldProps("date")} ref={dateRef} type="date" />
-          {errorText("date")}
-        </div>
-        <div className={row}>
-          <label htmlFor="booking-budget">Your budget {optional}</label>
-          <input {...fieldProps("budget")} maxLength={100} placeholder="₹ amount" />
-          {errorText("budget")}
-        </div>
+      <div className={row}>
+        <label htmlFor="booking-date">Preferred date {optional}</label>
+        <input {...fieldProps("date")} ref={dateRef} type="date" />
+        {errorText("date")}
       </div>
 
       <div className={row}>
