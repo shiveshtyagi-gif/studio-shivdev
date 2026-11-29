@@ -194,11 +194,8 @@ export default async function AboutPage() {
             ))}
           </ul>
           <div className="mt-10 flex flex-wrap justify-center gap-3">
-            <Link href="/artists" className="ds-btn-primary">
-              All artists
-            </Link>
-            <Link href="/the-troop" className="ds-btn-secondary">
-              Meet the band
+            <Link href="/contact" className="ds-btn-primary">
+              Connect with us
             </Link>
           </div>
         </div>
