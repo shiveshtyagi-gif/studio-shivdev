@@ -75,7 +75,7 @@ export default function ContactPage() {
             href={whatsappUrl()}
             target="_blank"
             rel="noopener"
-            className="mt-8 inline-flex items-center gap-2 rounded-full bg-whatsapp px-6 py-3 text-sm font-bold uppercase tracking-wider text-brand-black transition hover:brightness-95"
+            className="mt-8 inline-flex items-center gap-2 rounded-full bg-whatsapp px-6 py-3 text-sm font-bold uppercase tracking-wider text-brand-white transition hover:brightness-95"
           >
             <ChatIcon className="size-5" />
             Chat on WhatsApp

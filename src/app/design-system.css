@@ -14,8 +14,8 @@
   --brand-red: #e91d24;
   --brand-black: #000000;
   --brand-white: #ffffff;
-  /* Only for WhatsApp buttons, so people recognise them. Pair it with black
-   * text (10.6:1); white on this green is too faint to read. */
+  /* Only for WhatsApp buttons, so people recognise them. The label's choice
+   * is white on it, WhatsApp's usual look; that is only 2:1 contrast. */
   --whatsapp-green: #25d366;
 
   --background: var(--brand-white);

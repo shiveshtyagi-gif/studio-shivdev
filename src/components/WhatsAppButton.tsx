@@ -27,7 +27,7 @@ export function WhatsAppButton() {
       target="_blank"
       rel="noopener"
       aria-label="Chat with us on WhatsApp (opens in new tab)"
-      className="fixed right-4 bottom-4 z-30 flex h-14 min-w-14 items-center justify-center gap-2 rounded-full bg-whatsapp text-brand-black shadow-lg ring-2 ring-white/80 transition-transform motion-safe:hover:scale-105 lg:px-5"
+      className="fixed right-4 bottom-4 z-30 flex h-14 min-w-14 items-center justify-center gap-2 rounded-full bg-whatsapp text-brand-white shadow-lg ring-2 ring-white/80 transition-transform motion-safe:hover:scale-105 lg:px-5"
     >
       <ChatIcon className="size-7" />
       <span className="hidden text-sm font-bold uppercase tracking-wider lg:inline">WhatsApp</span>
