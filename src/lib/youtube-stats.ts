@@ -91,6 +91,49 @@ export async function getVideoStats(): Promise<StatsResult> {
   return { sample: false, byId };
 }
 
+/** The label's YouTube channel. */
+const CHANNEL_ID = "UCMF0xyE1W_UxoCP5afVn3bQ";
+
+/**
+ * The channel's subscriber count (YouTube rounds it to three figures), cached
+ * like the video counts. `count` is left out if YouTube doesn't give it, or the
+ * channel hides it.
+ */
+export async function getSubscriberCount(): Promise<{ sample: boolean; count?: number }> {
+  "use cache";
+
+  const key = process.env.YOUTUBE_API_KEY;
+  if (!key) {
+    cacheLife("minutes");
+    // A made-up number for local development only, as for the video counts.
+    return process.env.NODE_ENV === "development" ? { sample: true, count: 1230 } : { sample: false };
+  }
+
+  cacheLife({ stale: 300, revalidate: 300, expire: 3600 });
+
+  try {
+    const res = await fetch(
+      `https://www.googleapis.com/youtube/v3/channels?part=statistics&id=${CHANNEL_ID}`,
+      { headers: { "X-goog-api-key": key }, signal: AbortSignal.timeout(8000) },
+    );
+    if (!res.ok) {
+      console.error("getSubscriberCount: YouTube answered", res.status);
+      return { sample: false };
+    }
+    const data: {
+      items?: { statistics?: { subscriberCount?: string; hiddenSubscriberCount?: boolean } }[];
+    } = await res.json();
+    const found = data.items?.[0]?.statistics;
+    return {
+      sample: false,
+      count: found?.hiddenSubscriberCount ? undefined : toCount(found?.subscriberCount),
+    };
+  } catch (err) {
+    console.error("getSubscriberCount:", err instanceof Error ? err.message : err);
+    return { sample: false };
+  }
+}
+
 /**
  * VIDEOS with the newest release first. A video's own `releaseDate` wins over
  * YouTube's publish date. Videos without any date keep their list order, after

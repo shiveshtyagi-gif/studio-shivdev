@@ -4,10 +4,9 @@ import Link from "next/link";
 import { PlayIcon } from "@/components/PlayIcon";
 import { VideoPopup } from "@/components/VideoPopup";
 import { VideoStatsLine } from "@/components/VideoStatsLine";
-import { BAND } from "@/lib/band";
 import { getArtists } from "@/lib/data";
 import { posterSrcSet, youtubeUrl, VIDEOS } from "@/lib/videos";
-import { getVideoStats, newestFirst } from "@/lib/youtube-stats";
+import { getSubscriberCount, getVideoStats, newestFirst } from "@/lib/youtube-stats";
 
 export const metadata: Metadata = {
   title: "About",
@@ -68,7 +67,11 @@ function Heading({ label, title, accent, text }: { label: string; title: string;
 }
 
 export default async function AboutPage() {
-  const [artists, stats] = await Promise.all([getArtists(), getVideoStats()]);
+  const [artists, stats, subscribers] = await Promise.all([
+    getArtists(),
+    getVideoStats(),
+    getSubscriberCount(),
+  ]);
   const videos = newestFirst(stats.byId);
   const people = team.flatMap((slug) => artists.find((a) => a.slug === slug) ?? []);
   const latest = videos[0];
@@ -78,8 +81,10 @@ export default async function AboutPage() {
   const numbers = [
     { value: String(artists.length), label: "Artists and creators" },
     { value: String(VIDEOS.length), label: "Music videos released" },
-    { value: String(BAND.length), label: "Members in The Troop" },
-    // Left out if YouTube gives no counts.
+    // The YouTube numbers are left out if YouTube doesn't give them.
+    ...(subscribers.count !== undefined
+      ? [{ value: compact.format(subscribers.count), label: "YouTube subscribers" }]
+      : []),
     ...(views > 0 ? [{ value: compact.format(views), label: "Views on YouTube" }] : []),
   ];
 
@@ -121,9 +126,9 @@ export default async function AboutPage() {
             </div>
           ))}
         </dl>
-        {stats.sample && views > 0 && (
+        {(stats.sample || subscribers.sample) && (
           <p className="mt-3 text-center text-sm text-accent">
-            YouTube views are sample numbers in this preview.
+            YouTube views and subscribers are sample numbers in this preview.
           </p>
         )}
       </section>
