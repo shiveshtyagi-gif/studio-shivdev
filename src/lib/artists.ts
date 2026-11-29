@@ -23,7 +23,7 @@ export const ARTISTS: Artist[] = [
     photo_url: "/artists/nidhi-tyagi.jpg",
   },
   {
-    ...artist("shivesh-tyagi", "Shivesh Tyagi", "Singer / Composer / Lyricist / Poet / Director / Editor / Designer"),
+    ...artist("shivesh-tyagi", "Shivesh Tyagi", "Filmmaker / Writer / Musician / Poet"),
     photo_url: "/artists/shivesh-tyagi.jpg",
   },
   {
