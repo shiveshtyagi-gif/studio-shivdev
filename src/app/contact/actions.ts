@@ -36,12 +36,12 @@ export async function sendMessage(
   if (!values.name) errors.name = "Enter your name.";
   else if (values.name.length > 100) errors.name = "Keep your name under 100 characters.";
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email) || values.email.length > 200)
-    errors.email = "Enter an email address like name@example.com.";
+    errors.email = "Enter an email address like yourname@example.com.";
   // Optional. When given: digits with spaces, +, -, (), and 7 to 15 digits.
   if (values.phone) {
     const digits = values.phone.replace(/\D/g, "").length;
     if (!/^[+\d][\d\s()-]*$/.test(values.phone) || digits < 7 || digits > 15)
-      errors.phone = "Enter a phone number like +91 98765 43210, or leave it empty.";
+      errors.phone = "Enter a phone number like +91 XXXXX XXXXX, or leave it empty.";
   }
   if (!values.message) errors.message = "Write a message, or paste a link to your music.";
   else if (values.message.length > 5000)
