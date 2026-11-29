@@ -1,5 +1,6 @@
 import { BrandName } from "@/components/BrandName";
 import type { Metadata } from "next";
+import { SocialLinks } from "@/components/home/SocialLinks";
 import Link from "next/link";
 import { getArtists } from "@/lib/data";
 import { VIDEOS } from "@/lib/videos";
@@ -101,6 +102,7 @@ export default async function AboutPage() {
         <h1 className="mx-auto mt-4 max-w-4xl text-balance ds-display">
           A home for <span className="text-accent">new voices</span>
         </h1>
+        <SocialLinks className="mx-auto mt-3" />
       </section>
 
       {/* Who we are */}
