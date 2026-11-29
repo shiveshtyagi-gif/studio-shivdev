@@ -43,9 +43,9 @@ const strengths = [
     icon: <path d="M3 7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Zm12 3 6-3v10l-6-3" />,
   },
   {
-    title: "A home for new artists",
-    body: "A place to record, release and grow an audience, with people beside you.",
-    icon: <path d="M3 11 12 3l9 8M5 10v10h14V10M10 20v-6h4v6" />,
+    title: "Cover music and jam pad",
+    body: "We make cover music, and musicians can play together in our in-house jam pad.",
+    icon: <path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14a2 2 0 0 1 2-2h1v8H6a2 2 0 0 1-2-2v-4Zm16 0a2 2 0 0 0-2-2h-1v8h1a2 2 0 0 0 2-2v-4Z" />,
   },
 ];
 
