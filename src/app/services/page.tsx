@@ -31,7 +31,7 @@ export default function ServicesPage() {
                 always on top. */}
             <img
               src={`/gallery/${s.photo}.jpg`}
-              srcSet={`/gallery/${s.photo}-sm.jpg 800w, /gallery/${s.photo}.jpg 1600w`}
+              srcSet={`/gallery/${s.photo}-sm.jpg 800w, /gallery/${s.photo}.jpg ${s.width ?? 1600}w`}
               sizes="(min-width: 768px) 528px, 100vw"
               alt={s.alt}
               loading={i < 2 ? "eager" : "lazy"}

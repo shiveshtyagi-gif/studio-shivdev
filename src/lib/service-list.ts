@@ -11,6 +11,8 @@ export type ServiceEntry = {
   tags: string[];
   photo: string;
   alt: string;
+  /** Width of <photo>.jpg in pixels, if it isn't 1600. */
+  width?: number;
   /** Which part of a tall photo stays in view, e.g. "50% 30%". */
   focus?: string;
   booking?: (typeof SERVICES)[number]["id"];
@@ -21,8 +23,9 @@ export const SERVICE_LIST: ServiceEntry[] = [
     title: "Music workshops and classes",
     text: "Learn and practise with our musicians in workshops and classes.",
     tags: ["Singing", "Instruments", "Songwriting"],
-    photo: "shared-laugh",
-    alt: "Two band members sharing a laugh",
+    photo: "guitar-closeup",
+    alt: "Close-up of hands playing an electric guitar in red light",
+    width: 1120,
   },
   {
     title: "Studio recording",
