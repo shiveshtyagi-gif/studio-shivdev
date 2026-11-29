@@ -71,6 +71,7 @@ export function ContactForm() {
           required
           maxLength={200}
           autoComplete="email"
+          placeholder="yourname@example.com"
         />
         {errorText("email")}
       </div>
@@ -85,7 +86,7 @@ export function ContactForm() {
           inputMode="tel"
           maxLength={20}
           autoComplete="tel"
-          placeholder="+91 98765 43210"
+          placeholder="+91 XXXXX XXXXX"
         />
         {errorText("phone")}
       </div>
