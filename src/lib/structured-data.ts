@@ -13,7 +13,6 @@ export const studioRef = {
   url: SITE_URL,
 };
 
-// Opening hours are left out until they are confirmed.
 export const studio = {
   ...studioRef,
   description:
@@ -32,6 +31,13 @@ export const studio = {
   },
   geo: { "@type": "GeoCoordinates", latitude: 28.4510007, longitude: 77.3128394 },
   hasMap: STUDIO_ADDRESS.mapsUrl,
+  // Open every day, 11am to 11pm.
+  openingHoursSpecification: {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+    opens: "11:00",
+    closes: "23:00",
+  },
   areaServed: ["Faridabad", "Delhi NCR"],
   sameAs: Object.values(SOCIAL_URLS),
 };
