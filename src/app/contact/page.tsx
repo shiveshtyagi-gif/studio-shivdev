@@ -6,8 +6,9 @@ import { whatsappUrl } from "@/lib/services";
 import { ContactTabs } from "./ContactTabs";
 
 export const metadata: Metadata = {
-  title: "Contact",
-  description: "Get in touch with Studio ShivDev, book a session or send us your music.",
+  title: "Contact & Book a Studio Session",
+  description:
+    "Book a recording or jampad session, or a live show. Studio ShivDev, Spring Field Colony Market, Faridabad. Call, WhatsApp or send a message.",
 };
 
 const label = "text-xs font-bold uppercase tracking-[0.2em] text-muted";

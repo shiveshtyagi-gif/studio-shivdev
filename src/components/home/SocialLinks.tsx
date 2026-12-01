@@ -1,9 +1,11 @@
+import { SOCIAL_URLS } from "@/lib/site";
+
 // The label's public profiles, shown as simple text links with small icons.
 // The icons are simplified line drawings in the text colour.
 const LINKS = [
   {
     label: "YouTube",
-    href: "https://www.youtube.com/channel/UCMF0xyE1W_UxoCP5afVn3bQ",
+    href: SOCIAL_URLS.youtube,
     icon: (
       <path
         fill="currentColor"
@@ -14,7 +16,7 @@ const LINKS = [
   },
   {
     label: "Instagram",
-    href: "https://www.instagram.com/studio.shivdev/",
+    href: SOCIAL_URLS.instagram,
     icon: (
       <>
         <g fill="none" stroke="currentColor" strokeWidth="2">
@@ -27,7 +29,7 @@ const LINKS = [
   },
   {
     label: "Spotify",
-    href: "https://open.spotify.com/artist/5Db19GAQ3uTyqUOmCrN2B7",
+    href: SOCIAL_URLS.spotify,
     icon: (
       <g fill="none" stroke="currentColor" strokeLinecap="round">
         <circle cx="12" cy="12" r="10" strokeWidth="2" />
@@ -39,7 +41,7 @@ const LINKS = [
   },
   {
     label: "YouTube Music",
-    href: "https://music.youtube.com/channel/UC3qIAbgrtJ2aj3ECT9UdrOA",
+    href: SOCIAL_URLS.youtubeMusic,
     icon: (
       <>
         <g fill="none" stroke="currentColor">

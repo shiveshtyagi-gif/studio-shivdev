@@ -32,7 +32,7 @@ function PosterCard({ video, copy }: { video: Video; copy: boolean }) {
         src={video.image}
         srcSet={posterSrcSet(video)}
         sizes="(min-width: 640px) 569px, 284px"
-        alt=""
+        alt={`Poster for the ${video.title} music video`}
         draggable={false}
         className="size-full object-cover"
       />

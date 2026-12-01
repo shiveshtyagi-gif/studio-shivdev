@@ -4,8 +4,9 @@ import { getArtists } from "@/lib/data";
 import { ArtistCard, EmptyState } from "@/components/Cards";
 
 export const metadata: Metadata = {
-  title: "Artists",
-  description: "Meet the team behind Studio ShivDev.",
+  title: "Singers, Composers & Music Producers",
+  description:
+    "Meet the singers, composers, producers, musicians and filmmakers behind Studio ShivDev, a music studio and label in Faridabad.",
 };
 
 export default async function ArtistsPage() {

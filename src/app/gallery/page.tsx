@@ -4,8 +4,9 @@ import { GalleryGrid } from "@/components/GalleryGrid";
 import { GALLERY } from "@/lib/gallery";
 
 export const metadata: Metadata = {
-  title: "Gallery",
-  description: "Photos from Studio ShivDev.",
+  title: "Photo Gallery",
+  description:
+    "Photos from Studio ShivDev, a music studio and independent label in Faridabad.",
 };
 
 export default function GalleryPage() {

@@ -7,8 +7,9 @@ import { posterSrcSet, youtubeUrl } from "@/lib/videos";
 import { getVideoStats, newestFirst } from "@/lib/youtube-stats";
 
 export const metadata: Metadata = {
-  title: "Releases",
-  description: "Music videos from Studio ShivDev. Watch them here or on YouTube.",
+  title: "Releases and Music Videos",
+  description:
+    "Watch music videos from Studio ShivDev, a music studio and independent label in Faridabad. Play them here or on YouTube.",
 };
 
 export default async function ReleasesPage() {
@@ -46,7 +47,7 @@ export default async function ReleasesPage() {
                     src={v.image}
                     srcSet={posterSrcSet(v)}
                     sizes="(min-width: 1024px) 352px, (min-width: 640px) 50vw, 100vw"
-                    alt=""
+                    alt={`Poster for the ${v.title} music video`}
                     loading={i < 3 ? "eager" : "lazy"}
                     className="size-full object-cover transition-transform duration-300 motion-safe:group-hover:scale-[1.03]"
                   />

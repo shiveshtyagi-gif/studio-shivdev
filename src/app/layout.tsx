@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -17,14 +18,14 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   // The site's own domain, so link previews and canonical URLs use it.
-  metadataBase: new URL("https://www.studioshivdev.com"),
+  metadataBase: new URL(SITE_URL),
   alternates: { canonical: "./" },
   title: {
-    default: "Studio ShivDev · Independent music label",
+    default: "Studio ShivDev · Music & Recording Studio in Faridabad",
     template: "%s · Studio ShivDev",
   },
   description:
-    "Studio ShivDev is an independent music label. Discover our artists and latest releases.",
+    "Studio ShivDev is a music and recording studio and independent music label in Faridabad, serving artists across Delhi NCR.",
   openGraph: {
     siteName: "Studio ShivDev",
     type: "website",

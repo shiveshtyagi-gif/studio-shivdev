@@ -8,8 +8,9 @@ import { VIDEOS } from "@/lib/videos";
 import { getChannelStats } from "@/lib/youtube-stats";
 
 export const metadata: Metadata = {
-  title: "About",
-  description: "The story behind Studio ShivDev, an independent music label.",
+  title: "About Our Music Studio in Faridabad",
+  description:
+    "About Studio ShivDev, a music studio and independent label in Faridabad that gives new artists a place to record, release and be heard.",
 };
 
 const compact = new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 });

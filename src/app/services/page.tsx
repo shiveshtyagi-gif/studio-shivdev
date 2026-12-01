@@ -6,9 +6,9 @@ import { BrandName } from "@/components/BrandName";
 import { SERVICE_LIST } from "@/lib/service-list";
 
 export const metadata: Metadata = {
-  title: "Services",
+  title: "Recording Studio & Jampad in Faridabad",
   description:
-    "Studio recording, music production, background music, dubbing, video production, classes, jampad and more from Studio ShivDev.",
+    "Studio recording, music production, jampad, music classes, dubbing, background music and video production in Faridabad, for artists across Delhi NCR.",
 };
 
 export default function ServicesPage() {

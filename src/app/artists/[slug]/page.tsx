@@ -4,6 +4,9 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { getArtist, getArtists, spotifyEmbedUrl } from "@/lib/data";
 import { NewTabHint } from "@/components/Cards";
+import { JsonLd } from "@/components/JsonLd";
+import { SITE_URL } from "@/lib/site";
+import { studioRef } from "@/lib/structured-data";
 
 // Cache Components needs at least one slug to prerender. Until the first
 // artist is added, a placeholder slug prerenders the "not found" page.
@@ -21,9 +24,15 @@ export async function generateMetadata(
   const artist = await getArtist(slug);
   if (!artist) return { title: "Artist not found" };
   return {
-    title: artist.name,
-    description: artist.bio?.slice(0, 160) ?? `${artist.name}, ${artist.role}, at Studio ShivDev.`,
-    openGraph: artist.photo_url ? { images: [artist.photo_url] } : undefined,
+    // The first role only, to keep the title short.
+    title: `${artist.name}, ${artist.role.split(" / ")[0]}`,
+    description:
+      artist.bio?.slice(0, 160) ??
+      `${artist.name}, ${artist.role}, at Studio ShivDev, a music studio and label in Faridabad.`,
+    // A page's openGraph replaces the layout's, so the shared fields repeat.
+    openGraph: artist.photo_url
+      ? { siteName: "Studio ShivDev", type: "profile", images: [artist.photo_url] }
+      : undefined,
   };
 }
 
@@ -41,12 +50,23 @@ async function ArtistDetails({ params }: Pick<PageProps<"/artists/[slug]">, "par
 
   return (
     <>
+      <JsonLd
+        data={{
+          "@type": "Person",
+          name: artist.name,
+          jobTitle: artist.role,
+          url: `${SITE_URL}/artists/${artist.slug}`,
+          image: artist.photo_url ? `${SITE_URL}${artist.photo_url}` : undefined,
+          sameAs: socials.length > 0 ? socials.map((s) => s.url) : undefined,
+          affiliation: studioRef,
+        }}
+      />
       <div className="grid gap-10 md:grid-cols-[minmax(0,320px)_1fr] md:items-start">
         {artist.photo_url ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={artist.photo_url}
-            alt={artist.name}
+            alt={`Photo of ${artist.name}`}
             className="aspect-square w-full rounded-2xl object-cover"
           />
         ) : (
