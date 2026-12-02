@@ -6,6 +6,6 @@ export const SITE_URL = "https://www.studioshivdev.com";
 export const SOCIAL_URLS = {
   youtube: "https://www.youtube.com/channel/UCMF0xyE1W_UxoCP5afVn3bQ",
   instagram: "https://www.instagram.com/studio.shivdev/",
-  spotify: "https://open.spotify.com/artist/5Db19GAQ3uTyqUOmCrN2B7",
+  spotify: "https://open.spotify.com/artist/1i1zg5RJmA1UnHhaW1zGEN",
   youtubeMusic: "https://music.youtube.com/channel/UC3qIAbgrtJ2aj3ECT9UdrOA",
 };
