@@ -12,7 +12,7 @@ export async function HomeHero() {
   return (
     <section className="ds-bleed">
       <div className="px-4 pt-10 text-center sm:pt-8">
-        <p className="ds-eyebrow">Independent music label</p>
+        <p className="ds-eyebrow">Music studio &amp; label · Faridabad</p>
         <h1 className="mx-auto mt-4 max-w-4xl text-balance ds-display">Studio ShivDev Originals</h1>
         <SocialLinks className="mx-auto mt-3" />
       </div>
@@ -29,9 +29,10 @@ export async function HomeHero() {
           the latest releases.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Link href="/contact" className="ds-btn-primary">
-            Connect with us
-          </Link>
+          {/* A plain link, so the Contact page opens on its booking form. */}
+          <a href="/contact#book" className="ds-btn-primary">
+            Book a session
+          </a>
           <Link href="/releases" className="ds-btn-secondary">
             Listen to our music
           </Link>
