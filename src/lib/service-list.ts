@@ -83,7 +83,7 @@ export const SERVICE_LIST: ServiceEntry[] = [
   {
     title: "Live shows by The Troop",
     text: "Book our in-house band to play at your event.",
-    tags: ["Keys, guitars and bass", "Drums and vocals", "Book by date"],
+    tags: ["Keys, guitars and bass", "Drums and vocals"],
     photo: "band-group",
     alt: "The band together in front of the studio sign",
   },
