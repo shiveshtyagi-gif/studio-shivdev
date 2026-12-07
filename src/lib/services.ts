@@ -6,7 +6,6 @@ import { CONTACT_PHONE } from "@/lib/nav";
 export const SERVICES = [
   { id: "recording", name: "Studio recording" },
   { id: "production", name: "Music production" },
-  { id: "label", name: "Music label services" },
   { id: "background-music", name: "Background music" },
   { id: "dubbing", name: "Dubbing" },
   { id: "jampad", name: "Jampad session" },
