@@ -4,16 +4,12 @@ import { CONTACT_PHONE } from "@/lib/nav";
 // Services page. To add or rename a service, edit this list (and
 // service-list.ts for the Services page).
 export const SERVICES = [
-  { id: "classes", name: "Music workshops and classes" },
   { id: "recording", name: "Studio recording" },
   { id: "production", name: "Music production" },
-  { id: "video", name: "Video production" },
   { id: "label", name: "Music label services" },
   { id: "background-music", name: "Background music" },
   { id: "dubbing", name: "Dubbing" },
   { id: "jampad", name: "Jampad session" },
-  { id: "live-show", name: "Live show by The Troop" },
-  { id: "distribution", name: "Distribution" },
 ] as const;
 
 // WhatsApp chats go to the label's published phone number.

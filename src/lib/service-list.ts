@@ -86,7 +86,6 @@ export const SERVICE_LIST: ServiceEntry[] = [
     tags: ["Keys, guitars and bass", "Drums and vocals", "Book by date"],
     photo: "band-group",
     alt: "The band together in front of the studio sign",
-    booking: "live-show",
   },
   {
     title: "Distribution",
