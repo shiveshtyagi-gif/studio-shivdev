@@ -247,67 +247,25 @@ body:has(.ds-bleed) {
   overflow-x: clip;
 }
 
-/* Home hero picture strip: slides one full set of panels, then repeats. The
- * strip is the full set followed by the first few posters again (--repeat), so
- * one set's width is the distance travelled: that is --cards of the
- * (--cards + --repeat) cards. */
-.ds-marquee {
-  /* ImageStrip sets the duration to suit its number of cards. */
-  animation: marquee 48s var(--ease, linear) infinite;
-  /* Keeps the strip on its own layer, moved by the graphics chip. */
-  will-change: transform;
+/* Home hero picture strip: a row of posters that rests on each one, then
+ * glides to the next (ImageStrip). It is the browser's own scrolling with
+ * snap points, so it stays sharp and smooth, and a finger can swipe it. */
+.ds-strip {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
 }
-/* Left to right: start one set to the left and slide back to the start. */
-/* The strip waits while the mouse is on a linked picture, so it can be
- * clicked. For keyboard users it returns to the start, where the focused
- * link is in view, and stays there. */
-@media (hover: hover) {
-  .ds-marquee:has(a:hover) {
-    animation-play-state: paused;
-  }
+.ds-strip::-webkit-scrollbar {
+  display: none;
 }
-.ds-marquee:has(a:focus-visible) {
-  animation: none;
+.ds-strip > a {
+  scroll-snap-align: start;
 }
-/* It waits while held or dragged by finger or mouse (useStripDrag). */
-.ds-marquee[data-held] {
-  animation-play-state: paused;
-}
-/* Sideways drags move the strip; up and down still scrolls the page. A long
- * press shouldn't select text or open the phone's link menu. */
-.ds-marquee-touch {
-  touch-action: pan-y;
-  cursor: grab;
-  -webkit-user-select: none;
-  user-select: none;
-  -webkit-touch-callout: none;
-}
-.ds-marquee-touch:active,
-.ds-marquee-touch:active a {
-  cursor: grabbing;
-}
-/* It also waits while a video from it is playing in the pop-up. */
-:has(> dialog[open]) .ds-marquee {
-  animation-play-state: paused;
-}
-.ds-marquee a:focus-visible {
+.ds-strip a:focus-visible {
   outline-offset: -4px;
   outline-color: var(--brand-white);
-}
-@keyframes marquee {
-  from {
-    transform: translate3d(calc(-100% * var(--cards, 1) / (var(--cards, 1) + var(--repeat, 0))), 0, 0);
-  }
-  to {
-    transform: translate3d(0, 0, 0);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .ds-marquee {
-    animation: none;
-    /* Standing still, with the newest poster first on the left. */
-    transform: translate3d(calc(-100% * (var(--cards, 1) - 1) / (var(--cards, 1) + var(--repeat, 0))), 0, 0);
-  }
 }
 
 /* ---------------------------------------------------------------

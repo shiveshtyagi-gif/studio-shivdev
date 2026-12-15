@@ -1,20 +1,17 @@
 "use client";
 
-import { usePixelSteps, useStripDrag } from "@/components/home/useStripDrag";
+import { useEffect, useRef } from "react";
 import { PlayIcon } from "@/components/PlayIcon";
 import { stripSrcSet, youtubeUrl, type Video } from "@/lib/videos";
 
-/** The strip moves one card in this time, however many cards there are. */
-const SECONDS_PER_CARD = 6;
+/** How long each poster rests before the strip glides to the next. */
+const REST_MS = 3500;
+/** After a touch, hover or keypress the strip waits this long before moving on. */
+const PAUSE_MS = 6000;
 
-/** Extra posters repeated after the full set, so the loop has no seam. They
- *  only need to fill the screen's width, so a handful is enough, and the strip
- *  stays short (a shorter strip is easier for the browser to keep sharp). */
-const REPEAT_CARDS = 6;
-
-/** One poster, opening its video. `copy` marks the repeat used for the
- *  loop: its link still works with a mouse or finger, but screen readers and
- *  the keyboard skip it, so each link is announced once. */
+/** One poster, opening its video. `copy` marks the repeat used for the loop:
+ *  its link still works with a mouse or finger, but screen readers and the
+ *  keyboard skip it, so each link is announced once. */
 function PosterCard({ video, copy }: { video: Video; copy: boolean }) {
   return (
     <a
@@ -25,18 +22,14 @@ function PosterCard({ video, copy }: { video: Video; copy: boolean }) {
       // Cmd/Ctrl-click and middle-click.
       data-video-id={video.youtubeId}
       aria-label={`Play ${video.title}`}
-      // Stops the browser dragging the link itself instead of the strip.
       draggable={false}
       aria-hidden={copy || undefined}
       tabIndex={copy ? -1 : undefined}
-      className="relative block aspect-video h-40 shrink-0 overflow-hidden rounded-xl sm:h-80"
+      className="relative mr-3 block aspect-video h-40 shrink-0 overflow-hidden rounded-xl sm:mr-4 sm:h-80"
     >
       {/* Plain <img> keeps images off Vercel's image-optimisation quota. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        // 960px for phones, 1280px for sharp screens (a 569px-wide poster at
-        // 2x). Never the 1920px picture: it shimmers when scaled down while
-        // moving, and is slow to prepare.
         src={video.image}
         srcSet={stripSrcSet(video)}
         sizes="(min-width: 640px) 569px, 284px"
@@ -51,55 +44,78 @@ function PosterCard({ video, copy }: { video: Video; copy: boolean }) {
   );
 }
 
-/** A row of posters. The strip holds the full set, then the first few again. */
-function PosterSet({ videos, copy = false }: { videos: Video[]; copy?: boolean }) {
-  return (
-    <div className="flex shrink-0 flex-row-reverse gap-3 pr-3 sm:gap-4 sm:pr-4">
-      {videos.map((v) => (
-        <PosterCard key={v.youtubeId} video={v} copy={copy} />
-      ))}
-    </div>
-  );
-}
-
 /**
- * Endless flat strip of posters that drifts left to right, in whole screen
- * pixels (usePixelSteps), so the pictures stay sharp while they move. `videos` is newest
- * first. The rows are laid out right to left, so posters come into view from
- * the left newest first, while keyboard and screen-reader order stays newest
- * first too. People can also hold the strip and drag it (useStripDrag).
+ * Row of posters that rests on each one, then glides to the next, round and
+ * round. `videos` is newest first. It is a scrolling box with snap points
+ * (.ds-strip): the browser does the gliding, so the pictures are never
+ * blended while they move, and a finger can swipe it. The row holds the set
+ * twice; when the first set has gone past, the strip jumps back one set while
+ * it is resting, which looks the same. It waits while the pointer is over it,
+ * after a touch or keypress, while a video pops up, and in hidden tabs. With
+ * reduced motion it never moves by itself.
  */
 export function ImageStrip({ videos }: { videos: Video[] }) {
-  const { strip, handlers } = useStripDrag();
-  usePixelSteps(strip);
-  const repeat = Math.min(videos.length, REPEAT_CARDS);
+  const box = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let waitUntil = 0;
+    const wait = () => {
+      waitUntil = Date.now() + PAUSE_MS;
+    };
+    let hovering = false;
+    const enter = () => {
+      hovering = true;
+    };
+    const leave = () => {
+      hovering = false;
+      wait();
+    };
+
+    const tick = () => {
+      if (hovering || document.hidden || Date.now() < waitUntil) return;
+      if (document.querySelector("dialog[open]")) return;
+      const first = el.firstElementChild as HTMLElement | null;
+      const second = first?.nextElementSibling as HTMLElement | null;
+      if (!first || !second) return;
+      // One poster's step, and the width of one full set.
+      const step = second.offsetLeft - first.offsetLeft;
+      const set = step * videos.length;
+      // Resting past the first set: jump back one, which looks identical.
+      // (a pixel of tolerance, as snapping can land just short)
+      if (el.scrollLeft >= set - 2) el.scrollTo({ left: el.scrollLeft - set, behavior: "instant" });
+      el.scrollTo({ left: el.scrollLeft + step, behavior: "smooth" });
+    };
+
+    const timer = window.setInterval(tick, REST_MS);
+    el.addEventListener("pointerenter", enter);
+    el.addEventListener("pointerleave", leave);
+    el.addEventListener("pointerdown", wait);
+    el.addEventListener("keydown", wait);
+    el.addEventListener("focusin", wait);
+    el.addEventListener("wheel", wait, { passive: true });
+    return () => {
+      window.clearInterval(timer);
+      el.removeEventListener("pointerenter", enter);
+      el.removeEventListener("pointerleave", leave);
+      el.removeEventListener("pointerdown", wait);
+      el.removeEventListener("keydown", wait);
+      el.removeEventListener("focusin", wait);
+      el.removeEventListener("wheel", wait);
+    };
+  }, [videos.length]);
 
   return (
-    <div
-      className="ds-marquee-touch w-full overflow-hidden py-2"
-      {...handlers}
-      // Tabbing to a picture further along makes the browser scroll this box.
-      // Undo that when focus leaves, so the loop never runs short of cards.
-      onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget)) e.currentTarget.scrollLeft = 0;
-      }}
-    >
-      <div
-        ref={strip}
-        className="ds-marquee flex w-max flex-row-reverse"
-        style={
-          {
-            animationDuration: `${videos.length * SECONDS_PER_CARD}s`,
-            // Start one card in, so the newest is the first one on the left.
-            animationDelay: `-${SECONDS_PER_CARD}s`,
-            "--cards": videos.length,
-            "--repeat": repeat,
-          } as React.CSSProperties
-        }
-      >
-        <PosterSet videos={videos} />
-        <PosterSet videos={videos.slice(0, repeat)} copy />
-      </div>
+    <div ref={box} className="ds-strip w-full py-2">
+      {videos.map((v) => (
+        <PosterCard key={v.youtubeId} video={v} copy={false} />
+      ))}
+      {videos.map((v) => (
+        <PosterCard key={`copy-${v.youtubeId}`} video={v} copy />
+      ))}
     </div>
   );
 }
