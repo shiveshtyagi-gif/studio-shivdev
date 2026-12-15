@@ -17,6 +17,13 @@ export type Video = {
 
 export const youtubeUrl = (id: string) => `https://www.youtube.com/watch?v=${id}`;
 
+/** The 1280px picture: the size a 569px-wide poster needs on a sharp screen. */
+const midSrc = (v: Video) => v.large.src.replace(/-1920\.jpg$/, "-1280.jpg");
+
+/** srcSet for the home page strip: 960px and 1280px only. The 1920px picture
+ *  is bigger than the strip ever needs, and slow to prepare while moving. */
+export const stripSrcSet = (v: Video) => `${v.image} 960w, ${midSrc(v)} 1280w`;
+
 /** srcSet for a video's two pictures. */
 export const posterSrcSet = (v: Video) => `${v.image} 960w, ${v.large.src} ${v.large.width}w`;
 

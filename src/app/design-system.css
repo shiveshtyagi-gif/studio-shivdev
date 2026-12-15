@@ -251,6 +251,8 @@ body:has(.ds-bleed) {
 .ds-marquee {
   /* ImageStrip sets the duration to suit its number of cards. */
   animation: marquee 48s linear infinite;
+  /* Keeps the strip on its own layer, moved by the graphics chip. */
+  will-change: transform;
 }
 /* Left to right: start one set to the left and slide back to the start. */
 /* The strip waits while the mouse is on a linked picture, so it can be
@@ -291,10 +293,10 @@ body:has(.ds-bleed) {
 }
 @keyframes marquee {
   from {
-    transform: translateX(-50%);
+    transform: translate3d(-50%, 0, 0);
   }
   to {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
   }
 }
 @media (prefers-reduced-motion: reduce) {
