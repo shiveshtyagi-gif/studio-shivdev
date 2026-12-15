@@ -52,15 +52,31 @@ function PosterCard({
   );
 }
 
+/** How far the posters beside the front one sit from it, as a share of a
+ *  poster's width. */
+const NEXT = 0.8;
+
+/** How the posters spread across the strip: far posters are spaced evenly,
+ *  and stay visible out to the page's edges. */
+function spread(boxWidth: number, width: number, count: number) {
+  // Far posters sit about 0.8x as far out on screen as their flat position
+  // (they are pushed back in 3D), so aim a little past the edge.
+  const reach = (boxWidth / 2 + width * 0.3) / 0.8 / width - NEXT;
+  const gap = 0.6;
+  const last = Math.min(1 + reach / gap, count / 2 - 0.4);
+  return { gap, last };
+}
+
 /** Where a poster sits `d` places from the front (negative is to the left). */
-function place(d: number, width: number) {
+function place(d: number, width: number, gap: number, last: number) {
   const a = Math.abs(d);
   const sign = Math.sign(d);
-  // Neighbours tuck close behind the front poster; further ones bunch up.
-  const x = sign * (a <= 1 ? a * 0.64 : 0.64 + (a - 1) * 0.26) * width;
+  // Neighbours tuck close behind the front poster; further ones are spaced so
+  // the row reaches both edges of the page.
+  const x = sign * (a <= 1 ? a * NEXT : NEXT + (a - 1) * gap) * width;
   const turn = -sign * Math.min(a, 1) * 52;
   const back = -Math.min(a, 2.2) * 0.3 * width;
-  const opacity = a <= 2.4 ? 1 : Math.max(0, 1 - (a - 2.4) * 1.6);
+  const opacity = a <= last ? 1 : Math.max(0, 1 - (a - last) * 1.6);
   // The further back, the softer and darker, so the strip looks deep.
   const blur = Math.min(a, 3) * 1.8;
   const dim = 1 - Math.min(a, 3) * 0.13;
@@ -109,11 +125,12 @@ export function ImageStrip({ videos }: { videos: Video[] }) {
 
     const draw = () => {
       const width = cards[0].offsetWidth;
+      const { gap, last } = spread(el.clientWidth, width, n);
       cards.forEach((card, i) => {
         // Shortest way round the loop from this poster to the front one. The
         // next poster waits on the left, so the strip moves left to right.
         const d = ((((s.pos - i) % n) + n + n / 2) % n) - n / 2;
-        const p = place(d, width);
+        const p = place(d, width, gap, last);
         const hidden = p.opacity <= 0;
         card.style.visibility = hidden ? "hidden" : "visible";
         if (hidden) return;
@@ -212,7 +229,7 @@ export function ImageStrip({ videos }: { videos: Video[] }) {
     }
     // Dragging right brings the next poster in from the left.
     const width = (e.currentTarget.firstElementChild as HTMLElement).offsetWidth;
-    s.pos = d.from + dx / (width * 0.64);
+    s.pos = d.from + dx / (width * NEXT);
     s.target = s.pos;
   };
   const endDrag = () => {
