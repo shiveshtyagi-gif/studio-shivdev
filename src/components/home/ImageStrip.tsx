@@ -1,11 +1,16 @@
 "use client";
 
-import { useStripDrag } from "@/components/home/useStripDrag";
+import { usePixelSteps, useStripDrag } from "@/components/home/useStripDrag";
 import { PlayIcon } from "@/components/PlayIcon";
 import { stripSrcSet, youtubeUrl, type Video } from "@/lib/videos";
 
 /** The strip moves one card in this time, however many cards there are. */
 const SECONDS_PER_CARD = 6;
+
+/** Extra posters repeated after the full set, so the loop has no seam. They
+ *  only need to fill the screen's width, so a handful is enough, and the strip
+ *  stays short (a shorter strip is easier for the browser to keep sharp). */
+const REPEAT_CARDS = 6;
 
 /** One poster, opening its video. `copy` marks the repeat used for the
  *  loop: its link still works with a mouse or finger, but screen readers and
@@ -46,7 +51,7 @@ function PosterCard({ video, copy }: { video: Video; copy: boolean }) {
   );
 }
 
-/** One full set of posters. The strip holds two, so the loop has no seam. */
+/** A row of posters. The strip holds the full set, then the first few again. */
 function PosterSet({ videos, copy = false }: { videos: Video[]; copy?: boolean }) {
   return (
     <div className="flex shrink-0 flex-row-reverse gap-3 pr-3 sm:gap-4 sm:pr-4">
@@ -58,13 +63,16 @@ function PosterSet({ videos, copy = false }: { videos: Video[]; copy?: boolean }
 }
 
 /**
- * Endless flat strip of posters that drifts left to right. `videos` is newest
+ * Endless flat strip of posters that drifts left to right, in whole screen
+ * pixels (usePixelSteps), so the pictures stay sharp while they move. `videos` is newest
  * first. The rows are laid out right to left, so posters come into view from
  * the left newest first, while keyboard and screen-reader order stays newest
  * first too. People can also hold the strip and drag it (useStripDrag).
  */
 export function ImageStrip({ videos }: { videos: Video[] }) {
   const { strip, handlers } = useStripDrag();
+  usePixelSteps(strip);
+  const repeat = Math.min(videos.length, REPEAT_CARDS);
 
   return (
     <div
@@ -85,11 +93,12 @@ export function ImageStrip({ videos }: { videos: Video[] }) {
             // Start one card in, so the newest is the first one on the left.
             animationDelay: `-${SECONDS_PER_CARD}s`,
             "--cards": videos.length,
+            "--repeat": repeat,
           } as React.CSSProperties
         }
       >
         <PosterSet videos={videos} />
-        <PosterSet videos={videos} copy />
+        <PosterSet videos={videos.slice(0, repeat)} copy />
       </div>
     </div>
   );

@@ -1,4 +1,4 @@
-import { useRef, type MouseEvent, type PointerEvent } from "react";
+import { useEffect, useRef, type MouseEvent, type PointerEvent, type RefObject } from "react";
 
 /** Finger or mouse travel, in pixels, before a press counts as a drag. */
 const SLOP = 6;
@@ -60,8 +60,9 @@ export function useStripDrag() {
       // Keep receiving the drag even if the pointer leaves the strip.
       e.currentTarget.setPointerCapture(p.pointer);
     }
-    // The strip holds two identical sets, so one set's width is a full loop.
-    const loop = el.scrollWidth / 2;
+    // The first row is the full set of posters, and one set's width is a full loop.
+    const loop = el.firstElementChild?.getBoundingClientRect().width ?? 0;
+    if (loop <= 0) return;
     const anim = animation();
     const duration = Number(anim?.effect?.getTiming().duration);
     if (anim && p.time !== null && duration > 0) {
@@ -103,4 +104,31 @@ export function useStripDrag() {
       onClickCapture,
     },
   };
+}
+
+/**
+ * Makes the strip move in whole screen pixels. A browser that slides a big
+ * picture by part of a pixel has to blend it, which looks soft and shimmery on
+ * sharp (2x) screens. Here the slide is split into one step per device pixel,
+ * so every picture lands exactly on a pixel on every frame.
+ */
+export function usePixelSteps(strip: RefObject<HTMLDivElement | null>) {
+  useEffect(() => {
+    const el = strip.current;
+    const set = el?.firstElementChild;
+    if (!el || !set) return;
+    const apply = () => {
+      const steps = Math.round(set.getBoundingClientRect().width * window.devicePixelRatio);
+      if (steps > 0) el.style.setProperty("--ease", `steps(${steps}, end)`);
+    };
+    apply();
+    const observer = new ResizeObserver(apply);
+    observer.observe(set);
+    // Moving the window to a screen with a different sharpness.
+    window.addEventListener("resize", apply);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", apply);
+    };
+  }, [strip]);
 }

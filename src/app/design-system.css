@@ -247,10 +247,13 @@ body:has(.ds-bleed) {
   overflow-x: clip;
 }
 
-/* Home hero picture strip: slides one full set of panels, then repeats. */
+/* Home hero picture strip: slides one full set of panels, then repeats. The
+ * strip is the full set followed by the first few posters again (--repeat), so
+ * one set's width is the distance travelled: that is --cards of the
+ * (--cards + --repeat) cards. */
 .ds-marquee {
   /* ImageStrip sets the duration to suit its number of cards. */
-  animation: marquee 48s linear infinite;
+  animation: marquee 48s var(--ease, linear) infinite;
   /* Keeps the strip on its own layer, moved by the graphics chip. */
   will-change: transform;
 }
@@ -293,7 +296,7 @@ body:has(.ds-bleed) {
 }
 @keyframes marquee {
   from {
-    transform: translate3d(-50%, 0, 0);
+    transform: translate3d(calc(-100% * var(--cards, 1) / (var(--cards, 1) + var(--repeat, 0))), 0, 0);
   }
   to {
     transform: translate3d(0, 0, 0);
@@ -303,7 +306,7 @@ body:has(.ds-bleed) {
   .ds-marquee {
     animation: none;
     /* Standing still, with the newest poster first on the left. */
-    transform: translateX(calc(-50% + 50% / var(--cards, 1)));
+    transform: translate3d(calc(-100% * (var(--cards, 1) - 1) / (var(--cards, 1) + var(--repeat, 0))), 0, 0);
   }
 }
 
