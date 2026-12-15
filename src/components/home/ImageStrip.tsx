@@ -2,7 +2,7 @@
 
 import { useStripDrag } from "@/components/home/useStripDrag";
 import { PlayIcon } from "@/components/PlayIcon";
-import { posterSrcSet, youtubeUrl, type Video } from "@/lib/videos";
+import { youtubeUrl, type Video } from "@/lib/videos";
 
 /** The strip moves one card in this time, however many cards there are. */
 const SECONDS_PER_CARD = 6;
@@ -29,11 +29,13 @@ function PosterCard({ video, copy }: { video: Video; copy: boolean }) {
       {/* Plain <img> keeps images off Vercel's image-optimisation quota. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
+        // The 960px poster, never the 1920px one: a 1920px picture takes the
+        // browser about four times longer to prepare, which showed as a small
+        // hitch each time a new poster slid into view.
         src={video.image}
-        srcSet={posterSrcSet(video)}
-        sizes="(min-width: 640px) 569px, 284px"
         alt={`Poster for the ${video.title} music video`}
         draggable={false}
+        decoding="async"
         className="size-full object-cover"
       />
       {/* 100 × 70px, and 30% smaller below 640px. */}
