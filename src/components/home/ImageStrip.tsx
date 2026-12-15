@@ -4,8 +4,8 @@ import { useEffect, useRef, type PointerEvent } from "react";
 import { PlayIcon } from "@/components/PlayIcon";
 import { stripSrcSet, youtubeUrl, type Video } from "@/lib/videos";
 
-/** How long each poster faces the viewer before the next turns to the front. */
-const REST_MS = 3500;
+/** How long each poster stays at the front, once it has arrived. */
+const STAY_MS = 2000;
 /** After a touch, hover or keypress the strip waits this long before moving on. */
 const PAUSE_MS = 6000;
 /** Finger or mouse travel, in pixels, before a press counts as a drag. */
@@ -63,8 +63,9 @@ function place(d: number, width: number) {
 
 /**
  * 3D coverflow of the label's videos, newest first. The poster at the front
- * faces the viewer; the rest tilt back on both sides in perspective, and every
- * few seconds the next one turns to the front, round and round. A finger or
+ * faces the viewer; the rest tilt back on both sides in perspective, and each
+ * poster comes to the front, stays two seconds, then goes as the next one
+ * comes in, round and round. A finger or
  * mouse can drag it, and a click on a side poster brings it to the front (a
  * click on the front poster plays the video). It waits while the pointer is
  * over it, after a touch or keypress, while a video pops up, and in hidden
@@ -90,7 +91,8 @@ export function ImageStrip({ videos }: { videos: Video[] }) {
     let visible = true;
     let raf = 0;
     let last = performance.now();
-    let lastAdvance = last;
+    // When the front poster settled in place (null while one is on the move).
+    let settledAt: number | null = null;
 
     const draw = () => {
       const width = cards[0].offsetWidth;
@@ -116,11 +118,14 @@ export function ImageStrip({ videos }: { videos: Video[] }) {
         document.hidden ||
         Date.now() < s.waitUntil ||
         !!document.querySelector("dialog[open]");
-      if (!reduced && !s.drag && !resting && now - lastAdvance >= REST_MS) {
+      const arrived = Math.abs(s.target - s.pos) < 0.003;
+      if (!arrived || resting || s.drag) settledAt = arrived ? now : null;
+      else if (settledAt === null) settledAt = now;
+      // Stayed long enough at the front: the next poster comes in.
+      if (!reduced && settledAt !== null && !resting && !s.drag && now - settledAt >= STAY_MS) {
         s.target = Math.round(s.target) + 1;
-        lastAdvance = now;
+        settledAt = null;
       }
-      if (resting) lastAdvance = now;
       if (!s.drag) {
         // Ease towards the target.
         const gap = s.target - s.pos;
