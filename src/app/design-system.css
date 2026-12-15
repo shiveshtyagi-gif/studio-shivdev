@@ -247,23 +247,36 @@ body:has(.ds-bleed) {
   overflow-x: clip;
 }
 
-/* Home hero picture strip: a row of posters that rests on each one, then
- * glides to the next (ImageStrip). It is the browser's own scrolling with
- * snap points, so it stays sharp and smooth, and a finger can swipe it. */
-.ds-strip {
-  display: flex;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
+/* Home hero picture strip: a 3D "coverflow" (ImageStrip). The poster in the
+ * middle faces the viewer; the others tilt back on both sides in perspective.
+ * ImageStrip sets each poster's transform. */
+.ds-flow {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  perspective: 1100px;
+  /* Sideways swipes turn the strip; up and down still scrolls the page. */
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
 }
-.ds-strip::-webkit-scrollbar {
-  display: none;
+@media (min-width: 640px) {
+  .ds-flow {
+    height: 400px;
+    perspective: 1500px;
+  }
 }
-.ds-strip > a {
-  scroll-snap-align: start;
+.ds-flow > a {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  /* Hidden until ImageStrip has placed it, so they never flash in a heap. */
+  opacity: 0;
+  will-change: transform;
+  backface-visibility: hidden;
 }
-.ds-strip a:focus-visible {
+.ds-flow a:focus-visible {
   outline-offset: -4px;
   outline-color: var(--brand-white);
 }

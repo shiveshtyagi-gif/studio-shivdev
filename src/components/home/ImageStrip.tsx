@@ -1,18 +1,24 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type PointerEvent } from "react";
 import { PlayIcon } from "@/components/PlayIcon";
 import { stripSrcSet, youtubeUrl, type Video } from "@/lib/videos";
 
-/** How long each poster rests before the strip glides to the next. */
+/** How long each poster faces the viewer before the next turns to the front. */
 const REST_MS = 3500;
 /** After a touch, hover or keypress the strip waits this long before moving on. */
 const PAUSE_MS = 6000;
+/** Finger or mouse travel, in pixels, before a press counts as a drag. */
+const SLOP = 8;
 
-/** One poster, opening its video. `copy` marks the repeat used for the loop:
- *  its link still works with a mouse or finger, but screen readers and the
- *  keyboard skip it, so each link is announced once. */
-function PosterCard({ video, copy }: { video: Video; copy: boolean }) {
+/** One poster, opening its video. */
+function PosterCard({
+  video,
+  onSideClick,
+}: {
+  video: Video;
+  onSideClick: (e: React.MouseEvent<HTMLAnchorElement>) => void;
+}) {
   return (
     <a
       href={youtubeUrl(video.youtubeId)}
@@ -23,9 +29,8 @@ function PosterCard({ video, copy }: { video: Video; copy: boolean }) {
       data-video-id={video.youtubeId}
       aria-label={`Play ${video.title}`}
       draggable={false}
-      aria-hidden={copy || undefined}
-      tabIndex={copy ? -1 : undefined}
-      className="relative mr-3 block aspect-video h-40 shrink-0 overflow-hidden rounded-xl sm:mr-4 sm:h-80"
+      onClick={onSideClick}
+      className="block aspect-video h-40 overflow-hidden rounded-xl sm:h-80"
     >
       {/* Plain <img> keeps images off Vercel's image-optimisation quota. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -44,77 +49,181 @@ function PosterCard({ video, copy }: { video: Video; copy: boolean }) {
   );
 }
 
+/** Where a poster sits `d` places from the front (negative is to the left). */
+function place(d: number, width: number) {
+  const a = Math.abs(d);
+  const sign = Math.sign(d);
+  // Neighbours tuck close behind the front poster; further ones bunch up.
+  const x = sign * (a <= 1 ? a * 0.64 : 0.64 + (a - 1) * 0.26) * width;
+  const turn = -sign * Math.min(a, 1) * 52;
+  const back = -Math.min(a, 2.2) * 0.3 * width;
+  const opacity = a <= 2.4 ? 1 : Math.max(0, 1 - (a - 2.4) * 1.6);
+  return { x, turn, back, opacity, z: 100 - Math.round(a * 10) };
+}
+
 /**
- * Row of posters that rests on each one, then glides to the next, round and
- * round. `videos` is newest first. It is a scrolling box with snap points
- * (.ds-strip): the browser does the gliding, so the pictures are never
- * blended while they move, and a finger can swipe it. The row holds the set
- * twice; when the first set has gone past, the strip jumps back one set while
- * it is resting, which looks the same. It waits while the pointer is over it,
- * after a touch or keypress, while a video pops up, and in hidden tabs. With
- * reduced motion it never moves by itself.
+ * 3D coverflow of the label's videos, newest first. The poster at the front
+ * faces the viewer; the rest tilt back on both sides in perspective, and every
+ * few seconds the next one turns to the front, round and round. A finger or
+ * mouse can drag it, and a click on a side poster brings it to the front (a
+ * click on the front poster plays the video). It waits while the pointer is
+ * over it, after a touch or keypress, while a video pops up, and in hidden
+ * tabs or off screen. With reduced motion it never moves by itself.
  */
 export function ImageStrip({ videos }: { videos: Video[] }) {
   const box = useRef<HTMLDivElement>(null);
+  const n = videos.length;
+  // The position moves smoothly (pos) towards the poster chosen (target).
+  const state = useRef({ pos: 0, target: 0, waitUntil: 0, hovering: false, drag: null as null | { x: number; from: number; moved: boolean }, swallow: false });
+
+  const goTo = (target: number) => {
+    state.current.target = target;
+    state.current.waitUntil = Date.now() + PAUSE_MS;
+  };
 
   useEffect(() => {
     const el = box.current;
-    if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!el || n === 0) return;
+    const s = state.current;
+    const cards = Array.from(el.children) as HTMLElement[];
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let visible = true;
+    let raf = 0;
+    let last = performance.now();
+    let lastAdvance = last;
 
-    let waitUntil = 0;
-    const wait = () => {
-      waitUntil = Date.now() + PAUSE_MS;
+    const draw = () => {
+      const width = cards[0].offsetWidth;
+      cards.forEach((card, i) => {
+        // Shortest way round the loop from the front poster to this one.
+        const d = ((((i - s.pos) % n) + n + n / 2) % n) - n / 2;
+        const p = place(d, width);
+        const hidden = p.opacity <= 0;
+        card.style.visibility = hidden ? "hidden" : "visible";
+        if (hidden) return;
+        card.style.opacity = String(p.opacity);
+        card.style.zIndex = String(p.z);
+        card.style.transform = `translate3d(calc(-50% + ${p.x.toFixed(2)}px), -50%, ${p.back.toFixed(2)}px) rotateY(${p.turn.toFixed(2)}deg)`;
+      });
     };
-    let hovering = false;
+
+    const frame = (now: number) => {
+      raf = requestAnimationFrame(frame);
+      const dt = Math.min((now - last) / 1000, 0.1);
+      last = now;
+      if (!visible) return;
+      const resting = s.hovering ||
+        document.hidden ||
+        Date.now() < s.waitUntil ||
+        !!document.querySelector("dialog[open]");
+      if (!reduced && !s.drag && !resting && now - lastAdvance >= REST_MS) {
+        s.target = Math.round(s.target) + 1;
+        lastAdvance = now;
+      }
+      if (resting) lastAdvance = now;
+      if (!s.drag) {
+        // Ease towards the target.
+        const gap = s.target - s.pos;
+        s.pos += Math.abs(gap) < 0.0005 ? gap : gap * (1 - Math.exp(-dt * 5));
+      }
+      draw();
+    };
+
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+    });
+    observer.observe(el);
+    draw();
+    raf = requestAnimationFrame(frame);
+
     const enter = () => {
-      hovering = true;
+      s.hovering = true;
     };
     const leave = () => {
-      hovering = false;
-      wait();
+      s.hovering = false;
+      s.waitUntil = Date.now() + PAUSE_MS;
     };
-
-    const tick = () => {
-      if (hovering || document.hidden || Date.now() < waitUntil) return;
-      if (document.querySelector("dialog[open]")) return;
-      const first = el.firstElementChild as HTMLElement | null;
-      const second = first?.nextElementSibling as HTMLElement | null;
-      if (!first || !second) return;
-      // One poster's step, and the width of one full set.
-      const step = second.offsetLeft - first.offsetLeft;
-      const set = step * videos.length;
-      // Resting past the first set: jump back one, which looks identical.
-      // (a pixel of tolerance, as snapping can land just short)
-      if (el.scrollLeft >= set - 2) el.scrollTo({ left: el.scrollLeft - set, behavior: "instant" });
-      el.scrollTo({ left: el.scrollLeft + step, behavior: "smooth" });
+    const focus = (e: FocusEvent) => {
+      const i = cards.indexOf((e.target as Element).closest("a") as HTMLElement);
+      if (i < 0) return;
+      // Tabbing to a poster brings it to the front by the shortest way.
+      const d = ((((i - s.target) % n) + n + n / 2) % n) - n / 2;
+      s.target = Math.round(s.target + d);
+      s.waitUntil = Date.now() + PAUSE_MS;
     };
-
-    const timer = window.setInterval(tick, REST_MS);
     el.addEventListener("pointerenter", enter);
     el.addEventListener("pointerleave", leave);
-    el.addEventListener("pointerdown", wait);
-    el.addEventListener("keydown", wait);
-    el.addEventListener("focusin", wait);
-    el.addEventListener("wheel", wait, { passive: true });
+    el.addEventListener("focusin", focus);
     return () => {
-      window.clearInterval(timer);
+      cancelAnimationFrame(raf);
+      observer.disconnect();
       el.removeEventListener("pointerenter", enter);
       el.removeEventListener("pointerleave", leave);
-      el.removeEventListener("pointerdown", wait);
-      el.removeEventListener("keydown", wait);
-      el.removeEventListener("focusin", wait);
-      el.removeEventListener("wheel", wait);
+      el.removeEventListener("focusin", focus);
     };
-  }, [videos.length]);
+  }, [n]);
+
+  const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
+    const s = state.current;
+    s.swallow = false;
+    if (!e.isPrimary || e.button !== 0) return;
+    s.drag = { x: e.clientX, from: s.pos, moved: false };
+    s.waitUntil = Date.now() + PAUSE_MS;
+  };
+  const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
+    const s = state.current;
+    const d = s.drag;
+    if (!d) return;
+    const dx = e.clientX - d.x;
+    if (!d.moved) {
+      if (Math.abs(dx) < SLOP) return;
+      d.moved = true;
+      e.currentTarget.setPointerCapture(e.pointerId);
+    }
+    // Dragging right pulls the previous poster to the front.
+    const width = (e.currentTarget.firstElementChild as HTMLElement).offsetWidth;
+    s.pos = d.from - dx / (width * 0.64);
+    s.target = s.pos;
+  };
+  const endDrag = () => {
+    const s = state.current;
+    const d = s.drag;
+    s.drag = null;
+    if (!d?.moved) return;
+    s.swallow = true;
+    s.target = Math.round(s.pos);
+    s.waitUntil = Date.now() + PAUSE_MS;
+  };
 
   return (
-    <div ref={box} className="ds-strip w-full py-2">
-      {videos.map((v) => (
-        <PosterCard key={v.youtubeId} video={v} copy={false} />
-      ))}
-      {videos.map((v) => (
-        <PosterCard key={`copy-${v.youtubeId}`} video={v} copy />
+    <div
+      ref={box}
+      className="ds-flow"
+      onPointerDown={onPointerDown}
+      onPointerMove={onPointerMove}
+      onPointerUp={endDrag}
+      onPointerCancel={endDrag}
+    >
+      {videos.map((v, i) => (
+        <PosterCard
+          key={v.youtubeId}
+          video={v}
+          onSideClick={(e) => {
+            const s = state.current;
+            const front = ((Math.round(s.target) % n) + n) % n;
+            // A drag never opens a video; a click on a side poster turns it
+            // to the front instead (stopPropagation keeps the pop-up shut).
+            if (s.swallow || i !== front) {
+              e.preventDefault();
+              e.stopPropagation();
+              if (!s.swallow) {
+                const d = ((((i - s.target) % n) + n + n / 2) % n) - n / 2;
+                goTo(Math.round(s.target + d));
+              }
+              s.swallow = false;
+            }
+          }}
+        />
       ))}
     </div>
   );
