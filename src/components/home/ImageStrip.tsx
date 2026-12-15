@@ -65,7 +65,7 @@ function place(d: number, width: number) {
  * 3D coverflow of the label's videos, newest first. The poster at the front
  * faces the viewer; the rest tilt back on both sides in perspective, and each
  * poster comes to the front, stays two seconds, then goes as the next one
- * comes in, round and round. A finger or
+ * comes in from the left (the strip moves left to right), round and round. A finger or
  * mouse can drag it, and a click on a side poster brings it to the front (a
  * click on the front poster plays the video). It waits while the pointer is
  * over it, after a touch or keypress, while a video pops up, and in hidden
@@ -97,8 +97,9 @@ export function ImageStrip({ videos }: { videos: Video[] }) {
     const draw = () => {
       const width = cards[0].offsetWidth;
       cards.forEach((card, i) => {
-        // Shortest way round the loop from the front poster to this one.
-        const d = ((((i - s.pos) % n) + n + n / 2) % n) - n / 2;
+        // Shortest way round the loop from this poster to the front one. The
+        // next poster waits on the left, so the strip moves left to right.
+        const d = ((((s.pos - i) % n) + n + n / 2) % n) - n / 2;
         const p = place(d, width);
         const hidden = p.opacity <= 0;
         card.style.visibility = hidden ? "hidden" : "visible";
@@ -185,9 +186,9 @@ export function ImageStrip({ videos }: { videos: Video[] }) {
       d.moved = true;
       e.currentTarget.setPointerCapture(e.pointerId);
     }
-    // Dragging right pulls the previous poster to the front.
+    // Dragging right brings the next poster in from the left.
     const width = (e.currentTarget.firstElementChild as HTMLElement).offsetWidth;
-    s.pos = d.from - dx / (width * 0.64);
+    s.pos = d.from + dx / (width * 0.64);
     s.target = s.pos;
   };
   const endDrag = () => {
