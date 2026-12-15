@@ -254,7 +254,7 @@ body:has(.ds-bleed) {
   position: relative;
   width: 100%;
   /* Room under the posters for their reflection. */
-  height: 240px;
+  height: 225px;
   perspective-origin: 50% 40%;
   overflow: hidden;
   perspective: 1100px;
@@ -265,7 +265,7 @@ body:has(.ds-bleed) {
 }
 @media (min-width: 640px) {
   .ds-flow {
-    height: 440px;
+    height: 410px;
     perspective: 1500px;
   }
 }
@@ -275,7 +275,7 @@ body:has(.ds-bleed) {
   top: 40%;
   /* A small mirror image under each poster, fading out. (Chrome, Edge and
    * Safari; other browsers simply show no reflection.) */
-  -webkit-box-reflect: below 3px linear-gradient(transparent 72%, rgba(255, 255, 255, 0.28));
+  -webkit-box-reflect: below 0 linear-gradient(transparent 82%, rgba(255, 255, 255, 0.3));
   /* Hidden until ImageStrip has placed it, so they never flash in a heap. */
   opacity: 0;
   will-change: transform;
