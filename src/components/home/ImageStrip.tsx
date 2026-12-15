@@ -6,8 +6,11 @@ import { stripSrcSet, youtubeUrl, type Video } from "@/lib/videos";
 
 /** How long each poster stays at the front, once it has arrived. */
 const STAY_MS = 2000;
-/** After a touch, hover or keypress the strip waits this long before moving on. */
-const PAUSE_MS = 6000;
+/** After a drag or a keypress the strip waits this long before moving on. */
+const PAUSE_MS = 3000;
+/** After the pointer leaves, or the visitor comes back from a video or another
+ *  tab, the strip carries on this soon (the poster has already been resting). */
+const RESUME_MS = 500;
 /** Finger or mouse travel, in pixels, before a press counts as a drag. */
 const SLOP = 8;
 
@@ -96,6 +99,13 @@ export function ImageStrip({ videos }: { videos: Video[] }) {
     let last = performance.now();
     // When the front poster settled in place (null while one is on the move).
     let settledAt: number | null = null;
+    let wasDialogOpen = false;
+    // Carries on after RESUME_MS, whatever the mouse is doing.
+    const resume = () => {
+      s.hovering = false;
+      s.waitUntil = 0;
+      settledAt = performance.now() - (STAY_MS - RESUME_MS);
+    };
 
     const draw = () => {
       const width = cards[0].offsetWidth;
@@ -120,10 +130,12 @@ export function ImageStrip({ videos }: { videos: Video[] }) {
       const dt = Math.min((now - last) / 1000, 0.1);
       last = now;
       if (!visible) return;
-      const resting = s.hovering ||
-        document.hidden ||
-        Date.now() < s.waitUntil ||
-        !!document.querySelector("dialog[open]");
+      const dialogOpen = !!document.querySelector("dialog[open]");
+      // The video pop-up has just closed: carry on soon, even though the
+      // mouse is still over the strip.
+      if (wasDialogOpen && !dialogOpen) resume();
+      wasDialogOpen = dialogOpen;
+      const resting = s.hovering || document.hidden || Date.now() < s.waitUntil || dialogOpen;
       const arrived = Math.abs(s.target - s.pos) < 0.003;
       if (!arrived || resting || s.drag) settledAt = arrived ? now : null;
       else if (settledAt === null) settledAt = now;
@@ -150,11 +162,11 @@ export function ImageStrip({ videos }: { videos: Video[] }) {
     const enter = () => {
       s.hovering = true;
     };
-    const leave = () => {
-      s.hovering = false;
-      s.waitUntil = Date.now() + PAUSE_MS;
-    };
+    const leave = resume;
     const focus = (e: FocusEvent) => {
+      // Only a keypress counts: clicking a poster also focuses it, and
+      // closing the pop-up puts focus back on it.
+      if (!(e.target as Element).matches(":focus-visible")) return;
       const i = cards.indexOf((e.target as Element).closest("a") as HTMLElement);
       if (i < 0) return;
       // Tabbing to a poster brings it to the front by the shortest way.
@@ -165,7 +177,15 @@ export function ImageStrip({ videos }: { videos: Video[] }) {
     el.addEventListener("pointerenter", enter);
     el.addEventListener("pointerleave", leave);
     el.addEventListener("focusin", focus);
+    // Coming back from a video opened in another tab.
+    const back = () => {
+      if (!document.hidden) resume();
+    };
+    document.addEventListener("visibilitychange", back);
+    window.addEventListener("focus", back);
     return () => {
+      document.removeEventListener("visibilitychange", back);
+      window.removeEventListener("focus", back);
       cancelAnimationFrame(raf);
       observer.disconnect();
       el.removeEventListener("pointerenter", enter);
@@ -179,7 +199,6 @@ export function ImageStrip({ videos }: { videos: Video[] }) {
     s.swallow = false;
     if (!e.isPrimary || e.button !== 0) return;
     s.drag = { x: e.clientX, from: s.pos, moved: false };
-    s.waitUntil = Date.now() + PAUSE_MS;
   };
   const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
     const s = state.current;
