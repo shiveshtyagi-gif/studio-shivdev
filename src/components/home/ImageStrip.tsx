@@ -62,7 +62,7 @@ function spread(boxWidth: number, width: number, count: number) {
   // Far posters sit about 0.8x as far out on screen as their flat position
   // (they are pushed back in 3D), so aim a little past the edge.
   const reach = (boxWidth / 2 + width * 0.3) / 0.8 / width - NEXT;
-  const gap = 0.6;
+  const gap = 0.5;
   const last = Math.min(1 + reach / gap, count / 2 - 0.4);
   return { gap, last };
 }
@@ -80,7 +80,9 @@ function place(d: number, width: number, gap: number, last: number) {
   // The further back, the softer and darker, so the strip looks deep.
   const blur = Math.min(a, 3) * 1.8;
   const dim = 1 - Math.min(a, 3) * 0.13;
-  return { x, turn, back, opacity, blur, dim, z: 100 - Math.round(a * 10) };
+  // The further from the front, the smaller: the front poster is the biggest.
+  const scale = Math.max(0.42, 1 - Math.min(a, 4) * 0.15);
+  return { x, turn, back, opacity, blur, dim, scale, z: 100 - Math.round(a * 10) };
 }
 
 /**
@@ -138,7 +140,7 @@ export function ImageStrip({ videos }: { videos: Video[] }) {
         card.style.zIndex = String(p.z);
         card.style.filter =
           p.blur < 0.05 ? "none" : `blur(${p.blur.toFixed(2)}px) brightness(${p.dim.toFixed(3)})`;
-        card.style.transform = `translate3d(calc(-50% + ${p.x.toFixed(2)}px), -50%, ${p.back.toFixed(2)}px) rotateY(${p.turn.toFixed(2)}deg)`;
+        card.style.transform = `translate3d(calc(-50% + ${p.x.toFixed(2)}px), -50%, ${p.back.toFixed(2)}px) rotateY(${p.turn.toFixed(2)}deg) scale(${p.scale.toFixed(3)})`;
       });
     };
 
