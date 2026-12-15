@@ -58,7 +58,10 @@ function place(d: number, width: number) {
   const turn = -sign * Math.min(a, 1) * 52;
   const back = -Math.min(a, 2.2) * 0.3 * width;
   const opacity = a <= 2.4 ? 1 : Math.max(0, 1 - (a - 2.4) * 1.6);
-  return { x, turn, back, opacity, z: 100 - Math.round(a * 10) };
+  // The further back, the softer and darker, so the strip looks deep.
+  const blur = Math.min(a, 3) * 1.8;
+  const dim = 1 - Math.min(a, 3) * 0.13;
+  return { x, turn, back, opacity, blur, dim, z: 100 - Math.round(a * 10) };
 }
 
 /**
@@ -106,6 +109,8 @@ export function ImageStrip({ videos }: { videos: Video[] }) {
         if (hidden) return;
         card.style.opacity = String(p.opacity);
         card.style.zIndex = String(p.z);
+        card.style.filter =
+          p.blur < 0.05 ? "none" : `blur(${p.blur.toFixed(2)}px) brightness(${p.dim.toFixed(3)})`;
         card.style.transform = `translate3d(calc(-50% + ${p.x.toFixed(2)}px), -50%, ${p.back.toFixed(2)}px) rotateY(${p.turn.toFixed(2)}deg)`;
       });
     };
