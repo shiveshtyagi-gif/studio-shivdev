@@ -29,6 +29,12 @@ export const posterSrcSet = (v: Video) => `${v.image} 960w, ${v.large.src} ${v.l
 
 export const VIDEOS: Video[] = [
   {
+    title: "Shahar Ke Badmash",
+    youtubeId: "kyzibymJTxI",
+    image: "/releases/shahar-ke-badmash-960.jpg",
+    large: { src: "/releases/shahar-ke-badmash-1280.jpg", width: 1280 },
+  },
+  {
     title: "Betrayal",
     youtubeId: "7OlT32oFlhU",
     image: "/releases/betrayal-poster-960.jpg",
